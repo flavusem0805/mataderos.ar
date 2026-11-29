@@ -13,6 +13,8 @@ import {
   ChevronRight,
   ExternalLink,
   Menu,
+  Minus,
+  Plus,
   X
 } from 'lucide-react';
 import { ARCHIVE_NOTES, VIVI_TILES } from '@/lib/data';
@@ -55,14 +57,6 @@ const NEWS_WIDTHS = [
   'w-[84%] sm:w-[50%] lg:w-[36%]',
   'w-[84%] sm:w-[40%] lg:w-[28%]',
   'w-[84%] sm:w-[48%] lg:w-[34%]'
-];
-
-const ARCHIVE_WIDTHS = [
-  'w-[86%] md:w-[48%] lg:w-[34%]',
-  'w-[86%] md:w-[42%] lg:w-[28%]',
-  'w-[86%] md:w-[46%] lg:w-[32%]',
-  'w-[86%] md:w-[40%] lg:w-[30%]',
-  'w-[86%] md:w-[44%] lg:w-[33%]'
 ];
 
 function mapsHref(query: string): string {
@@ -1435,8 +1429,18 @@ function ViviBand() {
 }
 
 function ArchiveCarousel() {
-  const scroller = useRef<HTMLDivElement>(null);
+  const [openIds, setOpenIds] = useState<string[]>([]);
   if (ARCHIVE_NOTES.length === 0) return null;
+
+  const allOpen = openIds.length === ARCHIVE_NOTES.length;
+  const togglePiece = (id: string) => {
+    setOpenIds((current) =>
+      current.includes(id) ? current.filter((item) => item !== id) : [...current, id]
+    );
+  };
+  const toggleAll = () => {
+    setOpenIds(allOpen ? [] : ARCHIVE_NOTES.map((note) => note.id));
+  };
 
   return (
     <section
@@ -1447,52 +1451,157 @@ function ArchiveCarousel() {
     >
       <div className="editorial-container section-pad">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-pampa/30 pb-6">
-          <div className="min-w-0 basis-full sm:basis-auto sm:max-w-[70%]">
-            <p className="font-mono text-base">Archivo del barrio</p>
+          <div className="min-w-0 max-w-2xl">
+            <p className="font-mono text-base">Archivo del barrio · 1889 → Hoy</p>
             <h2
               id="historia-titulo"
-              className="mt-2 font-serif text-[clamp(2rem,4.5vw,3.5rem)] font-semibold leading-[1.05]"
+              className="mt-2 font-display text-[clamp(2rem,4.5vw,3.5rem)] font-semibold uppercase leading-[0.95]"
             >
               De los corrales al Mataderos de hoy
             </h2>
+            <p className="mt-2.5 text-base leading-relaxed text-pampa/85 sm:text-lg">
+              Tocá cada pieza para destapar la foto de época, el dato puntual y cómo sigue viva hoy en el barrio.
+            </p>
           </div>
-          <SnapButtons
-            dark
-            prevLabel="Archivo anterior"
-            nextLabel="Archivo siguiente"
-            onPrev={() => scrollSnap(scroller.current, -1)}
-            onNext={() => scrollSnap(scroller.current, 1)}
-          />
+          <div className="flex flex-wrap items-center gap-2.5">
+            <span
+              aria-live="polite"
+              className="inline-flex min-h-[48px] items-center border border-pampa/35 bg-carbon/20 px-3.5 font-mono text-sm tabular-nums text-pampa"
+            >
+              {openIds.length}/{ARCHIVE_NOTES.length} destapadas
+            </span>
+            <button
+              type="button"
+              onClick={toggleAll}
+              className="inline-flex min-h-[48px] items-center rounded-[4px] border border-pampa/50 px-4 font-semibold text-pampa color-field hover:bg-pampa hover:text-carbon"
+            >
+              {allOpen ? 'Cerrar todas' : 'Destapar todas'}
+            </button>
+            <Link
+              href="/notas/historia-de-mataderos"
+              className="inline-flex min-h-[48px] items-center gap-2 rounded-[4px] bg-pampa px-4 font-semibold text-carbon color-field hover:bg-pampa-surface"
+            >
+              Ver historia completa
+              <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+            </Link>
+          </div>
         </div>
 
-        <div
-          ref={scroller}
-          role="region"
-          aria-label="Historia y notas de archivo"
-          tabIndex={0}
-          className="snap-row -mx-[var(--gutter)] flex items-stretch gap-2 overflow-x-auto px-[var(--gutter)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-        >
-          {ARCHIVE_NOTES.map((note, index) => (
-            <article
-              key={note.id}
-              data-snap-card
-              className={`${ARCHIVE_WIDTHS[index % ARCHIVE_WIDTHS.length]} flex shrink-0 snap-start flex-col border border-pampa/40 p-6`}
-            >
-              <p className="font-serif text-[clamp(2.5rem,4vw,3.75rem)] font-semibold leading-none">
-                {note.dateLabel}
-              </p>
-              <p className="mt-4 font-mono text-base">{note.category}</p>
-              <h3 className="mt-2 font-serif text-[clamp(1.5rem,2vw,1.85rem)] font-semibold leading-snug">
-                <Link href={note.href} className="underline decoration-pampa/40 underline-offset-4">
-                  {note.title}
-                </Link>
-              </h3>
-              <p className="mt-4 text-lg leading-relaxed">{note.summary}</p>
-              <Link href={note.href} className="mt-4 inline-flex min-h-[48px] items-center font-semibold underline underline-offset-4">
-                Leer la nota
-              </Link>
-            </article>
-          ))}
+        <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+          {ARCHIVE_NOTES.map((note) => {
+            const isOpen = openIds.includes(note.id);
+            const photo: Foto = FOTOS[note.photoId];
+
+            if (!isOpen) {
+              return (
+                <article
+                  key={note.id}
+                  className="flex min-h-[240px] border border-pampa/45 bg-carbon/20 color-field hover:border-pampa hover:bg-carbon/35"
+                >
+                  <button
+                    type="button"
+                    aria-expanded={false}
+                    onClick={() => togglePiece(note.id)}
+                    className="group flex h-full w-full flex-col justify-between p-5 text-left sm:p-6"
+                  >
+                    <div className="flex w-full items-center justify-between gap-3">
+                      <span className="font-mono text-xs uppercase tracking-wider text-pampa/80">
+                        {note.orderLabel} · {note.category}
+                      </span>
+                      <span className="inline-flex items-center gap-1 border border-pampa/40 px-2.5 py-1 font-mono text-xs uppercase text-pampa color-field group-hover:border-pampa group-hover:bg-pampa group-hover:text-carbon">
+                        <Plus className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
+                        Destapar
+                      </span>
+                    </div>
+
+                    <div className="my-5">
+                      <p className="font-display text-[clamp(3.25rem,5vw,4.5rem)] font-semibold uppercase leading-[0.88] tracking-tight text-pampa">
+                        {note.dateLabel}
+                      </p>
+                      <h3 className="mt-3 font-serif text-xl font-semibold leading-snug text-pampa sm:text-2xl">
+                        {note.title}
+                      </h3>
+                      <p className="mt-2 text-base leading-relaxed text-pampa/85">{note.hook}</p>
+                    </div>
+
+                    <span className="font-mono text-xs uppercase tracking-wider text-pampa/75">
+                      Tocá para ver la foto y el dato
+                    </span>
+                  </button>
+                </article>
+              );
+            }
+
+            return (
+              <article
+                key={note.id}
+                className="flex flex-col border border-pampa bg-pampa-surface text-carbon color-field"
+              >
+                <button
+                  type="button"
+                  aria-expanded={true}
+                  onClick={() => togglePiece(note.id)}
+                  className="flex min-h-[48px] w-full items-center justify-between gap-3 border-b border-carbon/15 bg-pampa px-5 py-3 text-left transition-colors hover:bg-pampa-deep focus-visible:!outline-chicago"
+                >
+                  <span className="font-mono text-xs font-semibold uppercase tracking-wider text-chicago">
+                    {note.orderLabel} · {note.dateLabel} · {note.category}
+                  </span>
+                  <span className="inline-flex items-center gap-1 border border-carbon/30 px-2.5 py-1 font-mono text-xs uppercase text-carbon">
+                    <Minus className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
+                    Cerrar
+                  </span>
+                </button>
+
+                <figure className="border-b border-carbon/15">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-carbon">
+                    <PhotoFill
+                      src={photo.src}
+                      alt={photo.alt}
+                      objectPosition={note.imagePosition ?? photo.objectPosition}
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                    />
+                  </div>
+                  <figcaption className="flex items-center justify-between gap-2 bg-pampa px-4 py-1.5 font-mono text-[11px] text-carbon/75">
+                    <span className="truncate">{photo.taken}</span>
+                    <span className="shrink-0 truncate">Foto: {photo.author}</span>
+                  </figcaption>
+                </figure>
+
+                <div className="flex flex-1 flex-col p-5">
+                  <h3 className="font-serif text-xl font-semibold leading-snug text-carbon">
+                    {note.title}
+                  </h3>
+                  <p className="mt-2 text-base leading-relaxed text-carbon/85">{note.summary}</p>
+
+                  <dl className="mt-4 divide-y divide-carbon/15 border-y border-carbon/15 text-sm">
+                    {note.facts.map((fact) => (
+                      <div key={fact.label} className="flex flex-col gap-0.5 py-2 sm:flex-row sm:justify-between sm:gap-3">
+                        <dt className="shrink-0 font-mono text-xs uppercase tracking-wide text-carbon/70">
+                          {fact.label}
+                        </dt>
+                        <dd className="font-medium text-carbon sm:text-right">{fact.value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+
+                  <p className="mt-3 border-l-2 border-chicago bg-pampa px-3 py-2 text-sm leading-snug text-carbon/90">
+                    <span className="font-mono text-xs font-semibold uppercase text-chicago">Hoy · </span>
+                    {note.todayNote}
+                  </p>
+
+                  <div className="mt-auto pt-4">
+                    <Link
+                      href={note.href}
+                      className="inline-flex min-h-[48px] items-center gap-2 font-semibold text-chicago underline underline-offset-4 hover:text-chicago-dark focus-visible:!outline-chicago"
+                    >
+                      Leer la crónica completa
+                      <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+                    </Link>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

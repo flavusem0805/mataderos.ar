@@ -1,3 +1,5 @@
+import type { FotoId } from './notas/media';
+
 export type BusinessCategory =
   | 'Mascotas'
   | 'Gastronomía'
@@ -644,12 +646,23 @@ export interface AgendaVenue {
   description: string;
 }
 
+export interface ArchiveFact {
+  label: string;
+  value: string;
+}
+
 export interface ArchiveNote {
   id: string;
+  orderLabel: string;
   dateLabel: string;
   category: string;
   title: string;
+  hook: string;
   summary: string;
+  facts: ArchiveFact[];
+  todayNote: string;
+  photoId: FotoId;
+  imagePosition?: string;
   href: string;
 }
 
@@ -721,48 +734,106 @@ export const AGENDA_VENUES: AgendaVenue[] = [
 export const ARCHIVE_NOTES: ArchiveNote[] = [
   {
     id: 'archivo-1889',
+    orderLabel: '01',
     dateLabel: '1889',
     category: 'Origen',
     title: 'La piedra fundamental y Nueva Chicago',
+    hook: 'Cómo nació el pueblo alrededor del nuevo matadero.',
     summary:
-      'El 14 de abril queda como aniversario del barrio. El nombre industrial y el nombre popular convivieron décadas.',
+      'El 14 de abril de 1889 se puso la piedra fundamental del Nuevo Matadero Público. Entre el apodo industrial «Nueva Chicago» y la faena se armó un barrio entero.',
+    facts: [
+      { label: 'Aniversario', value: '14 de abril (piedra fundamental, 1889)' },
+      { label: 'Nombre oficial', value: 'Mataderos, en nomenclatura desde 1972' }
+    ],
+    todayNote: 'Su centro original sigue siendo el casco de Lisandro de la Torre y Av. de los Corrales.',
+    photoId: 'corralesViejos',
     href: '/notas/historia-de-mataderos'
   },
   {
     id: 'archivo-1901',
+    orderLabel: '02',
     dateLabel: '1901',
     category: 'Mercado',
     title: 'Empieza el Mercado Nacional de Hacienda',
+    hook: 'El predio que ordenó durante décadas el pulso del oeste.',
     summary:
-      'El 1 de mayo de 1901 el archivo toma como inicio oficial del mercado. La faena de vacunos había empezado en 1900.',
+      'El 1 de mayo de 1901 el archivo marca el inicio oficial del mercado, tras la primera faena de vacunos el 21 de marzo de 1900.',
+    facts: [
+      { label: 'Primera faena', value: '21 de marzo de 1900' },
+      { label: 'Concesión', value: 'Mercado de Liniers S.A. (Decreto 938/92)' }
+    ],
+    todayNote: 'Su antigua torre y administración en U hoy enmarcan La Recova y el Museo Criollo.',
+    photoId: 'torre',
     href: '/notas/mercado-nacional-de-hacienda'
   },
   {
+    id: 'archivo-torito',
+    orderLabel: '03',
+    dateLabel: '1909',
+    category: 'Personaje',
+    title: 'Justo Suárez, El Torito de Mataderos',
+    hook: 'De cargar medias reses en los corrales a ídolo popular.',
+    summary:
+      'Nació el 5 de enero de 1909 en Guaminí 2740. Antes de subir al ring fue canillita, lustrabotas, mucanguero y cargador de medias reses.',
+    facts: [
+      { label: 'Casa familiar', value: 'Guaminí 2740' },
+      { label: 'Apodo de barrio', value: 'Ganado en los corrales, antes del boxeo' }
+    ],
+    todayNote: 'Su busto sigue sobre Av. Alberdi y Murguiondo; la calle del estadio también lleva su nombre.',
+    photoId: 'bustoSuarez',
+    imagePosition: '50% 14%',
+    href: '/notas/justo-suarez-el-torito-de-mataderos'
+  },
+  {
     id: 'archivo-1911',
+    orderLabel: '04',
     dateLabel: '1911',
     category: 'Club',
     title: 'Nueva Chicago se funda en el puente',
+    hook: 'El club que guardó para siempre el nombre viejo del barrio.',
     summary:
-      'El 1 de julio, sobre el Cildáñez, un grupo de vecinos crea el club que conservó el nombre viejo del barrio.',
+      'El 1 de julio de 1911, sobre el puente del arroyo Cildáñez, un grupo de vecinos fundó el club que adoptó el verde y negro y conservó el nombre Nueva Chicago.',
+    facts: [
+      { label: 'Fundación', value: '1 de julio de 1911 (Los Unidos de Nueva Chicago)' },
+      { label: 'Estadio actual', value: 'Justo Suárez 6900, estrenado el 27 de octubre de 1940' }
+    ],
+    todayNote: 'Cancha y tribuna siguen activas en la República de Mataderos, frente a Los Perales.',
+    photoId: 'tribunaChicago',
     href: '/notas/club-atletico-nueva-chicago'
   },
   {
     id: 'archivo-1934',
+    orderLabel: '05',
     dateLabel: '1934',
     category: 'Monumento',
     title: 'El Resero se inaugura en la plazoleta',
+    hook: 'Un trabajador a caballo frente al edificio de piedra.',
     summary:
-      'La obra de Sarniguet, premiada en 1932, llega a Mataderos y se inaugura el 26 de mayo de 1934.',
+      'Modelado por Emilio Jacinto Sarniguet y premiado en el Salón Nacional de 1932, llegó a la entrada del mercado y se inauguró el 26 de mayo de 1934.',
+    facts: [
+      { label: 'Escultor', value: 'Emilio Jacinto Sarniguet (encargo de 1929)' },
+      { label: 'Declaratoria', value: 'Bien de interés histórico nacional (Decreto 769/2019)' }
+    ],
+    todayNote: 'Custodia la esquina de Lisandro de la Torre y Av. de los Corrales junto a la plazoleta.',
+    photoId: 'resero',
     href: '/notas/el-resero-de-mataderos'
   },
   {
-    id: 'archivo-torito',
-    dateLabel: '1909',
-    category: 'Personaje',
-    title: 'Justo Suárez, El Torito de Mataderos',
+    id: 'archivo-hoy',
+    orderLabel: '06',
+    dateLabel: 'Hoy',
+    category: 'Feria y casco',
+    title: '40 años de Feria y casco restaurado',
+    hook: 'De los corrales al paseo dominical y el reloj otra vez en hora.',
     summary:
-      'Nació en Guaminí 2740. Antes del ring fue mucanguero y cargador de medias reses en el barrio.',
-    href: '/notas/justo-suarez-el-torito-de-mataderos'
+      'Creada en 1986 para difundir artesanías y folklore, la Feria sigue cada domingo frente a La Recova, donde en 2026 volvió a andar el reloj francés Prost Frères.',
+    facts: [
+      { label: 'Feria de Mataderos', value: 'Desde 1986 (Decreto 3186), todos los domingos' },
+      { label: 'Obra en el casco', value: 'Reloj Prost Frères en marcha y 14.800 m² renovados (2026)' }
+    ],
+    todayNote: 'Domingos de feria frente al casco renovado y Museo Criollo abierto en Av. de los Corrales 6476.',
+    photoId: 'corrales',
+    href: '/notas/obras-la-recova-y-el-resero-noviembre-2026'
   }
 ];
 

@@ -1,3 +1,5 @@
+import { portalUrl } from './contact';
+
 export type EmprendedorCategory =
   | 'Artesanías'
   | 'Indumentaria'
@@ -130,5 +132,5 @@ export function getEmprendedorBySlug(slug: string): Emprendedor | undefined {
 }
 
 export function canonicalEmprendedor(slug: string): string {
-  return `https://mataderos.ar/emprendedores/${slug}`;
+  return portalUrl(`/emprendedores/${slug}`);
 }

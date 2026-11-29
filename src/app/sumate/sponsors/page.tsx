@@ -10,19 +10,20 @@ import { SumateViewTracker } from '@/components/sumate/SumateViewTracker';
 import { TrustBar } from '@/components/sumate/TrustBar';
 import { WhatsAppCta } from '@/components/sumate/WhatsAppCta';
 import { SUMATE_SPONSORS } from '@/content/sumate';
+import { portalUrl } from '@/lib/contact';
 import { FOTOS, type Foto } from '@/lib/notas/media';
 
 export const metadata: Metadata = {
   title: 'Sponsors y marcas locales | Sumate a Mataderos.ar',
   description:
     'Llegá a los vecinos que buscan, comparan y compran en Mataderos y Comuna 9. Presencia editorial en portada, WhatsApp/newsletter, contenido y eventos.',
-  alternates: { canonical: 'https://mataderos.ar/sumate/sponsors' },
+  alternates: { canonical: portalUrl('/sumate/sponsors') },
   robots: { index: true, follow: true },
   openGraph: {
     title: 'Sponsors y marcas locales | Mataderos.ar',
     description:
       'Audiencia barrial de Comuna 9, formatos editoriales cuidados y condiciones de lanzamiento en acceso anticipado.',
-    url: 'https://mataderos.ar/sumate/sponsors',
+    url: portalUrl('/sumate/sponsors'),
     locale: 'es_AR',
     type: 'website',
     images: [
@@ -48,7 +49,7 @@ const JSON_LD = {
     {
       '@type': 'Service',
       name: 'Patrocinios y formatos editoriales en Mataderos.ar',
-      url: 'https://mataderos.ar/sumate/sponsors',
+      url: portalUrl('/sumate/sponsors'),
       areaServed: {
         '@type': 'AdministrativeArea',
         name: 'Mataderos, Comuna 9, Ciudad Autónoma de Buenos Aires'
@@ -56,19 +57,19 @@ const JSON_LD = {
       provider: {
         '@type': 'Organization',
         name: 'Mataderos.ar',
-        url: 'https://mataderos.ar'
+        url: portalUrl()
       }
     },
     {
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://mataderos.ar' },
-        { '@type': 'ListItem', position: 2, name: 'Sumate', item: 'https://mataderos.ar/sumate' },
+        { '@type': 'ListItem', position: 1, name: 'Inicio', item: portalUrl() },
+        { '@type': 'ListItem', position: 2, name: 'Sumate', item: portalUrl('/sumate') },
         {
           '@type': 'ListItem',
           position: 3,
           name: 'Sponsors',
-          item: 'https://mataderos.ar/sumate/sponsors'
+          item: portalUrl('/sumate/sponsors')
         }
       ]
     }

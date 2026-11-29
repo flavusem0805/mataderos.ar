@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowUpRight, FileText, MapPin } from 'lucide-react';
 import { NotaFrame } from '@/components/notas/NotaFrame';
 import { CopyLinkButton } from '@/components/emprendedores/CopyLinkButton';
+import { portalUrl } from '@/lib/contact';
 import {
   canonicalEmprendedor,
   getEmprendedores,
@@ -32,6 +33,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title: `${emprendedor.displayName} · Emprendedores · Mataderos.ar`,
     description: emprendedor.offerText.slice(0, 155),
     alternates: { canonical: url },
+    robots: emprendedor.isDemo
+      ? { index: false, follow: true }
+      : { index: true, follow: true },
     openGraph: {
       title: `${emprendedor.displayName} · Emprendedores verificados · Mataderos.ar`,
       description: emprendedor.tagline,
@@ -71,12 +75,12 @@ export default async function EmprendedorDetailPage({ params }: PageProps) {
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://mataderos.ar' },
+          { '@type': 'ListItem', position: 1, name: 'Inicio', item: portalUrl() },
           {
             '@type': 'ListItem',
             position: 2,
             name: 'Emprendedores',
-            item: 'https://mataderos.ar/emprendedores'
+            item: portalUrl('/emprendedores')
           },
           { '@type': 'ListItem', position: 3, name: item.displayName, item: url }
         ]

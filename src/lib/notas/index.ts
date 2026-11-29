@@ -5,6 +5,7 @@ import { FERIA } from './clusters/feria';
 import { HISTORIA } from './clusters/historia';
 import { PATRIMONIO } from './clusters/patrimonio';
 import { QUE_HACER } from './clusters/que-hacer';
+import { portalUrl } from '../contact';
 import { FOTOS } from './media';
 import type { Bloque, Nota, NotaResuelta } from './types';
 
@@ -183,7 +184,7 @@ export function formatFecha(iso: string): string {
 }
 
 export function canonicalNota(slug: string): string {
-  return `https://mataderos.ar/notas/${slug}`;
+  return portalUrl(`/notas/${slug}`);
 }
 
 export type { NotaResuelta };

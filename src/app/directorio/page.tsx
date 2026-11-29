@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { NotaFrame } from '@/components/notas/NotaFrame';
 import { DirectoryExplorer } from '@/components/directorio/DirectoryExplorer';
+import { portalUrl } from '@/lib/contact';
 import { fetchBusinesses, fetchEmprendedores } from '@/lib/supabase';
 
 export const revalidate = 300;
@@ -11,12 +12,12 @@ export const metadata: Metadata = {
   title: 'Directorio de comercios y emprendedores de Mataderos · Mataderos.ar',
   description:
     'Directorio de comercios de calle, puestos de la Feria de Mataderos y emprendedores verificados de la Comuna 9. Filtrá por rubro, zona, horario y modalidad.',
-  alternates: { canonical: 'https://mataderos.ar/directorio' },
+  alternates: { canonical: portalUrl('/directorio') },
   openGraph: {
     title: 'Directorio de comercios y emprendedores · Mataderos.ar',
     description:
       'Encontrá comercios abiertos sobre Av. Alberdi, Emilio Castro, La Recova y Eva Perón, además de emprendedores verificados de la Feria de Mataderos.',
-    url: 'https://mataderos.ar/directorio',
+    url: portalUrl('/directorio'),
     locale: 'es_AR',
     type: 'website'
   }
@@ -36,14 +37,14 @@ export default async function DirectorioPage() {
         name: 'Directorio de comercios y emprendedores de Mataderos',
         description:
           'Directorio de comercios locales y emprendedores verificados de Mataderos, Comuna 9, CABA.',
-        url: 'https://mataderos.ar/directorio',
+        url: portalUrl('/directorio'),
         inLanguage: 'es-AR'
       },
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://mataderos.ar' },
-          { '@type': 'ListItem', position: 2, name: 'Directorio', item: 'https://mataderos.ar/directorio' }
+          { '@type': 'ListItem', position: 1, name: 'Inicio', item: portalUrl() },
+          { '@type': 'ListItem', position: 2, name: 'Directorio', item: portalUrl('/directorio') }
         ]
       }
     ]

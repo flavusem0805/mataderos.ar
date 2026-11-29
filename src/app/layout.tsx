@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import localFont from 'next/font/local';
 import { Fraunces, IBM_Plex_Mono, Source_Sans_3 } from 'next/font/google';
+import { PORTAL_URL } from '@/lib/contact';
 import './globals.css';
 
 // Big Shoulders Display is not in this Next.js Google font catalog
@@ -38,7 +39,7 @@ const mono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://mataderos.ar'),
+  metadataBase: new URL(PORTAL_URL),
   title: 'Mataderos.ar — Comunidad Barrial, Noticias y Guía de Comercios',
   description:
     'El portal de Mataderos, Comuna 9 (CABA). Nuevas aperturas, agenda de la Feria y La Recova, historia viva y Web Oficial para comercios del barrio.',
@@ -46,7 +47,7 @@ export const metadata: Metadata = {
     title: 'Mataderos.ar — Comunidad Barrial, Noticias y Guía de Comercios',
     description:
       'Comercios de cercanía, oficios del barrio, aperturas y memoria viva entre La Recova, Emilio Castro y Avenida Alberdi.',
-    url: 'https://mataderos.ar',
+    url: PORTAL_URL,
     siteName: 'Mataderos.ar',
     locale: 'es_AR',
     type: 'website',

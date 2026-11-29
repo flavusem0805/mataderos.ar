@@ -13,7 +13,7 @@ import { SumateViewTracker } from '@/components/sumate/SumateViewTracker';
 import { TrustBar } from '@/components/sumate/TrustBar';
 import { WhatsAppCta } from '@/components/sumate/WhatsAppCta';
 import { SUMATE_TRUST_ITEMS, type SumateFaqItem } from '@/content/sumate';
-import { whatsappUrl } from '@/lib/contact';
+import { portalUrl, whatsappUrl } from '@/lib/contact';
 import type { SumateDesiredPlan } from '@/lib/slugs';
 import { FERIA_Y_GRATIS_PLANS, isSumatePlanId, type SumatePlanId } from '@/lib/sumate-plans';
 import { fetchEmprendedores, fetchTakenSlugs } from '@/lib/supabase';
@@ -24,13 +24,13 @@ export const metadata: Metadata = {
   title: 'Feria y emprendedores | Sumate a Mataderos.ar',
   description:
     'Puestos de la Feria de Mataderos, artesanos y emprendimientos del barrio: que el domingo te encuentren en el predio y en la semana te escriban por WhatsApp.',
-  alternates: { canonical: 'https://mataderos.ar/sumate/emprendedores' },
+  alternates: { canonical: portalUrl('/sumate/emprendedores') },
   robots: { index: true, follow: true },
   openGraph: {
     title: 'Feria y emprendedores | Sumate a Mataderos.ar',
     description:
       'Ficha gratis para siempre en la guía del barrio y plan Feria en acceso anticipado con fotos reales, QR de puesto y catálogo por WhatsApp.',
-    url: 'https://mataderos.ar/sumate/emprendedores',
+    url: portalUrl('/sumate/emprendedores'),
     locale: 'es_AR',
     type: 'website',
     images: [
@@ -90,7 +90,7 @@ const JSON_LD = {
     {
       '@type': 'Service',
       name: 'Presencia para feriantes y emprendedores en Mataderos.ar',
-      url: 'https://mataderos.ar/sumate/emprendedores',
+      url: portalUrl('/sumate/emprendedores'),
       areaServed: {
         '@type': 'AdministrativeArea',
         name: 'Feria de Mataderos, Comuna 9, Ciudad Autónoma de Buenos Aires'
@@ -122,13 +122,13 @@ const JSON_LD = {
     {
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://mataderos.ar' },
-        { '@type': 'ListItem', position: 2, name: 'Sumate', item: 'https://mataderos.ar/sumate' },
+        { '@type': 'ListItem', position: 1, name: 'Inicio', item: portalUrl() },
+        { '@type': 'ListItem', position: 2, name: 'Sumate', item: portalUrl('/sumate') },
         {
           '@type': 'ListItem',
           position: 3,
           name: 'Emprendedores y Feria',
-          item: 'https://mataderos.ar/sumate/emprendedores'
+          item: portalUrl('/sumate/emprendedores')
         }
       ]
     }

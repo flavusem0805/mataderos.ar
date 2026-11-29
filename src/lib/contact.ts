@@ -6,6 +6,12 @@ export const PORTAL_URL = 'https://mataderos.ar';
 export const OPERATOR_NAME = 'Atipika Digital';
 export const OPERATOR_URL = 'https://atipikadigital.com';
 
+export function portalUrl(path = ''): string {
+  const clean = path.trim();
+  if (!clean || clean === '/') return PORTAL_URL;
+  return `${PORTAL_URL}${clean.startsWith('/') ? clean : `/${clean}`}`;
+}
+
 export function whatsappUrl(message?: string): string {
   const base = `https://wa.me/${PORTAL_WHATSAPP_NUMBER}`;
   if (!message) return base;

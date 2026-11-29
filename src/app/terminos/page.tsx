@@ -7,6 +7,7 @@ import {
   OPERATOR_URL,
   PORTAL_EMAIL,
   PORTAL_WHATSAPP_DISPLAY,
+  portalUrl,
   whatsappUrl
 } from '@/lib/contact';
 
@@ -14,11 +15,12 @@ export const metadata: Metadata = {
   title: 'Términos y condiciones · Mataderos.ar',
   description:
     'Condiciones de uso del portal Mataderos.ar, alcance de la verificación de emprendedores y comercios, y marco legal.',
-  alternates: { canonical: 'https://mataderos.ar/terminos' },
+  alternates: { canonical: portalUrl('/terminos') },
+  robots: { index: false, follow: true },
   openGraph: {
     title: 'Términos y condiciones · Mataderos.ar',
     description: 'Condiciones de uso del portal barrial Mataderos.ar.',
-    url: 'https://mataderos.ar/terminos',
+    url: portalUrl('/terminos'),
     locale: 'es_AR',
     type: 'website'
   }

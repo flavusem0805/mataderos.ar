@@ -7,6 +7,7 @@ import {
   type GuiaSummaryData,
   type NotaCardData
 } from '@/components/notas/NotasPortada';
+import { portalUrl } from '@/lib/contact';
 import {
   ACTUALIDAD_FILTRO,
   GUIAS,
@@ -25,12 +26,12 @@ export const metadata: Metadata = {
   title: 'Notas de Mataderos · actualidad, historia, feria y cultura',
   description:
     'Actualidad, historia, feria, patrimonio y cultura de Mataderos, Comuna 9. Guías del barrio y notas, de la más reciente a la más antigua.',
-  alternates: { canonical: 'https://mataderos.ar/notas' },
+  alternates: { canonical: portalUrl('/notas') },
   openGraph: {
     title: 'Notas de Mataderos · actualidad, historia, feria y cultura',
     description:
       'Actualidad, historia, feria, patrimonio y cultura de Mataderos, Comuna 9. Guías del barrio y notas, de la más reciente a la más antigua.',
-    url: 'https://mataderos.ar/notas',
+    url: portalUrl('/notas'),
     locale: 'es_AR',
     type: 'website',
     images: NOTAS[0]?.image ? [{ url: NOTAS[0].image.src, alt: NOTAS[0].image.alt }] : undefined
@@ -110,7 +111,7 @@ export default function NotasIndexPage() {
     name: 'Notas de Mataderos',
     description: 'Actualidad, historia, feria, patrimonio y cultura de Mataderos.',
     inLanguage: 'es-AR',
-    url: 'https://mataderos.ar/notas',
+    url: portalUrl('/notas'),
     mainEntity: {
       '@type': 'ItemList',
       itemListElement: NOTAS.map((nota, index) => ({

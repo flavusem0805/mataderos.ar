@@ -7,6 +7,7 @@ import {
   OPERATOR_URL,
   PORTAL_EMAIL,
   PORTAL_WHATSAPP_DISPLAY,
+  portalUrl,
   whatsappUrl
 } from '@/lib/contact';
 
@@ -14,11 +15,12 @@ export const metadata: Metadata = {
   title: 'Política de privacidad · Mataderos.ar',
   description:
     'Cómo tratamos los datos personales en Mataderos.ar conforme a la Ley 25.326 de Protección de Datos Personales.',
-  alternates: { canonical: 'https://mataderos.ar/privacidad' },
+  alternates: { canonical: portalUrl('/privacidad') },
+  robots: { index: false, follow: true },
   openGraph: {
     title: 'Política de privacidad · Mataderos.ar',
     description: 'Política de privacidad y protección de datos personales de Mataderos.ar.',
-    url: 'https://mataderos.ar/privacidad',
+    url: portalUrl('/privacidad'),
     locale: 'es_AR',
     type: 'website'
   }

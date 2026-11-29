@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { NotaFrame } from '@/components/notas/NotaFrame';
 import { AgendaExplorer } from '@/components/agenda/AgendaExplorer';
+import { portalUrl } from '@/lib/contact';
 import { fetchAgendaItems } from '@/lib/supabase';
 
 export const revalidate = 300;
@@ -10,12 +11,12 @@ export const metadata: Metadata = {
   title: 'Agenda de Mataderos · Cartelera con fuente · Mataderos.ar',
   description:
     'Agenda actualizada de Mataderos: Cine Teatro El Plata, Feria de Mataderos, Centro Cultural Macedonio Fernández, SALE MATADEROS y actividades del barrio.',
-  alternates: { canonical: 'https://mataderos.ar/agenda' },
+  alternates: { canonical: portalUrl('/agenda') },
   openGraph: {
     title: 'Agenda de Mataderos · Mataderos.ar',
     description:
       'Actividades con fecha y fuente en Mataderos. Filtrá por sede, categoría o entrada libre y descargá la fecha (.ics).',
-    url: 'https://mataderos.ar/agenda',
+    url: portalUrl('/agenda'),
     locale: 'es_AR',
     type: 'website'
   }

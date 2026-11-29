@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next';
-import { PORTAL_URL } from '@/lib/contact';
+import { portalUrl } from '@/lib/contact';
 import { canonicalEmprendedor } from '@/lib/emprendedores';
 import { NOTAS, canonicalNota } from '@/lib/notas';
 import { getSupabaseClient } from '@/lib/supabase';
@@ -43,79 +43,61 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return [
     {
-      url: PORTAL_URL,
+      url: portalUrl(),
       lastModified: newest,
       changeFrequency: 'weekly',
       priority: 1
     },
     {
-      url: `${PORTAL_URL}/directorio`,
+      url: portalUrl('/directorio'),
       lastModified: newest,
       changeFrequency: 'weekly',
       priority: 0.9
     },
     {
-      url: `${PORTAL_URL}/agenda`,
+      url: portalUrl('/agenda'),
       lastModified: newest,
       changeFrequency: 'weekly',
       priority: 0.9
     },
     {
-      url: `${PORTAL_URL}/sumate`,
+      url: portalUrl('/sumate'),
       lastModified: newest,
       changeFrequency: 'weekly',
       priority: 0.8
     },
     {
-      url: `${PORTAL_URL}/sumate/emprendedores`,
+      url: portalUrl('/sumate/emprendedores'),
       lastModified: newest,
       changeFrequency: 'weekly',
       priority: 0.8
     },
     {
-      url: `${PORTAL_URL}/sumate/comercios`,
+      url: portalUrl('/sumate/comercios'),
       lastModified: newest,
       changeFrequency: 'weekly',
       priority: 0.8
     },
     {
-      url: `${PORTAL_URL}/sumate/sponsors`,
+      url: portalUrl('/sumate/sponsors'),
       lastModified: newest,
       changeFrequency: 'weekly',
       priority: 0.7
     },
     {
-      url: `${PORTAL_URL}/emprendedores`,
+      url: portalUrl('/emprendedores'),
       lastModified: newest,
       changeFrequency: 'weekly',
       priority: 0.7
     },
     {
-      url: `${PORTAL_URL}/terminos`,
-      lastModified: newest,
-      changeFrequency: 'yearly',
-      priority: 0.2
-    },
-    {
-      url: `${PORTAL_URL}/privacidad`,
-      lastModified: newest,
-      changeFrequency: 'yearly',
-      priority: 0.2
-    },
-    {
-      url: `${PORTAL_URL}/notas`,
+      url: portalUrl('/notas'),
       lastModified: newest,
       changeFrequency: 'weekly',
       priority: 0.9
-    },
-    {
-      url: `${PORTAL_URL}/notas/creditos`,
-      lastModified: newest,
-      changeFrequency: 'yearly',
-      priority: 0.2
     },
     ...businesses.map((biz) => ({
-      url: `${PORTAL_URL}/comercio/${biz.slug}`,
+      url: portalUrl(`/comercio/${biz.slug}`),
       lastModified: newest,
       changeFrequency: 'weekly' as const,
       priority: 0.7

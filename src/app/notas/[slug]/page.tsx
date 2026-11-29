@@ -8,6 +8,7 @@ import { NotaFrame, RichText } from '@/components/notas/NotaFrame';
 const ElPlataInstagram = dynamic(() =>
   import('@/components/notas/ElPlataInstagram').then((mod) => mod.ElPlataInstagram)
 );
+import { portalUrl } from '@/lib/contact';
 import {
   NOTAS,
   canonicalNota,
@@ -53,8 +54,8 @@ export async function generateMetadata({ params }: NotaPageProps): Promise<Metad
 
 function crumbJson(nota: NotaResuelta, pilar?: NotaResuelta) {
   const items = [
-    { name: 'Inicio', item: 'https://mataderos.ar/' },
-    { name: 'Notas', item: 'https://mataderos.ar/notas' }
+    { name: 'Inicio', item: portalUrl() },
+    { name: 'Notas', item: portalUrl('/notas') }
   ];
   if (pilar) items.push({ name: pilar.title, item: canonicalNota(pilar.slug) });
   items.push({ name: nota.title, item: canonicalNota(nota.slug) });
@@ -78,10 +79,10 @@ function articleJson(nota: NotaResuelta) {
     datePublished: nota.publishedAt,
     dateModified: nota.publishedAt,
     mainEntityOfPage: canonicalNota(nota.slug),
-    image: [nota.image ? `https://mataderos.ar${nota.image.src}` : 'https://mataderos.ar/og-image.jpg'],
+    image: [nota.image ? portalUrl(nota.image.src) : portalUrl('/og-image.jpg')],
     articleSection: nota.category,
-    author: { '@type': 'Organization', name: 'Mataderos.ar', url: 'https://mataderos.ar' },
-    publisher: { '@type': 'Organization', name: 'Mataderos.ar', url: 'https://mataderos.ar' }
+    author: { '@type': 'Organization', name: 'Mataderos.ar', url: portalUrl() },
+    publisher: { '@type': 'Organization', name: 'Mataderos.ar', url: portalUrl() }
   };
 }
 

@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { NotaFrame } from '@/components/notas/NotaFrame';
 import { EmprendedoresDirectory } from '@/components/emprendedores/EmprendedoresDirectory';
+import { portalUrl } from '@/lib/contact';
 import { fetchEmprendedores } from '@/lib/supabase';
 
 export const revalidate = 300;
@@ -11,12 +12,12 @@ export const metadata: Metadata = {
   title: 'Emprendedores del barrio verificados · Mataderos.ar',
   description:
     'Directorio de feriantes y emprendedores verificados de la Feria de Mataderos, La Recova y Comuna 9.',
-  alternates: { canonical: 'https://mataderos.ar/emprendedores' },
+  alternates: { canonical: portalUrl('/emprendedores') },
   openGraph: {
     title: 'Emprendedores del barrio verificados · Mataderos.ar',
     description:
       'Puestos de la Feria de Mataderos, artesanos y emprendimientos verificados del barrio.',
-    url: 'https://mataderos.ar/emprendedores',
+    url: portalUrl('/emprendedores'),
     locale: 'es_AR',
     type: 'website'
   }

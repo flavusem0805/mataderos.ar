@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next';
-import { PORTAL_URL } from '@/lib/contact';
+import { portalUrl } from '@/lib/contact';
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -8,7 +8,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: '/',
       disallow: ['/api/', '/admin/', '/panel/', '/onboarding/', '/entrar/']
     },
-    sitemap: `${PORTAL_URL}/sitemap.xml`,
-    host: PORTAL_URL
+    sitemap: portalUrl('/sitemap.xml')
   };
 }

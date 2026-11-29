@@ -1,8 +1,14 @@
+import type { Metadata } from 'next';
 import PortalClient, { type HomeNote } from '@/components/PortalClient';
+import { PORTAL_URL } from '@/lib/contact';
 import { formatFecha, notasRecientes } from '@/lib/notas';
 import { fetchAgendaItems } from '@/lib/supabase';
 
 export const revalidate = 300;
+
+export const metadata: Metadata = {
+  alternates: { canonical: PORTAL_URL }
+};
 
 export default async function HomePage() {
   const agendaItems = await fetchAgendaItems();

@@ -13,7 +13,7 @@ import { SumateViewTracker } from '@/components/sumate/SumateViewTracker';
 import { TrustBar } from '@/components/sumate/TrustBar';
 import { WhatsAppCta } from '@/components/sumate/WhatsAppCta';
 import { SUMATE_FAQ, SUMATE_TRUST_ITEMS } from '@/content/sumate';
-import { whatsappUrl } from '@/lib/contact';
+import { portalUrl, whatsappUrl } from '@/lib/contact';
 import type { SumateDesiredPlan } from '@/lib/slugs';
 import { COMERCIO_PLANS, isSumatePlanId, type SumatePlanId } from '@/lib/sumate-plans';
 import { fetchTakenSlugs } from '@/lib/supabase';
@@ -24,13 +24,13 @@ export const metadata: Metadata = {
   title: 'Comercios del barrio | Sumate a Mataderos.ar',
   description:
     'Más clientes de Mataderos para tu local o servicio: te ponemos en la guía del barrio, en Google y en WhatsApp. Ficha gratis y planes gestionados en acceso anticipado.',
-  alternates: { canonical: 'https://mataderos.ar/sumate/comercios' },
+  alternates: { canonical: portalUrl('/sumate/comercios') },
   robots: { index: true, follow: true },
   openGraph: {
     title: 'Comercios del barrio | Sumate a Mataderos.ar',
     description:
       'Presencia gestionada y ficha gratuita para locales y servicios de Mataderos. Vos atendés; nosotros ordenamos fotos, horarios, catálogo y Google.',
-    url: 'https://mataderos.ar/sumate/comercios',
+    url: portalUrl('/sumate/comercios'),
     locale: 'es_AR',
     type: 'website',
     images: [
@@ -57,7 +57,7 @@ const JSON_LD = {
     {
       '@type': 'Service',
       name: 'Presencia gestionada para comercios de Mataderos',
-      url: 'https://mataderos.ar/sumate/comercios',
+      url: portalUrl('/sumate/comercios'),
       areaServed: {
         '@type': 'AdministrativeArea',
         name: 'Mataderos, Comuna 9, Ciudad Autónoma de Buenos Aires'
@@ -89,13 +89,13 @@ const JSON_LD = {
     {
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://mataderos.ar' },
-        { '@type': 'ListItem', position: 2, name: 'Sumate', item: 'https://mataderos.ar/sumate' },
+        { '@type': 'ListItem', position: 1, name: 'Inicio', item: portalUrl() },
+        { '@type': 'ListItem', position: 2, name: 'Sumate', item: portalUrl('/sumate') },
         {
           '@type': 'ListItem',
           position: 3,
           name: 'Comercios',
-          item: 'https://mataderos.ar/sumate/comercios'
+          item: portalUrl('/sumate/comercios')
         }
       ]
     }

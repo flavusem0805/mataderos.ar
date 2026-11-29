@@ -1429,6 +1429,7 @@ function ViviBand() {
 }
 
 function ArchiveCarousel() {
+  const scroller = useRef<HTMLDivElement>(null);
   const [openIds, setOpenIds] = useState<string[]>([]);
   if (ARCHIVE_NOTES.length === 0) return null;
 
@@ -1450,44 +1451,61 @@ function ArchiveCarousel() {
       className="relative z-10 bg-cuero text-pampa"
     >
       <div className="editorial-container section-pad">
-        <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-pampa/30 pb-6">
+        <div className="mb-6 flex flex-wrap items-end justify-between gap-4 border-b border-pampa/30 pb-5 sm:mb-8 sm:pb-6">
           <div className="min-w-0 max-w-2xl">
-            <p className="font-mono text-base">Archivo del barrio · 1889 → Hoy</p>
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+              <p className="font-mono text-sm sm:text-base">Archivo del barrio · 1889 → Hoy</p>
+              <span
+                aria-live="polite"
+                className="border border-pampa/35 bg-carbon/25 px-2.5 py-0.5 font-mono text-xs tabular-nums text-pampa sm:text-sm"
+              >
+                {openIds.length}/{ARCHIVE_NOTES.length} destapadas
+              </span>
+            </div>
             <h2
               id="historia-titulo"
               className="mt-2 font-display text-[clamp(2rem,4.5vw,3.5rem)] font-semibold uppercase leading-[0.95]"
             >
               De los corrales al Mataderos de hoy
             </h2>
-            <p className="mt-2.5 text-base leading-relaxed text-pampa/85 sm:text-lg">
+            <p className="mt-2 text-base leading-relaxed text-pampa/85 sm:mt-2.5 sm:text-lg">
               Tocá cada pieza para destapar la foto de época, el dato puntual y cómo sigue viva hoy en el barrio.
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-2.5">
-            <span
-              aria-live="polite"
-              className="inline-flex min-h-[48px] items-center border border-pampa/35 bg-carbon/20 px-3.5 font-mono text-sm tabular-nums text-pampa"
-            >
-              {openIds.length}/{ARCHIVE_NOTES.length} destapadas
-            </span>
+          <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={toggleAll}
-              className="inline-flex min-h-[48px] items-center rounded-[4px] border border-pampa/50 px-4 font-semibold text-pampa color-field hover:bg-pampa hover:text-carbon"
+              className="inline-flex min-h-[48px] items-center rounded-[4px] border border-pampa/50 px-4 text-sm font-semibold text-pampa color-field hover:bg-pampa hover:text-carbon sm:text-base"
             >
               {allOpen ? 'Cerrar todas' : 'Destapar todas'}
             </button>
             <Link
               href="/notas/historia-de-mataderos"
-              className="inline-flex min-h-[48px] items-center gap-2 rounded-[4px] bg-pampa px-4 font-semibold text-carbon color-field hover:bg-pampa-surface"
+              className="inline-flex min-h-[48px] items-center gap-2 rounded-[4px] bg-pampa px-4 text-sm font-semibold text-carbon color-field hover:bg-pampa-surface sm:text-base"
             >
               Ver historia completa
               <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
             </Link>
+            <div className="md:hidden">
+              <SnapButtons
+                dark
+                prevLabel="Pieza histórica anterior"
+                nextLabel="Pieza histórica siguiente"
+                onPrev={() => scrollSnap(scroller.current, -1)}
+                onNext={() => scrollSnap(scroller.current, 1)}
+              />
+            </div>
           </div>
         </div>
 
-        <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+        <div
+          ref={scroller}
+          role="region"
+          aria-label="Línea interactiva de historia de Mataderos"
+          tabIndex={0}
+          className="snap-row -mx-[var(--gutter)] flex items-stretch gap-3 overflow-x-auto px-[var(--gutter)] md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:px-0 lg:grid-cols-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
           {ARCHIVE_NOTES.map((note) => {
             const isOpen = openIds.includes(note.id);
             const photo: Foto = FOTOS[note.photoId];
@@ -1496,13 +1514,14 @@ function ArchiveCarousel() {
               return (
                 <article
                   key={note.id}
-                  className="flex min-h-[240px] border border-pampa/45 bg-carbon/20 color-field hover:border-pampa hover:bg-carbon/35"
+                  data-snap-card
+                  className="flex min-h-[205px] w-[82vw] max-w-[23rem] shrink-0 snap-start border border-pampa/45 bg-carbon/20 color-field hover:border-pampa hover:bg-carbon/35 md:min-h-[240px] md:w-auto md:max-w-none"
                 >
                   <button
                     type="button"
                     aria-expanded={false}
                     onClick={() => togglePiece(note.id)}
-                    className="group flex h-full w-full flex-col justify-between p-5 text-left sm:p-6"
+                    className="group flex h-full w-full flex-col justify-between p-4 text-left sm:p-6"
                   >
                     <div className="flex w-full items-center justify-between gap-3">
                       <span className="font-mono text-xs uppercase tracking-wider text-pampa/80">
@@ -1514,14 +1533,14 @@ function ArchiveCarousel() {
                       </span>
                     </div>
 
-                    <div className="my-5">
-                      <p className="font-display text-[clamp(3.25rem,5vw,4.5rem)] font-semibold uppercase leading-[0.88] tracking-tight text-pampa">
+                    <div className="my-3.5 sm:my-5">
+                      <p className="font-display text-[clamp(2.85rem,5vw,4.5rem)] font-semibold uppercase leading-[0.88] tracking-tight text-pampa">
                         {note.dateLabel}
                       </p>
-                      <h3 className="mt-3 font-serif text-xl font-semibold leading-snug text-pampa sm:text-2xl">
+                      <h3 className="mt-2.5 font-serif text-xl font-semibold leading-snug text-pampa sm:mt-3 sm:text-2xl">
                         {note.title}
                       </h3>
-                      <p className="mt-2 text-base leading-relaxed text-pampa/85">{note.hook}</p>
+                      <p className="mt-1.5 text-base leading-relaxed text-pampa/85 sm:mt-2">{note.hook}</p>
                     </div>
 
                     <span className="font-mono text-xs uppercase tracking-wider text-pampa/75">
@@ -1535,13 +1554,14 @@ function ArchiveCarousel() {
             return (
               <article
                 key={note.id}
-                className="flex flex-col border border-pampa bg-pampa-surface text-carbon color-field"
+                data-snap-card
+                className="flex w-[86vw] max-w-[24rem] shrink-0 snap-start flex-col border border-pampa bg-pampa-surface text-carbon color-field md:w-auto md:max-w-none"
               >
                 <button
                   type="button"
                   aria-expanded={true}
                   onClick={() => togglePiece(note.id)}
-                  className="flex min-h-[48px] w-full items-center justify-between gap-3 border-b border-carbon/15 bg-pampa px-5 py-3 text-left transition-colors hover:bg-pampa-deep focus-visible:!outline-chicago"
+                  className="flex min-h-[48px] w-full items-center justify-between gap-3 border-b border-carbon/15 bg-pampa px-4 py-3 text-left transition-colors hover:bg-pampa-deep focus-visible:!outline-chicago sm:px-5"
                 >
                   <span className="font-mono text-xs font-semibold uppercase tracking-wider text-chicago">
                     {note.orderLabel} · {note.dateLabel} · {note.category}
@@ -1558,7 +1578,7 @@ function ArchiveCarousel() {
                       src={photo.src}
                       alt={photo.alt}
                       objectPosition={note.imagePosition ?? photo.objectPosition}
-                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                      sizes="(max-width: 768px) 86vw, (max-width: 1200px) 50vw, 33vw"
                     />
                   </div>
                   <figcaption className="flex items-center justify-between gap-2 bg-pampa px-4 py-1.5 font-mono text-[11px] text-carbon/75">
@@ -1567,13 +1587,13 @@ function ArchiveCarousel() {
                   </figcaption>
                 </figure>
 
-                <div className="flex flex-1 flex-col p-5">
+                <div className="flex flex-1 flex-col p-4 sm:p-5">
                   <h3 className="font-serif text-xl font-semibold leading-snug text-carbon">
                     {note.title}
                   </h3>
                   <p className="mt-2 text-base leading-relaxed text-carbon/85">{note.summary}</p>
 
-                  <dl className="mt-4 divide-y divide-carbon/15 border-y border-carbon/15 text-sm">
+                  <dl className="mt-3 divide-y divide-carbon/15 border-y border-carbon/15 text-sm sm:mt-4">
                     {note.facts.map((fact) => (
                       <div key={fact.label} className="flex flex-col gap-0.5 py-2 sm:flex-row sm:justify-between sm:gap-3">
                         <dt className="shrink-0 font-mono text-xs uppercase tracking-wide text-carbon/70">
@@ -1589,7 +1609,7 @@ function ArchiveCarousel() {
                     {note.todayNote}
                   </p>
 
-                  <div className="mt-auto pt-4">
+                  <div className="mt-auto pt-3 sm:pt-4">
                     <Link
                       href={note.href}
                       className="inline-flex min-h-[48px] items-center gap-2 font-semibold text-chicago underline underline-offset-4 hover:text-chicago-dark focus-visible:!outline-chicago"

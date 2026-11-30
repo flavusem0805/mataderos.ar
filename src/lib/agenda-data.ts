@@ -851,6 +851,331 @@ export const AGENDA_ITEMS: AgendaItem[] = [
       url: 'https://buenosaires.gob.ar/gcaba_historico/ubicaciones-y-horarios'
     },
     relatedNotaSlug: 'la-fiab-en-mataderos'
+  },
+  {
+    id: 'primeros-auxilios-mascotas-2026-12-01',
+    venueId: 'comuna-9-mataderos',
+    venueName: 'Comuna 9 · Mataderos',
+    title: 'Taller de primeros auxilios para perros y gatos',
+    description:
+      'Encuentro dictado por especialistas para reconocer situaciones de urgencia en mascotas (dificultad respiratoria, hemorragias, traumatismos o intoxicaciones) y saber cómo asistirlas hasta llegar a la consulta veterinaria. Organizado por la Comuna 9 con cupos limitados; el GCBA informa la dirección exacta en Mataderos y el horario de ingreso al confirmar la inscripción.',
+    category: 'Comunidad',
+    barrio: 'Mataderos',
+    ambito: 'Mataderos',
+    place: 'Mataderos (sede exacta confirmada por GCBA al asignar cupo)',
+    mapsQuery: 'Mataderos, Comuna 9, CABA, Argentina',
+    startsAt: '2026-12-01T15:00:00-03:00',
+    endsAt: '2026-12-01T18:00:00-03:00',
+    timeLabel: 'Martes 1/12 por la tarde (horario exacto por confirmación)',
+    priceLabel: 'Gratuito · Inscripción online previa (cupos limitados)',
+    isFree: true,
+    highlightTag: 'Mascotas · Inscripción previa',
+    source: {
+      label: 'Formulario oficial GCBA (vía Avispados)',
+      url: 'https://www.formulariosgcba.gob.ar/lVPmwqM1YvLv7QepbBZ5/canal/facebook',
+      note: 'Confirmado por Avispados (28/11/2026) con enlace al formulario oficial del GCBA. Dirección exacta y hora de inicio se informan al confirmar el cupo.'
+    }
+  },
+  {
+    id: 'escuela-musica-6-inscripcion-2026-12-01',
+    venueId: 'escuela-musica-6',
+    venueName: 'Escuela de Música N° 6 (D.E. 13)',
+    title: 'Inscripción 2027 a la Escuela de Música gratuita de Mataderos',
+    description:
+      'Inscripción presencial al ciclo lectivo 2027 para chicos y chicas de 7 a 12/13 años en la Escuela de Música de Gestión Estatal de Mataderos (funciona en el edificio de la Escuela N° 3, turno vespertino a contraturno). Se enseñan instrumentos (piano, guitarra, violín, vientos, bandoneón, percusión), canto coral, orquesta y danzas folklóricas. Consultas previas al 4641-0679.',
+    category: 'Cultura',
+    barrio: 'Mataderos',
+    ambito: 'Mataderos',
+    place: 'Av. Larrazábal 1556 (entre Tapalqué y José E. Rodó) · Escuela N° 3',
+    mapsQuery: 'Av. Larrazabal 1556, Mataderos, CABA, Argentina',
+    startsAt: '2026-12-01T17:00:00-03:00',
+    endsAt: '2026-12-11T19:00:00-03:00',
+    isMultiDay: true,
+    dateBadge: '1 al 11 dic',
+    timeLabel: 'Lunes a viernes de 17:00 a 19:00 hs (del 1 al 11/12)',
+    priceLabel: 'Gratuita · Inscripción presencial (GCBA)',
+    isFree: true,
+    highlightTag: 'Educación musical · 7 a 13 años',
+    source: {
+      label: 'Cosas de Barrio',
+      url: 'https://cosasdebarrioweb.com.ar/2026/11/27/cuando-la-diversion-se-hace-musica/'
+    }
+  },
+  {
+    id: 'vantage-carina-plena-2026-12-04',
+    venueId: 'vantage',
+    venueName: 'VANTAGE Resto Bar',
+    title: 'Carina Plena en vivo',
+    description:
+      'Show en vivo de Carina Plena en el escenario de VANTAGE Resto Bar, sobre Av. Emilio Castro en Barrio Naón (Mataderos). Producción de La Boheme Live.',
+    category: 'Cultura',
+    barrio: 'Mataderos',
+    ambito: 'Mataderos',
+    place: 'Av. Emilio Castro 7614 · Barrio Naón',
+    mapsQuery: 'Av. Emilio Castro 7614, Mataderos, CABA, Argentina',
+    startsAt: '2026-12-04T21:00:00-03:00',
+    endsAt: '2026-12-04T23:30:00-03:00',
+    timeLabel: '21:00 hs',
+    priceLabel: 'Con entrada · Ver disponibilidad en Passline',
+    isFree: false,
+    highlightTag: 'Música en vivo · Barrio Naón',
+    source: {
+      label: 'Passline',
+      url: 'https://www.passline.com/eventos/carina-plena-vantage-583695'
+    }
+  },
+  {
+    id: 'vantage-kawsay-2026-12-05',
+    venueId: 'vantage',
+    venueName: 'VANTAGE Resto Bar',
+    title: 'Kawsay en vivo',
+    description:
+      'Recital de Kawsay en el escenario de VANTAGE Resto Bar, en el corredor gastronómico de Av. Emilio Castro (Barrio Naón, Mataderos).',
+    category: 'Cultura',
+    barrio: 'Mataderos',
+    ambito: 'Mataderos',
+    place: 'Av. Emilio Castro 7614 · Barrio Naón',
+    mapsQuery: 'Av. Emilio Castro 7614, Mataderos, CABA, Argentina',
+    startsAt: '2026-12-05T21:30:00-03:00',
+    endsAt: '2026-12-05T23:00:00-03:00',
+    timeLabel: '21:30 hs',
+    priceLabel: 'Entrada $10.000 (Passline)',
+    isFree: false,
+    highlightTag: 'Música en vivo · Barrio Naón',
+    source: {
+      label: 'Passline',
+      url: 'https://www.passline.com/eventos/kawsay-vantage'
+    }
+  },
+  {
+    id: 'vantage-la-35-band-2026-12-05',
+    venueId: 'vantage',
+    venueName: 'VANTAGE Resto Bar',
+    title: 'La 35 Band en vivo',
+    description:
+      'Noche de banda en vivo en VANTAGE Resto Bar (Av. Emilio Castro 7614, Barrio Naón). Entradas anticipadas en Passline con opción en puerta.',
+    category: 'Cultura',
+    barrio: 'Mataderos',
+    ambito: 'Mataderos',
+    place: 'Av. Emilio Castro 7614 · Barrio Naón',
+    mapsQuery: 'Av. Emilio Castro 7614, Mataderos, CABA, Argentina',
+    startsAt: '2026-12-05T22:30:00-03:00',
+    endsAt: '2026-12-06T01:00:00-03:00',
+    timeLabel: '22:30 hs',
+    priceLabel: 'Anticipada $10.000 · Puerta $15.000 (Passline)',
+    isFree: false,
+    highlightTag: 'Música en vivo · Barrio Naón',
+    source: {
+      label: 'Passline',
+      url: 'https://www.passline.com/eventos/la-35-band-vantage'
+    }
+  },
+  {
+    id: 'vantage-escuela-matices-2026-12-06',
+    venueId: 'vantage',
+    venueName: 'VANTAGE Resto Bar',
+    title: 'Escuela Matices Canto · Muestra en vivo',
+    description:
+      'Presentación de tarde de alumnos y cantantes de Escuela Matices Canto en el escenario de VANTAGE Resto Bar (Av. Emilio Castro 7614, Barrio Naón).',
+    category: 'Cultura',
+    barrio: 'Mataderos',
+    ambito: 'Mataderos',
+    place: 'Av. Emilio Castro 7614 · Barrio Naón',
+    mapsQuery: 'Av. Emilio Castro 7614, Mataderos, CABA, Argentina',
+    startsAt: '2026-12-06T15:00:00-03:00',
+    endsAt: '2026-12-06T18:00:00-03:00',
+    timeLabel: '15:00 hs',
+    priceLabel: 'Con entrada · Ver disponibilidad en Passline',
+    isFree: false,
+    highlightTag: 'Muestra de canto · Barrio Naón',
+    source: {
+      label: 'Passline',
+      url: 'https://www.passline.com/eventos/escuela-matices-canto'
+    }
+  },
+  {
+    id: 'vantage-rock-en-vantage-2026-12-07',
+    venueId: 'vantage',
+    venueName: 'VANTAGE Resto Bar',
+    title: 'Rock en VANTAGE: Fuego Cruzado, Dr Cover y Ascensor',
+    description:
+      'Fecha triple de rock en víspera del feriado del 8 de diciembre en Barrio Naón: Fuego Cruzado (pop rock), Dr Cover (clásicos de los 80 y 90) y Ascensor (power rock). Produce 27 Records Shows.',
+    category: 'Cultura',
+    barrio: 'Mataderos',
+    ambito: 'Mataderos',
+    place: 'Av. Emilio Castro 7614 · Barrio Naón',
+    mapsQuery: 'Av. Emilio Castro 7614, Mataderos, CABA, Argentina',
+    startsAt: '2026-12-07T21:00:00-03:00',
+    endsAt: '2026-12-07T23:30:00-03:00',
+    timeLabel: '21:00 hs (víspera de feriado)',
+    priceLabel: 'Entrada general $10.000 (Passline)',
+    isFree: false,
+    highlightTag: 'Rock · Víspera feriado',
+    source: {
+      label: 'Passline',
+      url: 'https://www.passline.com/eventos/rock-en-vantage'
+    }
+  },
+  {
+    id: 'vantage-abye-2026-12-11',
+    venueId: 'vantage',
+    venueName: 'VANTAGE Resto Bar',
+    title: 'ABYE en vivo',
+    description:
+      'Presentación de ABYE en vivo en VANTAGE Resto Bar, sobre Av. Emilio Castro 7614 (Barrio Naón, Mataderos).',
+    category: 'Cultura',
+    barrio: 'Mataderos',
+    ambito: 'Mataderos',
+    place: 'Av. Emilio Castro 7614 · Barrio Naón',
+    mapsQuery: 'Av. Emilio Castro 7614, Mataderos, CABA, Argentina',
+    startsAt: '2026-12-11T20:00:00-03:00',
+    endsAt: '2026-12-11T22:00:00-03:00',
+    timeLabel: '20:00 hs',
+    priceLabel: 'Entrada $12.000 (Passline)',
+    isFree: false,
+    highlightTag: 'Música en vivo · Barrio Naón',
+    source: {
+      label: 'Passline',
+      url: 'https://www.passline.com/eventos/abye-vantage'
+    }
+  },
+  {
+    id: 'vantage-ultra-disco-funk-2026-12-11',
+    venueId: 'vantage',
+    venueName: 'VANTAGE Resto Bar',
+    title: 'Fiesta Ultra Disco Funk',
+    description:
+      'Noche de disco y funk en VANTAGE Resto Bar (Av. Emilio Castro 7614, Barrio Naón). Producción de La Boheme Live.',
+    category: 'Cultura',
+    barrio: 'Mataderos',
+    ambito: 'Mataderos',
+    place: 'Av. Emilio Castro 7614 · Barrio Naón',
+    mapsQuery: 'Av. Emilio Castro 7614, Mataderos, CABA, Argentina',
+    startsAt: '2026-12-11T21:00:00-03:00',
+    endsAt: '2026-12-12T01:00:00-03:00',
+    timeLabel: '21:00 hs',
+    priceLabel: 'Con entrada · Ver disponibilidad en Passline',
+    isFree: false,
+    highlightTag: 'Fiesta · Disco & Funk',
+    source: {
+      label: 'Passline',
+      url: 'https://www.passline.com/eventos/fiesta-ultra-disco-funk-vantage'
+    }
+  },
+  {
+    id: 'vantage-a-viva-voz-2026-12-12',
+    venueId: 'vantage',
+    venueName: 'VANTAGE Resto Bar',
+    title: 'A Viva Voz en vivo',
+    description:
+      'Show musical de A Viva Voz en el escenario de VANTAGE Resto Bar (Av. Emilio Castro 7614, Barrio Naón, Mataderos).',
+    category: 'Cultura',
+    barrio: 'Mataderos',
+    ambito: 'Mataderos',
+    place: 'Av. Emilio Castro 7614 · Barrio Naón',
+    mapsQuery: 'Av. Emilio Castro 7614, Mataderos, CABA, Argentina',
+    startsAt: '2026-12-12T21:00:00-03:00',
+    endsAt: '2026-12-12T23:30:00-03:00',
+    timeLabel: '21:00 hs',
+    priceLabel: 'Con entrada · Ver disponibilidad en Passline',
+    isFree: false,
+    highlightTag: 'Música en vivo · Barrio Naón',
+    source: {
+      label: 'Passline',
+      url: 'https://www.passline.com/eventos/a-viva-voz-vantage'
+    }
+  },
+  {
+    id: 'vantage-henry-pasion-2026-12-17',
+    venueId: 'vantage',
+    venueName: 'VANTAGE Resto Bar',
+    title: 'Henry Pasión en vivo',
+    description:
+      'Presentación nocturna de Henry Pasión en VANTAGE Resto Bar (Av. Emilio Castro 7614, Barrio Naón).',
+    category: 'Cultura',
+    barrio: 'Mataderos',
+    ambito: 'Mataderos',
+    place: 'Av. Emilio Castro 7614 · Barrio Naón',
+    mapsQuery: 'Av. Emilio Castro 7614, Mataderos, CABA, Argentina',
+    startsAt: '2026-12-17T20:00:00-03:00',
+    endsAt: '2026-12-17T22:30:00-03:00',
+    timeLabel: '20:00 hs',
+    priceLabel: 'Con entrada · Ver disponibilidad en Passline',
+    isFree: false,
+    highlightTag: 'Música en vivo · Barrio Naón',
+    source: {
+      label: 'Passline',
+      url: 'https://www.passline.com/eventos/henry-pasion-vantage'
+    }
+  },
+  {
+    id: 'vantage-cantentodos-2026-12-18',
+    venueId: 'vantage',
+    venueName: 'VANTAGE Resto Bar',
+    title: 'Cantentodos en VANTAGE',
+    description:
+      'Encuentro musical y show en vivo de Cantentodos en VANTAGE Resto Bar (Av. Emilio Castro 7614, Barrio Naón). Produce La Boheme Live.',
+    category: 'Cultura',
+    barrio: 'Mataderos',
+    ambito: 'Mataderos',
+    place: 'Av. Emilio Castro 7614 · Barrio Naón',
+    mapsQuery: 'Av. Emilio Castro 7614, Mataderos, CABA, Argentina',
+    startsAt: '2026-12-18T20:00:00-03:00',
+    endsAt: '2026-12-18T22:30:00-03:00',
+    timeLabel: '20:00 hs',
+    priceLabel: 'Con entrada · Ver disponibilidad en Passline',
+    isFree: false,
+    highlightTag: 'Música en vivo · Barrio Naón',
+    source: {
+      label: 'Passline',
+      url: 'https://www.passline.com/eventos/cantentodos-vantage'
+    }
+  },
+  {
+    id: 'vantage-hugo-bistolfi-2026-12-19',
+    venueId: 'vantage',
+    venueName: 'VANTAGE Resto Bar',
+    title: 'Hugo Bistolfi y Los Viajeros al Cosmos',
+    description:
+      'El histórico tecladista y compositor (ex Rata Blanca) se presenta junto a Los Viajeros al Cosmos en el escenario de VANTAGE Resto Bar, sobre Av. Emilio Castro 7614 (Barrio Naón, Mataderos).',
+    category: 'Cultura',
+    barrio: 'Mataderos',
+    ambito: 'Mataderos',
+    place: 'Av. Emilio Castro 7614 · Barrio Naón',
+    mapsQuery: 'Av. Emilio Castro 7614, Mataderos, CABA, Argentina',
+    startsAt: '2026-12-19T21:00:00-03:00',
+    endsAt: '2026-12-19T23:30:00-03:00',
+    timeLabel: '21:00 hs',
+    priceLabel: 'Entrada $15.000 (Passline)',
+    isFree: false,
+    highlightTag: 'Destacado · Rock en Barrio Naón',
+    source: {
+      label: 'Passline',
+      url: 'https://www.passline.com/eventos/hugo-bistolfi-vantage'
+    }
+  },
+  {
+    id: 'vantage-fuerza-stereo-2026-12-26',
+    venueId: 'vantage',
+    venueName: 'VANTAGE Resto Bar',
+    title: 'Fuerza Stereo · Tributo a Soda Stereo',
+    description:
+      'Cierre del último sábado del año en Barrio Naón con el show tributo a Soda Stereo de Fuerza Stereo en VANTAGE Resto Bar (Av. Emilio Castro 7614).',
+    category: 'Cultura',
+    barrio: 'Mataderos',
+    ambito: 'Mataderos',
+    place: 'Av. Emilio Castro 7614 · Barrio Naón',
+    mapsQuery: 'Av. Emilio Castro 7614, Mataderos, CABA, Argentina',
+    startsAt: '2026-12-26T23:00:00-03:00',
+    endsAt: '2026-12-27T01:30:00-03:00',
+    timeLabel: '23:00 hs',
+    priceLabel: 'Entrada $20.000 (Passline)',
+    isFree: false,
+    highlightTag: 'Destacado · Tributo Soda Stereo',
+    source: {
+      label: 'Passline',
+      url: 'https://www.passline.com/eventos/fuerza-stereo-vantage'
+    }
   }
 ];
 
@@ -899,6 +1224,14 @@ export const AGENDA_SPOTS: AgendaSpotGroup[] = [
     barrioNote: 'Mataderos',
     ambito: 'Mataderos',
     match: (item) => item.venueId === 'bar-del-glorias'
+  },
+  {
+    id: 'vantage',
+    label: 'VANTAGE Resto Bar',
+    kicker: 'Av. Emilio Castro 7614 · Barrio Naón · Mataderos',
+    barrioNote: 'Mataderos',
+    ambito: 'Mataderos',
+    match: (item) => item.venueId === 'vantage'
   },
   {
     id: 'cultural-republica',

@@ -101,11 +101,11 @@ export interface HeritageMilestone {
 }
 
 export const TICKER_ITEMS: string[] = [
-  'En curso hasta el dom 29/11: SALE MATADEROS con más de 30 locales en Alberdi, De los Corrales y Directorio',
-  'Sábado 28/11 desde las 20 hs: La Noche de los Templos en la Parroquia San Vicente de Paúl (Manuel Artigas 6150)',
-  'Domingo 29/11 de 9 a 12:30 hs: vacunación antirrábica gratuita sin turno en Plaza Salaberry (Alberdi y Pilar)',
-  'Domingos 29/11 al 27/12 y feriado 8/12 (10 a 20 hs): Feria de Manualistas en Parque Alberdi y domingos de Feria de Mataderos (11 a 19 hs)',
-  'Diciembre en El Bar del Glorias y Cultural de la República: tributos, cena show de Alfredo Silva y teatro independiente',
+  'Mañana mar 1/12 por la tarde: taller gratuito de primeros auxilios para perros y gatos en Mataderos (inscripción online GCBA)',
+  'Del 1 al 11/12 (17 a 19 hs): inscripción 2027 a la Escuela de Música gratuita de Mataderos (Av. Larrazábal 1556, chicos de 7 a 13 años)',
+  'Diciembre en VANTAGE (Emilio Castro 7614, Barrio Naón): Rock en VANTAGE (7/12), Hugo Bistolfi ex Rata Blanca (19/12) y Fuerza Stereo (26/12)',
+  'Domingos 6, 13 y 20/12 (cierre de temporada): Feria de Mataderos (11 a 19 hs) y Feria de Manualistas en Parque Alberdi (también feriado 8/12 y dom 27/12)',
+  'Diciembre en El Bar del Glorias y Cultural de la República: tributos, cena show de Alfredo Silva (5/12) y teatro a la gorra',
   'Muestras gratuitas en C.C. Macedonio Fernández (1, 9, 10 y 11/12) y atención veterinaria con turno miBA en Plaza Salaberry (28 al 30/12)'
 ];
 
@@ -582,14 +582,14 @@ export const EVENTS: NeighborhoodEvent[] = [
   },
   {
     id: 'ev-2',
-    title: 'Milonga libre (27/11) y Paraíso (28 y 29/11) en El Plata',
-    dateLabel: 'Viernes 27, sábado 28 y domingo 29/11',
-    timeLabel: '19:00 hs',
-    location: 'Cine Teatro El Plata · Av. Juan B. Alberdi 5765',
+    title: 'Diciembre en vivo en VANTAGE: Rock, Hugo Bistolfi y Fuerza Stereo',
+    dateLabel: '7, 19 y 26 de diciembre (y 9 fechas más)',
+    timeLabel: '21:00 a 23:00 hs',
+    location: 'VANTAGE Resto Bar · Av. Emilio Castro 7614 (Barrio Naón)',
     category: 'Cultura',
     description:
-      'Viernes 27 milonga gratuita en el hall (Linda BA); sábado 28 y domingo 29 Paraíso con Luciano Cáceres (platea $22.500 · pullman $15.000, CTBA).',
-    highlightTag: 'El Plata'
+      'Cartelera musical en Barrio Naón: Rock en VANTAGE en víspera de feriado (7/12, $10.000), Hugo Bistolfi ex Rata Blanca (19/12, $15.000) y Fuerza Stereo tributo a Soda Stereo (26/12, $20.000). Entradas por Passline.',
+    highlightTag: 'Barrio Naón'
   },
   {
     id: 'ev-3',

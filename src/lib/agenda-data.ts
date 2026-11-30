@@ -109,6 +109,32 @@ export const AGENDA_ITEMS: AgendaItem[] = [
     photoId: 'elPlata'
   },
   {
+    id: 'milonga-el-plata-2026-12-11',
+    venueId: 'el-plata',
+    venueName: 'Cine Teatro El Plata',
+    title: 'Milonga en El Plata',
+    description:
+      'Points of Tango anuncia una milonga el viernes 11 de diciembre en el Cine Teatro El Plata, de 19 a 22, con precio 0. El aviso no detalla orquesta, clase ni coordinación. El Complejo Teatral describe el ciclo, de marzo a diciembre, como una actividad en el hall, pero ni su ficha ni Linda BA listan esta fecha. Queda a revisar contra una fuente oficial.',
+    category: 'Cultura',
+    barrio: 'Mataderos',
+    ambito: 'Mataderos',
+    place: 'Cine Teatro El Plata · Av. Juan B. Alberdi 5765',
+    mapsQuery: 'Cine Teatro El Plata, Av. Juan B. Alberdi 5765, CABA, Argentina',
+    startsAt: '2026-12-11T19:00:00-03:00',
+    endsAt: '2026-12-11T22:00:00-03:00',
+    timeLabel: '19:00 a 22:00 hs',
+    priceLabel: 'Precio 0 en Points of Tango',
+    isFree: true,
+    highlightTag: 'A revisar',
+    source: {
+      label: 'Points of Tango',
+      url: 'https://web.pointsoftango.app/event/ARG-11122026_MEEP44619',
+      note: 'Linda BA y la ficha del Complejo Teatral, consultadas el 30/11/2026, no listan el 11 de diciembre. El horario se tomó del reloj que publica el aviso (19 a 22), no de una conversión del huso Z del schema.'
+    },
+    relatedNotaSlug: 'cine-teatro-el-plata',
+    photoId: 'elPlata'
+  },
+  {
     id: 'paraiso-el-plata-2026-11-28',
     venueId: 'el-plata',
     venueName: 'Cine Teatro El Plata',

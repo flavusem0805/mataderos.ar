@@ -160,7 +160,7 @@ export const NOVEDADES_30: Nota[] = [
     slug: 'cfp-4-sesenta-anos',
     type: 'actualidad',
     pillarSlug: 'que-hacer-en-mataderos',
-    title: 'Carhué 2970: sesenta años de oficios, y una placa cuyo texto grabado falta confirmar',
+    title: 'Carhué 2970 cumple 60 años: la placa, los oficios y lo que el acto no cierra',
     description:
       'La Legislatura, el 18 de junio de 2026, trató el homenaje al CFP N° 4 de Mataderos. Los fundamentos cuentan el origen en 1966, los oficios y el anexo de Lugano. El texto grabado de la placa queda pendiente de los artículos de la resolución.',
     dek: 'El recinto dejó escrita la historia del centro. El bronce, en los artículos, todavía no está citado en esta página.',

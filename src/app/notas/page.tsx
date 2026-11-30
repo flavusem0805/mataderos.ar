@@ -22,6 +22,11 @@ import {
 } from '@/lib/notas';
 import type { Foto } from '@/lib/notas/media';
 
+const PRIMERA_FOTO = NOTAS.find((nota) => nota.image)?.image;
+const PORTADA_OG = PRIMERA_FOTO
+  ? { url: PRIMERA_FOTO.src, alt: PRIMERA_FOTO.alt }
+  : { url: '/og-image.jpg', alt: 'Notas de Mataderos · actualidad, historia, feria y cultura' };
+
 export const metadata: Metadata = {
   title: 'Notas de Mataderos · actualidad, historia, feria y cultura',
   description:
@@ -34,14 +39,14 @@ export const metadata: Metadata = {
     url: portalUrl('/notas'),
     locale: 'es_AR',
     type: 'website',
-    images: NOTAS[0]?.image ? [{ url: NOTAS[0].image.src, alt: NOTAS[0].image.alt }] : undefined
+    images: [PORTADA_OG]
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Notas de Mataderos · actualidad, historia, feria y cultura',
     description:
       'Actualidad, historia, feria, patrimonio y cultura de Mataderos, Comuna 9. Guías del barrio y notas, de la más reciente a la más antigua.',
-    images: NOTAS[0]?.image ? [NOTAS[0].image.src] : undefined
+    images: [PORTADA_OG.url]
   }
 };
 

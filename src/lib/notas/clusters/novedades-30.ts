@@ -15,7 +15,7 @@ export const NOVEDADES_30: Nota[] = [
     blocks: [
       {
         kind: 'p',
-        text: 'Quien compra en la avenida Alberdi en diciembre llega en auto o no llega. El Centro Comercial Alberdi escribió eso, con otras palabras, y lo mandó a la Comuna. Diario CEMBA lo publicó el 28 de noviembre. Avispados, el mismo día, agregó la firma y la entrevista. No son el mismo texto. Esta nota los separa, y separa también lo que ninguno de los dos muestra: una respuesta.'
+        text: 'El 28 de noviembre dos medios publicaron el reclamo del Centro Comercial Alberdi contra los acarreos en la zona comercial de Mataderos. Diario CEMBA transcribió el comunicado. Avispados, el mismo día, sumó las firmas y una entrevista al secretario. No son el mismo texto, y ninguno de los dos trae la respuesta de la Comuna.'
       },
       {
         kind: 'h2',
@@ -160,79 +160,81 @@ export const NOVEDADES_30: Nota[] = [
     slug: 'cfp-4-sesenta-anos',
     type: 'actualidad',
     pillarSlug: 'que-hacer-en-mataderos',
-    title: 'Carhué 2970 cumple 60 años: la placa, los oficios y lo que el acto no cierra',
+    title: 'Carhué 2970: sesenta años de oficios, y una placa cuyo texto grabado falta confirmar',
     description:
-      'El CFP N° 4, en Carhué 2970, descubrió el 21 de noviembre una placa por sus 60 años. La Resolución 196-2026 es de junio. El sitio de la escuela confirma el aniversario en 2026. El texto de la placa, en la versión taquigráfica, no se pudo abrir para esta nota.',
-    dek: 'Hay un acto, una resolución y una oferta de oficios. Falta, en esta página, el bronce leído en el recinto.',
+      'La Legislatura, el 18 de junio de 2026, trató el homenaje al CFP N° 4 de Mataderos. Los fundamentos cuentan el origen en 1966, los oficios y el anexo de Lugano. El texto grabado de la placa queda pendiente de los artículos de la resolución.',
+    dek: 'El recinto dejó escrita la historia del centro. El bronce, en los artículos, todavía no está citado en esta página.',
     category: 'Educación',
     publishedAt: '2026-11-30',
     placeLabel: 'CFP N° 4 · Carhué 2970',
     blocks: [
       {
         kind: 'p',
-        text: 'Carhué 2970 es una dirección de oficios, no de un solo curso. El Centro de Formación Profesional N° 4 funciona ahí, en Mataderos. En 2026 la propia escuela dice, en las bases de un concurso de isologo, que celebra su 60° aniversario. El acto de la placa fue antes de esa frase puesta en la web, y la resolución que la ordenó fue antes del acto. Conviene no aplastar las tres fechas.'
+        text: 'El 18 de junio de 2026 la Legislatura trató el homenaje al Centro de Formación Profesional N° 4. Es la 4ª Sesión Ordinaria, versión taquigráfica 4, Despacho 162, expediente 715-D-2026, proyecto de la diputada Claudia Neira. La sede central que nombran los fundamentos es Carhué 2970, en Mataderos. El anexo que nombran es Soldado de la Frontera 5140, en Lugano. Lugano no es este barrio. El anexo está en los fundamentos. El texto grabado de la placa queda pendiente de confirmación en los artículos de la resolución.'
       },
       {
         kind: 'h2',
-        text: 'El 21 de noviembre, según un solo medio'
+        text: 'De hilandería a tres bachilleratos'
       },
       {
         kind: 'p',
-        text: 'Aquí Mataderos fecha el descubrimiento el 21 de noviembre. El público que describe: comunidad educativa, autoridades y miembros de la Junta Comunal de la Comuna 9 Lisandro de la Torre. Nombra a los comuneros Alexis Miranda y Lorena Crespo. Crespo, en la cita que publica el medio, agradece al director Nahuel Levy y define al centro como un lugar de oficios para jóvenes y adultos. Esa crónica no transcribe el texto grabado en la placa. Transparencia Comunal reprodujo el acto; no es una segunda fuente.'
+        text: 'Los fundamentos fechan el origen en 1966. Nació como escuela técnica, en el Instituto de Seguridad Doctor Luis Agote, para formar y contener a adolescentes y jóvenes por el aprendizaje de oficios. Los primeros cursos fueron Hilandería, Reparación de calzado y Carpintería de banco. Después hubo otras sedes. El arraigo que describen es Mataderos. La sede de Lugano, dicen, está desde el año 2000.'
       },
       {
         kind: 'p',
-        text: 'La versión taquigráfica de la sesión del 18 de junio, donde consta el texto del artículo 2 de la Resolución 196/2026, no se pudo abrir para esta nota. Por eso esta página no copia la leyenda del bronce como si la hubiera leído en el recinto. Lo que sí publica aquí Mataderos, en la nota del homenaje, es que ese 18 de junio la Legislatura aprobó la Resolución 196-2026, proyecto de la diputada Claudia Neira, para conmemorar los 60 años y colocar la placa en Carhué 2970.'
+        text: 'Desde 2023, por resoluciones ministeriales, hay Bachilleres Profesionales en Energía Eléctrica, Gastronomía e Informática, y Bachilleratos con Orientación Profesional para tercer y cuarto año. Los fundamentos cuentan seis camadas de egresados. El marco que citan es la Ley de Educación Nacional 26.206: terminalidad del secundario articulada con un oficio, para quien no completó ese tramo en el sistema formal.'
       },
       {
         kind: 'h2',
-        text: '1966, y la oferta que las crónicas sí detallan'
+        text: 'Lo que se certifica, y lo que se cruza'
       },
       {
         kind: 'p',
-        text: 'Las notas de aquí Mataderos coinciden en el origen: 1966, como escuela técnica, en el Instituto de Seguridad Dr. Luis Agote, para formar en oficios. Después hubo otras sedes y el arraigo en Mataderos. El mismo medio, al citar a los legisladores, distingue sede central en Carhué 2970 y anexo en Soldado de la Frontera 5140, Villa Lugano. Villa Lugano no es Mataderos. El dato queda porque la crónica lo pone en boca de la resolución, no porque el acto de noviembre haya sido en el anexo. El sitio de la escuela, por su lado, habla de sede Carhué 2970 y de una sede Soldado de la Frontera, sin que esta nota le pida al sitio el número de puerta.'
+        text: 'Los trayectos con certificación que lista la versión taquigráfica cubren Estética, Gastronomía, Energía Eléctrica, Informática y Construcción. La capacitación laboral que nombra: Tester de Aplicaciones, Marketing Digital, Operador de Herramientas para Presentaciones Digitales, y Gestión y Procesamiento de Datos. No es un catálogo de vidriera. Es la oferta que el despacho pone en el recinto para explicar por qué el centro merece el homenaje.'
       },
       {
         kind: 'p',
-        text: 'La oferta que aquí Mataderos detalla en la nota del homenaje es concreta. Escuela Profesional Secundaria y bachilleratos de tercer y cuarto año en Energía Eléctrica, Gastronomía e Informática, para quien no terminó el secundario. Trayectos con certificado: estética (peluquería, maquillaje, color), gastronomía (panadería y pastelería), electricidad (electricista en inmuebles, climatización), informática (instalación y soporte), construcción (gasista domiciliario, sanitarias, paneles de roca de yeso, cerrajería). Y cursos de tester de aplicaciones, marketing digital, presentaciones y gestión de datos. También apoyo, tutorías, y articulación con los CeSAC 5, 18, 37 y 7, con el programa de retención de alumnas embarazadas, con el Santojanni para RCP y con el Centro Ana Frank. Desde 2002, dice, dicta cursos en el Hospital de Rehabilitación Manuel Rocca para personas internadas. En la pandemia, la misma nota cuenta canastas, el campus campus.cfp4.edu.ar, seguimiento casa por casa, máscaras impresas en 3D y más de 60 computadoras reparadas.'
+        text: 'El modelo que llaman integrador cruza el oficio con otras materias. Un Mapeo del barrio de Mataderos junta Energía e Informática con Geografía, Historia y Lengua. Un Recetario Colectivo junta comidas latinoamericanas en Gastronomía. En la terraza hay paneles solares, presentados en INNOVA 2022 y en Creá tu Futuro, y el centro figura como Escuela Verde Lazo III en 2023. Las masterclass que nombran son de LACA Cosmética, Parsecs, Kalop y Knauf: trabajo en empresas y entornos reales, no solo en el aula de Carhué.'
+      },
+      {
+        kind: 'h2',
+        text: 'A quién acompaña, y dónde se corta el papel'
       },
       {
         kind: 'p',
-        text: 'Un medio de la Comuna 9 transcribe, como fundamentos de la resolución, tres proyectos: un mapeo de Mataderos que cruza Energía e Informática con Geografía, Historia y Lengua; un recetario de comidas latinoamericanas; y paneles solares en la terraza, presentados en INNOVA 2022 y en Creá tu Futuro, dentro del reconocimiento de Escuela Verde Lazo III en 2023. Esta nota no los mueve al recinto porque no pudo abrir la taquigráfica. Los deja donde están: en esa transcripción.'
+        text: 'Los fundamentos también hablan de apoyo y de tutorías. La mayoría del estudiantado, dicen, viene de barrios populares del sur de la Ciudad y del conurbano. El centro articula con los CeSAC 5, 18, 37 y 7, con el Programa de Retención Escolar de Alumnas Embarazadas, con el Hospital Santojanni para RCP y primeros auxilios, y con el Centro Ana Frank. La frase sobre cursos en un hospital queda cortada en el recorte de la versión taquigráfica, en “dicta cursos en el Hospital”. El nombre Manuel Rocca, el año 2002 y la formación para personas internadas no están en ese corte: aquí Mataderos los publica, y quedan atribuidos a ese medio.'
       },
       {
         kind: 'p',
-        text: 'El sitio de la escuela, leído para esta nota, no se queda en el aniversario. Publica la inscripción del segundo cuatrimestre de 2026, abierta desde el 1 de julio, con inicio de clases en la semana del 10 de agosto, y lista en Carhué 2970 oficios de gastronomía: panadería de martes a jueves de 18 a 21, pizzería los miércoles de 14 a 18, y elaboración de pastas. También avisa que la vacante se confirma con papeles y con una charla informativa, y que hay sedes distintas para estética, construcción y gastronomía. Es el calendario de quien se anota, no el del acto.'
+        text: 'El acto del 21 de noviembre es otra fuente, y una sola. Aquí Mataderos lo fecha ese día, en Carhué, con la comunidad educativa, autoridades y la Junta Comunal. Nombra a los comuneros Alexis Miranda y Lorena Crespo, y a Crespo agradeciendo al director Nahuel Levy. Transparencia Comunal reprodujo esa crónica. No suma un testigo. Esa nota no transcribe el texto de la placa.'
       },
       {
         kind: 'p',
-        text: 'A quién le cambia el oficio es a quien no terminó el secundario en el sistema formal. Aquí Mataderos describe esa terminalidad, articulada con la formación profesional, como el modo de garantizar ese tramo. La mayoría del estudiantado, dice la misma crónica, viene de barrios populares y atraviesa vulnerabilidad económica, social y familiar. No da un padrón. Da el perfil. Por eso la placa, si se lee solo como aniversario, se queda corta: el centro que describen las notas es aula, apoyo y un curso con certificado.'
+        text: 'La distancia entre 1966 y 2023 se lee en los oficios. Hilandería, calzado y carpintería de banco son el primer taller. Energía, gastronomía, informática, estética y construcción son la oferta que el despacho usa para el aniversario. Las seis camadas de bachilleres dicen que el secundario profesional no se quedó en la resolución ministerial: ya hubo egreso. El mapeo, el recetario y los paneles son el argumento de que el oficio sale del aula y vuelve al barrio, a la terraza y a una feria de escuelas.'
       },
       {
         kind: 'p',
-        text: 'Lo que el aniversario no cierra es la matrícula, el texto del bronce y el día a día de 2027. El sitio confirma el aniversario y los cursos. No publica, en la página leída, cuántos alumnos tiene la sede ni la leyenda de la placa. Quien busque un oficio tiene la dirección y un horario. Quien busque el párrafo exacto de la Legislatura tiene, en esta página, la falta: la versión taquigráfica del 18 de junio no abrió.'
+        text: 'A quién le toca es a quien cursa en Carhué: adolescentes y jóvenes que llegan por un oficio, quienes arman el bachillerato de tercer y cuarto año, y quienes toman una capacitación corta. El programa de alumnas embarazadas y las tutorías están en el mismo párrafo de los fundamentos, no en un anexo de buena voluntad. El hospital donde el recorte se corta es otra población, y esta nota no le pone nombre ni año por su cuenta.'
+      },
+      {
+        kind: 'p',
+        text: 'Lo que el despacho no fija es un número de alumnos, un horario de 2027 ni la lista de quiénes estaban en el recinto cuando se votó. Fija un origen, una sede de Mataderos, un anexo nombrado en los fundamentos y una oferta que ya tiene egresados. Con eso alcanza para leer el centro como institución del barrio, no como una placa sola.'
+      },
+      {
+        kind: 'p',
+        text: 'Quien llega a Carhué 2970 encuentra, en el despacho, una escuela de 1966 que hoy certifica oficios y un secundario profesional con seis camadas. Quien busca la leyenda exacta del bronce no la encuentra en los artículos de la Resolución 196/2026 citados acá. El homenaje está tratado. La frase grabada queda pendiente de esos artículos.'
       }
     ],
     fuentes: [
       {
+        title: '4ª Sesión Ordinaria del 18 de junio de 2026, versión taquigráfica 4, Despacho 162, expediente 715-D-2026',
+        url: 'https://legislatura.gob.ar/InfoSesion/1150',
+        publisher: 'Legislatura de la Ciudad de Buenos Aires'
+      },
+      {
         title: 'El CFP 4 recibió la placa que celebra sus 60 años',
         url: 'https://aquimataderosonline.com.ar/el-cfp4-de-mataderos-recibio-la-placa-que-celebra-sus-60-anos/',
         publisher: 'aquí Mataderos'
-      },
-      {
-        title: 'La Legislatura rinde homenaje al Centro de Formación Profesional N° 4',
-        url: 'https://aquimataderosonline.com.ar/la-legislatura-rinde-homenaje-al-centro-de-formacion-profesional-n-4/',
-        publisher: 'aquí Mataderos'
-      },
-      {
-        title: 'El centro celebra en 2026 su 60° aniversario',
-        url: 'https://cfp4.edu.ar/',
-        publisher: 'Centro de Formación Profesional N° 4'
-      },
-      {
-        title: '60° aniversario del Centro de Formación Profesional N° 4 de Mataderos',
-        url: 'https://barrioscomuna9.com.ar/60-aniversario-del-centro-de-formacion-profesional-n-4-de-mataderos/',
-        publisher: 'Barrios de la Comuna 9'
       }
     ]
   },

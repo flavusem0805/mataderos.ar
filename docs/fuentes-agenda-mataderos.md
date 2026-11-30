@@ -2,7 +2,7 @@
 
 Catálogo operativo de fuentes de datos consultables de manera periódica para mantener y ampliar `/agenda` ([`AGENDA_ITEMS`](../src/lib/agenda-data.ts)) más allá de la portada general de `buenosaires.gob.ar`. Está organizado por tipo de fuente e incluye reglas geográficas y editoriales para no mezclar Mataderos con otros barrios de la Comuna 9.
 
-> Última revisión: **25 de noviembre de 2026**. Sumá nuevas fuentes o sedes acá mismo mediante PR cuando aparezcan espacios culturales, clubes o ferias verificables en el barrio.
+> Última revisión: **30 de noviembre de 2026**. Sumá nuevas fuentes o sedes acá mismo mediante PR cuando aparezcan espacios culturales, clubes o ferias verificables en el barrio.
 
 ---
 
@@ -33,8 +33,9 @@ Permiten monitorear programación cultural, teatral, musical y ferias con fecha,
 | **Alternativa Teatral · Vecchia República** | https://www.alternativateatral.com/espacio7786-vecchia-republica | Archivo y funciones programadas en Av. Larrazábal 1251. |
 | **Qué Hacemos** (Metabuscador) | https://www.quehacemos.com.ar/venues/cultural-de-la-republica | Espejo cronológico útil para detectar funciones en salas independientes de Mataderos y en El Plata. |
 | **Pogo · Bar de Glorias** | https://pogo.ar/lugar/bar-de-glorias/ | Recitales, fechas y shows en *El Bar del Glorias* (Andalgalá 1982). Ver también cartelera general CABA: https://pogo.ar/ciudad/caba/ (filtrando Mataderos / Andalgalá). |
-| **Eleven Flow** | https://elevenflow.app/ | Fichas de recitales con precio base verificado directamente contra Passline (útil para confirmar tarifas de shows en El Bar del Glorias). |
-| **Passline** | https://www.passline.com/ | Ticketera donde venden shows musicales y cenas/almuerzos show en *El Bar del Glorias* (p. ej. productora *Producciones marianshow*). Buscar `"Bar del Glorias"` o `"Mataderos"`. |
+| **Pogo · VANTAGE Resto Bar** | https://pogo.ar/lugar/vantage/ | Agenda de shows en vivo en *VANTAGE* (Av. Emilio Castro 7614, Barrio Naón). **Nota geográfica:** Pogo lo etiqueta erróneamente como «Liniers», pero según USIG/GCBA la vereda par (`7614`) pertenece oficialmente a **Mataderos** (la impar `7615` es Liniers). |
+| **Eleven Flow** | https://elevenflow.app/ | Fichas de recitales con precio base verificado directamente contra Passline (útil para confirmar tarifas de shows en El Bar del Glorias y VANTAGE). |
+| **Passline** | https://www.passline.com/ | Ticketera donde venden shows musicales y cenas/almuerzos show en *El Bar del Glorias* (*Producciones marianshow*) y *VANTAGE* (*La Boheme Live*, *27 Records Shows*). Buscar `"Bar del Glorias"`, `"VANTAGE"` o `"Mataderos"`. |
 | **Vamos Feria** | https://www.vamosferia.com/ferias/guia/feria-de-mataderos | Guía práctica de la Feria de Mataderos y listado con fechas confirmadas de *Ferias de Manualistas — Parque Alberdi*. |
 | **EZ Ferias (EmprenZona)** | https://ferias.emprenzona.com.ar/ y https://ferias.emprenzona.com.ar/ferias-navidenas | Directorio actualizado de ferias de emprendedores, artesanías y ediciones navideñas en CABA (incluye Feria de Mataderos y Parque Alberdi). |
 | **Vamos Eventos** | https://www.vamoseventos.com/venue/feria-de-mataderos-buenos-aires y https://www.vamoseventos.com/venue/cine-teatro-el-plata-buenos-aires | Registro por sede de fechas pasadas y próximas de Feria de Mataderos y Cine Teatro El Plata. |
@@ -73,9 +74,11 @@ Para validar horarios finos, suspensiones por lluvia o funciones de último mome
 | **Feria de Mataderos** | Av. Lisandro de la Torre y Av. de los Corrales · IG `@feriademataderos` · `feriademataderos_mc@buenosaires.gob.ar` | Publica la grilla artística de cada domingo y avisos de suspensión por lluvia el mismo fin de semana. |
 | **Centro Comercial Alberdi** | Av. Juan B. Alberdi (sede) · IG `@centrocomercialalberdi` | Impulsa *Sale Mataderos*, *La Oferta Imposible*, Semana de la Tradición y movidas comerciales navideñas en Alberdi, De los Corrales y Directorio. |
 | **El Bar del Glorias (Club Glorias Argentinas)** | Andalgalá 1982 | Bar notable con cenas show de humor, tributos y bailes. Cruzar vía Pogo, Passline y prensa del espectáculo. |
+| **VANTAGE Resto Bar** | Av. Emilio Castro 7614 (Barrio Naón, vereda par = Mataderos) | Escenario de música en vivo (rock, tributos, fiestas y muestras de canto) con programación semanal vía Passline (*La Boheme Live* y *27 Records Shows*) y Pogo. |
 | **Cultural de la República** | Av. Larrazábal 1346 · IG `@culturaldelarepublicateatro` · Tel. `11 3188-4661` | Sala independiente de 80 butacas; agenda principalmente en Alternativa Teatral e Instagram. |
 | **Vecchia República** | Av. Larrazábal 1251 · Tel. `11 3803-0972` | Bar cultural y archivo barrial; participa en Noche de los Museos, Semana del Patrimonio y ciclos de tango/milonga. |
 | **C.C. Macedonio Fernández** | Martiniano Leguizamón 1470 · IG `@ccmacedonio` · `ccmacedonio@gmail.com` · Tel. `4687-0063` | Centro cultural del PCB en Mataderos; talleres gratuitos de marzo a noviembre y muestras abiertas en dic. |
+| **Escuela de Música N° 6 (D.E. 13)** | Av. Larrazábal 1556 (edificio Escuela N° 3) · Tel. `4641-0679` | Educación musical gratuita GCBA (turno vespertino, 7 a 13 años); inscripción presencial anual en diciembre. |
 | **Foro de la Memoria de Mataderos** | `foromataderos@gmail.com` | Organiza recorridos por el Casco Histórico, aniversario del barrio (abril) y festejos del Día de la Tradición. |
 | **Museo Criollo de los Corrales** | Av. de los Corrales 6436 · Tel. `4687-1949` | Horario habitual lun a vie y domingos frente a la Feria; consultar por exposiciones temporarias y charlas. |
 | **Bibliotecas del barrio** | **Benito Lynch** (Pje. Yrupé 6714 · Tel. `4687-1977`) · **Popular José Enrique Rodó** (Andalgalá 2051 · Tel. `4686-5631`) | Ciclos de lectura, narración y actividades infantojuveniles durante el ciclo lectivo y verano. |

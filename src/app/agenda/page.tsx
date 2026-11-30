@@ -10,7 +10,7 @@ export const revalidate = 300;
 export const metadata: Metadata = {
   title: 'Agenda de Mataderos · Cartelera con fuente · Mataderos.ar',
   description:
-    'Agenda actualizada de Mataderos: Cine Teatro El Plata, Feria de Mataderos, Centro Cultural Macedonio Fernández, SALE MATADEROS y actividades del barrio.',
+    'Agenda actualizada de Mataderos: Feria de Mataderos, VANTAGE Resto Bar, El Bar del Glorias, Cine Teatro El Plata, C.C. Macedonio Fernández, Parque Alberdi y actividades del barrio.',
   alternates: { canonical: portalUrl('/agenda') },
   openGraph: {
     title: 'Agenda de Mataderos · Mataderos.ar',
@@ -41,7 +41,7 @@ export default async function AgendaPage() {
           </nav>
 
           <p className="font-mono text-xs uppercase tracking-wider text-chicago sm:mt-4 sm:text-sm">
-            Nov y dic 2026 · Mataderos
+            Diciembre 2026 · Mataderos
           </p>
           <h1 className="mt-1.5 max-w-[16ch] font-display text-[clamp(2.25rem,6vw,4rem)] font-semibold uppercase leading-[0.9] sm:mt-2">
             Agenda de Mataderos

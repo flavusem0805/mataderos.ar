@@ -11,6 +11,7 @@ export const NOVEDADES_30: Nota[] = [
     dek: 'El escrito tiene fecha de inicio y de cierre. La respuesta, en lo que se publicó hasta el 30 de noviembre, no.',
     category: 'Comercio',
     publishedAt: '2026-11-30',
+    image: 'transitoCiudad',
     placeLabel: 'Centro Comercial Alberdi · Avenida Alberdi',
     blocks: [
       {
@@ -23,7 +24,7 @@ export const NOVEDADES_30: Nota[] = [
       },
       {
         kind: 'p',
-        text: 'CEMBA transcribe el pedido así: un régimen excepcional y transitorio de estacionamiento comercial, “desde el 1° hasta el 31 de diciembre de 2026”, con habilitación de sectores que hoy están restringidos y “la suspensión de los acarreos en aquellos espacios que sean autorizados, sin comprometer la seguridad vial”. El destinatario que nombra es Maximiliano Mosquera Fantoni, presidente de la Junta Comunal 9, y “distintos representantes” del Gobierno porteño. La entidad, dice el diario, preside Iván Zois. El comunicado que copia habla de “profunda preocupación y absoluto repudio” por los operativos reiterados, de falta de lugar para estacionar y de caída del consumo. El efecto que describe es directo: perjudica a los comerciantes y genera “temor, desconfianza y malestar” entre vecinos y clientes.'
+        text: 'CEMBA transcribe el pedido así: un régimen excepcional y transitorio de estacionamiento comercial, “desde el 1° hasta el 31 de diciembre de 2026”, con habilitación de sectores que hoy están restringidos y “la suspensión de los acarreos en aquellos espacios que sean autorizados, sin comprometer la seguridad vial”. El destinatario que nombra es Maximiliano Mosquera Fantoni, presidente de la Junta Comunal 9, y “distintos representantes” del Gobierno porteño. La entidad, dice el diario, la preside Iván Zois. El comunicado que copia habla de “profunda preocupación y absoluto repudio” por los operativos reiterados, de falta de lugar para estacionar y de caída del consumo. El efecto que describe es directo: perjudica a los comerciantes y genera “temor, desconfianza y malestar” entre vecinos y clientes.'
       },
       {
         kind: 'p',
@@ -95,6 +96,7 @@ export const NOVEDADES_30: Nota[] = [
     dek: 'El pliego dice qué se puede vender, cuándo empieza a correr el canon y cuántos puntos hacen falta. No dice quién gana.',
     category: 'Parques',
     publishedAt: '2026-11-30',
+    image: 'parqueAlberdiObras',
     placeLabel: 'Parque Alberdi · Mataderos',
     blocks: [
       {
@@ -166,6 +168,7 @@ export const NOVEDADES_30: Nota[] = [
     dek: 'El recinto dejó escrita la historia del centro. El bronce, en los artículos, todavía no está citado en esta página.',
     category: 'Educación',
     publishedAt: '2026-11-30',
+    image: 'formacionProfesionalTaller',
     placeLabel: 'CFP N° 4 · Carhué 2970',
     blocks: [
       {
@@ -248,6 +251,7 @@ export const NOVEDADES_30: Nota[] = [
     dek: 'Hay dictamen, hay precio y hay un plazo que no empezó a correr en los papeles publicados. La obra, en esta página, sigue sin día uno.',
     category: 'Educación',
     publishedAt: '2026-11-30',
+    image: 'poloEducativoMataderos',
     placeLabel: 'Polo Educativo · Murguiondo 2151',
     blocks: [
       {

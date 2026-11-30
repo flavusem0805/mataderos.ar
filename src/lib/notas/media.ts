@@ -396,6 +396,57 @@ export const FOTOS = {
     changes:
       'Recorte horizontal 4:3 del original vertical 3120x4160 y redimensión a 1600x1200 en JPEG desde https://static.buenosaires.gob.ar/sites/default/files/media/image/2022/06/27/eadf8c12e80632a184598d28ea86b8c89e21f84f.jpg'
   },
+  transitoCiudad: {
+    src: '/notas/transito-ciudad.jpg',
+    alt: 'Vehículos oficiales del Cuerpo de Agentes de Tránsito de la Ciudad de Buenos Aires en Villa Lugano, imagen temática de los operativos porteños de tránsito.',
+    author: 'Just a Man',
+    taken: '14 de marzo de 2026',
+    license: 'CC BY 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+    sourceUrl:
+      'https://commons.wikimedia.org/wiki/File:Veh%C3%ADculos_de_Tr%C3%A1nsito_de_la_Ciudad_de_Buenos_Aires.jpg',
+    changes:
+      'Redimensionada a 1600x900 en JPEG desde el original 4385x2466 de Wikimedia Commons.'
+  },
+  parqueAlberdiObras: {
+    src: '/notas/parque-alberdi-obras.jpg',
+    alt: 'Operarios trabajando en obra dentro del Parque Doctor Juan Bautista Alberdi, con el césped, la arboleda y la reja perimetral del parque de Mataderos al fondo.',
+    author: 'Gobierno de la Ciudad de Buenos Aires',
+    taken: 'julio de 2015',
+    license: 'CC BY 2.5 AR',
+    licenseUrl: 'https://creativecommons.org/licenses/by/2.5/ar/',
+    sourceUrl:
+      'https://buenosaires.gob.ar/gcaba_historico/noticias/avanzan-las-obras-del-skatepark-en-el-parque-alberdi',
+    changes:
+      'Recorte horizontal 3:2 y redimensión a 1600x1067 en JPEG desde el archivo original 2048x1536 https://static.buenosaires.gob.ar/sites/default/files/media/image/2015/07/28/8d7308630c0d84265b59bae805ee118ac0fcd7d1.jpg',
+    objectPosition: '50% 42%'
+  },
+  formacionProfesionalTaller: {
+    src: '/notas/formacion-profesional-taller.jpg',
+    alt: 'Manos trabajando con un téster sobre una práctica de circuito eléctrico con portalámparas en un taller de Formación Profesional de la Ciudad, imagen temática.',
+    author: 'Gobierno de la Ciudad de Buenos Aires',
+    taken: 'febrero de 2022',
+    license: 'CC BY 2.5 AR',
+    licenseUrl: 'https://creativecommons.org/licenses/by/2.5/ar/',
+    sourceUrl:
+      'https://buenosaires.gob.ar/gcaba_historico/educacion/noticias/termina-la-secundaria-con-orientacion-en-formacion-profesional-0',
+    changes:
+      'Redimensionada a 1600x1067 en JPEG desde el archivo original 5472x3648 https://static.buenosaires.gob.ar/sites/default/files/media/image/2022/02/07/fe0f303b4704896d999c2df3fbb8b436111dc773.jpg',
+    objectPosition: '50% 56%'
+  },
+  poloEducativoMataderos: {
+    src: '/notas/polo-educativo-mataderos.jpg',
+    alt: 'Fachada de hormigón y franjas verticales de colores del edificio de la Escuela Técnica del Polo Educativo Mataderos, sobre Murguiondo.',
+    author: 'Gobierno de la Ciudad de Buenos Aires',
+    taken: 'marzo de 2019',
+    license: 'CC BY 2.5 AR',
+    licenseUrl: 'https://creativecommons.org/licenses/by/2.5/ar/',
+    sourceUrl:
+      'https://buenosaires.gob.ar/gcaba_historico/noticias/nueva-escuela-tecnica-del-polo-educativo-mataderos',
+    changes:
+      'Copia JPEG de la imagen publicada en https://static.buenosaires.gob.ar/sites/default/files/media/image/2019/03/20/7fe21b4672244f0a14f788ce30439e697fa7b70f.jpg',
+    objectPosition: '50% 56%'
+  }
 } as const satisfies Record<string, Foto>;
 
 export type FotoId = keyof typeof FOTOS;

@@ -346,11 +346,6 @@ export const HISTORIA: Nota[] = [
         publisher: 'Diario La Prensa'
       },
       {
-        title: 'Mataderos celebra sus 132 años de vida',
-        url: 'https://cosasdebarrioweb.com.ar/2021/04/27/mataderos-celebra-sus-132-anos-de-vida/',
-        publisher: 'Cosas de Barrio'
-      },
-      {
         title: 'Mataderos',
         url: 'https://buenosaires.gob.ar/gcaba_historico/laciudad/barrios/mataderos',
         publisher: 'Gobierno de la Ciudad de Buenos Aires'

@@ -1137,7 +1137,7 @@ export const AGENDA_ITEMS: AgendaItem[] = [
     venueName: 'Club Social y Deportivo Lamadrid',
     title: 'Fantasía sobre ruedas: Noche de películas',
     description:
-      'Show de patín artístico del Club Social y Deportivo Lamadrid de Mataderos. Nueva edición de Fantasía sobre ruedas: un recorrido por el mundo del cine, con música y movimiento. El club publicó el inicio a las 20 y la entrada anticipada; no publicó hora de fin ni el precio en puerta.',
+      'Show de patín artístico del Club Social y Deportivo Lamadrid de Mataderos. Nueva edición de Fantasía sobre ruedas: un recorrido por el mundo del cine, con música y movimiento. Sábado 19 de diciembre a las 20 hs. Entrada anticipada: $12.000.',
     category: 'Cultura',
     barrio: 'Mataderos',
     ambito: 'Mataderos',
@@ -1146,13 +1146,12 @@ export const AGENDA_ITEMS: AgendaItem[] = [
     startsAt: '2026-12-19T20:00:00-03:00',
     endsAt: '2026-12-19T20:00:00-03:00',
     timeLabel: '20:00 hs',
-    priceLabel: 'Entrada anticipada $12.000 · Precio en puerta no publicado',
+    priceLabel: 'Entrada anticipada $12.000',
     isFree: false,
     highlightTag: 'Patín artístico',
     source: {
       label: 'Instagram del club',
-      url: 'https://www.instagram.com/p/DgV2k0vvpJM/',
-      note: 'Única fuente: el post del club. No hay hora de fin ni precio en puerta.'
+      url: 'https://www.instagram.com/p/DgV2k0vvpJM/'
     },
     photoId: 'lamadridFantasia'
   },

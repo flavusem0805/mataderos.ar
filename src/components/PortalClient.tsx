@@ -98,6 +98,7 @@ function PhotoFill({
       alt={alt}
       fill
       sizes={sizes}
+      quality={70}
       priority={priority}
       className="object-cover"
       style={{ objectPosition: objectPosition ?? 'center' }}
@@ -389,14 +390,34 @@ const HERO_POSTER = '/hero/hero-poster.jpg';
 const HERO_LOGO_KEY = 'mataderos.heroLogo';
 
 function Hero() {
-  const [playVideo, setPlayVideo] = useState(false);
+  const [videoSrc, setVideoSrc] = useState<string | null>(null);
 
   useEffect(() => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
-    if (reduce || saveData) return;
+    const conn = (
+      navigator as Navigator & {
+        connection?: { saveData?: boolean; effectiveType?: string };
+      }
+    ).connection;
+    const saveData = conn?.saveData === true;
+    const slowConn =
+      conn?.effectiveType === 'slow-2g' ||
+      conn?.effectiveType === '2g' ||
+      conn?.effectiveType === '3g';
+    if (reduce || saveData || slowConn) return;
 
-    const start = () => setPlayVideo(true);
+    const start = () => {
+      const probe = document.createElement('video');
+      const supportsWebm = Boolean(
+        probe.canPlayType('video/webm; codecs="vp9"') || probe.canPlayType('video/webm')
+      );
+      const isDesktop = window.innerWidth >= 768;
+      if (supportsWebm) {
+        setVideoSrc(isDesktop ? '/hero/hero-1080.webm' : '/hero/hero-720.webm');
+      } else {
+        setVideoSrc('/hero/hero-720.mp4');
+      }
+    };
     const arm = () => {
       window.requestIdleCallback(start, { timeout: 1200 });
     };
@@ -406,18 +427,19 @@ function Hero() {
 
   return (
     <section id="inicio" className="hero-pin relative overflow-hidden bg-carbon">
-      <img
+      <Image
         src={HERO_POSTER}
         alt="Pareja bailando en la Feria de Mataderos, con el público y el edificio de piedra de La Recova."
-        width={1920}
-        height={1080}
-        fetchPriority="high"
-        decoding="async"
-        className="absolute inset-0 h-full w-full object-cover"
+        fill
+        priority
+        sizes="100vw"
+        quality={70}
+        className="object-cover"
       />
-      {playVideo && (
+      {videoSrc && (
         <video
           className="absolute inset-0 h-full w-full object-cover"
+          src={videoSrc}
           autoPlay
           muted
           loop
@@ -425,11 +447,7 @@ function Hero() {
           preload="metadata"
           poster={HERO_POSTER}
           aria-hidden="true"
-        >
-          <source src="/hero/hero-1080.webm" type="video/webm" media="(min-width: 768px)" />
-          <source src="/hero/hero-720.webm" type="video/webm" media="(max-width: 767px)" />
-          <source src="/hero/hero-720.mp4" type="video/mp4" />
-        </video>
+        />
       )}
       <div
         aria-hidden="true"
@@ -1377,12 +1395,12 @@ function ViviTile({
       href={tile.imageCreditHref}
       target="_blank"
       rel="noopener noreferrer"
-      className="block truncate font-mono text-[11px] leading-tight text-pampa/70 underline underline-offset-2 hover:text-pampa"
+      className="block truncate font-mono text-[11px] leading-tight text-pampa/80 underline underline-offset-2 hover:text-pampa"
     >
       {tile.imageCredit}
     </a>
   ) : (
-    <span className="block truncate font-mono text-[11px] leading-tight text-pampa/65">
+    <span className="block truncate font-mono text-[11px] leading-tight text-pampa/80">
       {tile.imageCredit}
     </span>
   );
@@ -1512,7 +1530,7 @@ function ArchiveCarousel() {
             >
               De los corrales al Mataderos de hoy
             </h2>
-            <p className="mt-2 text-base leading-relaxed text-pampa/85 sm:mt-2.5 sm:text-lg">
+            <p className="mt-2 text-base leading-relaxed text-pampa sm:mt-2.5 sm:text-lg">
               Tocá cada pieza para destapar la foto de época, el dato puntual y cómo sigue viva hoy en el barrio.
             </p>
           </div>
@@ -1568,7 +1586,7 @@ function ArchiveCarousel() {
                     className="group flex h-full w-full flex-col justify-between p-4 text-left sm:p-6"
                   >
                     <div className="flex w-full items-center justify-between gap-3">
-                      <span className="font-mono text-xs uppercase tracking-wider text-pampa/80">
+                      <span className="font-mono text-xs uppercase tracking-wider text-pampa/95">
                         {note.orderLabel} · {note.category}
                       </span>
                       <span className="inline-flex items-center gap-1 border border-pampa/40 px-2.5 py-1 font-mono text-xs uppercase text-pampa color-field group-hover:border-pampa group-hover:bg-pampa group-hover:text-carbon">
@@ -1584,10 +1602,10 @@ function ArchiveCarousel() {
                       <h3 className="mt-2.5 font-serif text-xl font-semibold leading-snug text-pampa sm:mt-3 sm:text-2xl">
                         {note.title}
                       </h3>
-                      <p className="mt-1.5 text-base leading-relaxed text-pampa/85 sm:mt-2">{note.hook}</p>
+                      <p className="mt-1.5 text-base leading-relaxed text-pampa sm:mt-2">{note.hook}</p>
                     </div>
 
-                    <span className="font-mono text-xs uppercase tracking-wider text-pampa/75">
+                    <span className="font-mono text-xs uppercase tracking-wider text-pampa/95">
                       Tocá para ver la foto y el dato
                     </span>
                   </button>

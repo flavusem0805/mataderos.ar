@@ -1132,6 +1132,30 @@ export const AGENDA_ITEMS: AgendaItem[] = [
     }
   },
   {
+    id: 'lamadrid-fantasia-ruedas-2026-12-19',
+    venueId: 'lamadrid-mataderos',
+    venueName: 'Club Social y Deportivo Lamadrid',
+    title: 'Fantasía sobre ruedas: Noche de películas',
+    description:
+      'Show de patín artístico del Club Social y Deportivo Lamadrid de Mataderos. Nueva edición de Fantasía sobre ruedas: un recorrido por el mundo del cine, con música y movimiento. El club publicó el inicio a las 20 y la entrada anticipada; no publicó hora de fin ni el precio en puerta.',
+    category: 'Cultura',
+    barrio: 'Mataderos',
+    ambito: 'Mataderos',
+    place: 'Club Social y Deportivo Lamadrid · Carhué 2049',
+    mapsQuery: 'Club Social y Deportivo Lamadrid, Carhué 2049, Mataderos, CABA, Argentina',
+    startsAt: '2026-12-19T20:00:00-03:00',
+    endsAt: '2026-12-19T20:00:00-03:00',
+    timeLabel: '20:00 hs',
+    priceLabel: 'Entrada anticipada $12.000 · Precio en puerta no publicado',
+    isFree: false,
+    highlightTag: 'Patín artístico',
+    source: {
+      label: 'Instagram del club',
+      url: 'https://www.instagram.com/lamadrid.mataderos',
+      note: 'Única fuente: la publicación del club. No hay hora de fin ni precio en puerta. No se usa el flyer.'
+    }
+  },
+  {
     id: 'vantage-hugo-bistolfi-2026-12-19',
     venueId: 'vantage',
     venueName: 'VANTAGE Resto Bar',

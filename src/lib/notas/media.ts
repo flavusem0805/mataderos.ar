@@ -446,6 +446,17 @@ export const FOTOS = {
     changes:
       'Copia JPEG de la imagen publicada en https://static.buenosaires.gob.ar/sites/default/files/media/image/2019/03/20/7fe21b4672244f0a14f788ce30439e697fa7b70f.jpg',
     objectPosition: '50% 56%'
+  },
+  lamadridFantasia: {
+    src: '/notas/lamadrid-fantasia-ruedas.jpg',
+    alt: 'Flyer de Fantasía sobre ruedas, Noche de películas: show de patín artístico del Club Social y Deportivo Lamadrid, sábado 19 de diciembre a las 20, Carhué 2049.',
+    author: 'Club Social y Deportivo Lamadrid Mataderos (Instagram)',
+    taken: '2026',
+    license: 'Imagen del club',
+    licenseUrl: 'https://www.instagram.com/p/DgV2k0vvpJM/',
+    sourceUrl: 'https://www.instagram.com/p/DgV2k0vvpJM/',
+    changes: 'Copia del flyer publicado por el club en ese post.',
+    objectPosition: 'center 42%'
   }
 } as const satisfies Record<string, Foto>;
 

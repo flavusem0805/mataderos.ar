@@ -99,11 +99,11 @@ export const NOVEDADES: Nota[] = [
       },
       {
         kind: 'p',
-        text: 'Aquí Mataderos resume la historia que después repite Prensa Libre. A principios del siglo XX el padre lazarista Luis Naón hacía misiones cerca del matadero. Recibió de un tío unos terrenos y decidió levantar un templo y un colegio dedicados al Divino Rostro de Jesús. Con apoyo de la municipalidad, el 28 de diciembre de 1913 se colocó la piedra fundamental. Nueve años después, el 15 de abril de 1922, día de la inauguración, Naón murió al caer del campanario. La parroquia lleva el nombre de San Vicente de Paúl, fundador de los lazaristas, en su honor. Fue erigida el 25 de mayo de 1922. El primer párroco fue Miguel Lloverás.'
+        text: 'A principios del siglo XX el padre lazarista Luis Naón hacía misiones cerca del matadero. Recibió de un tío unos terrenos y decidió levantar un templo y un colegio dedicados al Divino Rostro de Jesús. Con apoyo de la municipalidad, el 28 de diciembre de 1913 se colocó la piedra fundamental. Nueve años después, el 15 de abril de 1922, día de la inauguración, Naón murió al caer del campanario. La parroquia lleva el nombre de San Vicente de Paúl, fundador de los lazaristas, en su honor. Fue erigida el 25 de mayo de 1922. El primer párroco fue Miguel Lloverás.'
       },
       {
         kind: 'p',
-        text: 'Por la ley 3056 el edificio entró al catálogo preventivo de inmuebles con valor patrimonial. Durante 25 años, de 1975 a 2000, el párroco fue Domingo Bresci. Aquí Mataderos lo recuerda por la trayectoria, el compromiso social, la bonhomía y la opción por los pobres, y como vecino ilustre del barrio. La dirección que publican las dos crónicas es Manuel Artigas 6150.'
+        text: 'Por la ley 3056 el edificio entró al catálogo preventivo de inmuebles con valor patrimonial. Durante 25 años, de 1975 a 2000, el párroco fue Domingo Bresci, recordado en el barrio por su trayectoria, compromiso social, bonhomía y labor comunitaria. La dirección del templo es Manuel Artigas 6150.'
       },
       {
         kind: 'h2',
@@ -111,23 +111,23 @@ export const NOVEDADES: Nota[] = [
       },
       {
         kind: 'p',
-        text: 'La Noche de los Templos es la décima edición. El sitio oficial y las crónicas coinciden: el sábado 28 de noviembre, más de cien templos, entrada libre y gratuita, desde las 20. Aquí Mataderos detalla el programa de San Vicente de Paúl. A las 20, concierto de apertura de Red Coral Argentina, dirección de Hugo Castro. A las 21, muestra de arte religioso en mosaico de María del Carmen Dany, veneración de reliquias de Mamá Antula y San Roque, y una visita guiada por la historia de la parroquia y los altares. Desde las 21:30, canciones para la meditación con solistas y dúos, cada media hora.'
+        text: 'La Noche de los Templos llega a su décima edición el sábado 28 de noviembre, con más de cien templos abiertos y entrada libre y gratuita desde las 20. En San Vicente de Paúl la grilla abre a las 20 con un concierto de Red Coral Argentina bajo dirección de Hugo Castro. A las 21 se suma la muestra de arte religioso en mosaico de María del Carmen Dany, veneración de reliquias de Mamá Antula y San Roque, y una visita guiada por la historia de la parroquia y los altares. Desde las 21:30 hay canciones para la meditación con solistas y dúos, cada media hora.'
       },
       {
         kind: 'p',
-        text: 'La nota de barrio también cuenta otros templos de la Comuna 9 y de Villa Luro. Esta página se queda en Mataderos: la parroquia de Artigas. Quien quiera el mapa completo de la noche tiene el sitio oficial. Quien quiera cruzar la vereda del templo, el sábado a las 20, ya sabe por dónde entrar.'
+        text: 'Además de otros templos en la Comuna 9, esta página se enfoca en Mataderos y en la parroquia de Manuel Artigas. Quien quiera el mapa completo de la noche tiene el sitio oficial. Quien quiera cruzar la vereda del templo, el sábado a las 20, ya sabe por dónde entrar.'
       },
       {
         kind: 'p',
-        text: 'El sitio de la Noche de los Templos arma la décima edición como una invitación a recorrer comunidades de fe de la Ciudad. Dice que este año más de cien templos abren para compartir patrimonio histórico, artístico, gastronómico y arquitectónico, y que el sábado 28 ya es un clásico. Además de la grilla de cada templo, publica circuitos guiados con salidas a las 20:30, a las 21 y a las 22 desde distintos puntos. Aquí Mataderos agrega el menú general de la noche: música en vivo, visitas guiadas, meditaciones, arte, indumentaria y teatro. Prensa Libre fecha su nota el 22 de noviembre y la da por vigente al 23. En Mataderos, el templo que nombra es San Vicente de Paúl, Manuel Artigas 6150, con la historia que arranca en 1913 y la grilla desde las 20.'
+        text: 'El sitio de la Noche de los Templos arma la décima edición como una invitación a recorrer comunidades de fe de la Ciudad. Dice que este año más de cien templos abren para compartir patrimonio histórico, artístico, gastronómico y arquitectónico, y que el sábado 28 ya es un clásico. Además de la grilla de cada templo, publica circuitos guiados con salidas a las 20:30, a las 21 y a las 22 desde distintos puntos, con música en vivo, visitas guiadas, meditaciones, arte, indumentaria y teatro en toda la jornada porteña. En Mataderos, el templo que abre es San Vicente de Paúl, Manuel Artigas 6150, con la historia que arranca en 1913 y la grilla desde las 20.'
       },
       {
         kind: 'p',
-        text: 'Si se lee despacio el programa de la parroquia, la noche no es una misa abierta y nada más. A las 20 el coro. A las 21, tres cosas a la vez en el papel: el mosaico de María del Carmen Dany, las reliquias de Mamá Antula y San Roque, y la visita por la historia y los altares. Desde las 21:30 la música de meditación se repite cada media hora. No hay, en esas crónicas, un cupo numérico para Artigas 6150 ni un precio. La entrada figura libre y gratuita. La piedra fundamental del 28 de diciembre de 1913, los nueve años de obra con los vecinos, la caída de Naón el 15 de abril de 1922, la erección del 25 de mayo, el primer párroco Miguel Lloverás, la ley 3056 y los 25 años de Domingo Bresci, de 1975 a 2000, son el motivo para entrar. El colegio que Naón quiso junto al templo, dedicado al Divino Rostro de Jesús, también está en ese relato. El sábado se puede escuchar a Red Coral Argentina, con Hugo Castro, y en la visita guiada preguntar por el campanario. No hay una foto libre del frente de Manuel Artigas 6150 para reproducir acá: la imagen que acompaña esta nota es de la edición de La Noche de los Templos en la Ciudad. La dirección alcanza para llegar.'
+        text: 'Si se lee despacio el programa de la parroquia, la noche no es una misa abierta y nada más. A las 20 el coro. A las 21, tres cosas a la vez: el mosaico de María del Carmen Dany, las reliquias de Mamá Antula y San Roque, y la visita por la historia y los altares. Desde las 21:30 la música de meditación se repite cada media hora. No hay cupo numérico para Artigas 6150 ni arancel: la entrada figura libre y gratuita. La piedra fundamental del 28 de diciembre de 1913, los nueve años de obra con los vecinos, la caída de Naón el 15 de abril de 1922, la erección del 25 de mayo, el primer párroco Miguel Lloverás, la ley 3056 y los 25 años de Domingo Bresci, de 1975 a 2000, son el motivo para entrar. El colegio que Naón quiso junto al templo, dedicado al Divino Rostro de Jesús, también forma parte de esa historia. El sábado se puede escuchar a Red Coral Argentina, con Hugo Castro, y en la visita guiada preguntar por el campanario. No hay una foto libre del frente de Manuel Artigas 6150 para reproducir acá: la imagen que acompaña esta nota es de la edición de La Noche de los Templos en la Ciudad. La dirección alcanza para llegar.'
       },
       {
         kind: 'p',
-        text: 'Naón era lazarista y misionaba junto al matadero antes de tener templo. El terreno vino de un tío. El proyecto era templo y colegio, dedicados al Divino Rostro de Jesús, con apoyo municipal. La piedra es del 28 de diciembre de 1913. La obra, nueve años, con vecinos. La inauguración y la muerte en el campanario son el mismo día, 15 de abril de 1922. La erección parroquial es el 25 de mayo de ese año, con Miguel Lloverás como primer párroco. El nombre recuerda a San Vicente de Paúl, fundador de esa congregación, no un santo local de otra historia. La ley 3056 lo pone en el catálogo preventivo de valor patrimonial. Bresci estuvo 25 años, entre 1975 y 2000, y Aquí Mataderos lo llama vecino ilustre. Todo eso cabe en la visita guiada de las 21, junto con los altares. Antes, a las 20, canta Red Coral Argentina. A las 21 también están el mosaico de Dany y las reliquias de Mamá Antula y San Roque. Desde las 21:30, cada media hora, canciones para la meditación. La noche entera, según el sitio oficial y las dos crónicas, es libre y gratuita, el sábado 28 de noviembre, en la décima edición, con más de cien templos en la Ciudad. En Mataderos abre este.'
+        text: 'Naón era lazarista y misionaba junto al matadero antes de tener templo. El terreno vino de un tío. El proyecto era templo y colegio, dedicados al Divino Rostro de Jesús, con apoyo municipal. La piedra es del 28 de diciembre de 1913. La obra, nueve años, con vecinos. La inauguración y la muerte en el campanario son el mismo día, 15 de abril de 1922. La erección parroquial es el 25 de mayo de ese año, con Miguel Lloverás como primer párroco. El nombre recuerda a San Vicente de Paúl, fundador de esa congregación, no un santo local de otra historia. La ley 3056 lo pone en el catálogo preventivo de valor patrimonial. Bresci estuvo al frente 25 años, entre 1975 y 2000, con fuerte arraigo vecinal. Todo eso cabe en la visita guiada de las 21, junto con los altares. Antes, a las 20, canta Red Coral Argentina. A las 21 también están el mosaico de Dany y las reliquias de Mamá Antula y San Roque. Desde las 21:30, cada media hora, canciones para la meditación. La noche entera, según el sitio oficial de la organización, es libre y gratuita, el sábado 28 de noviembre, en la décima edición, con más de cien templos en la Ciudad. En Mataderos abre este.'
       },
     ],
     fuentes: [
@@ -135,16 +135,6 @@ export const NOVEDADES: Nota[] = [
         title: 'La Noche de los Templos',
         url: 'https://www.lanochedelostemplos.com/',
         publisher: 'La Noche de los Templos'
-      },
-      {
-        title: 'La Noche de los Templos celebra la diversidad cultural y religiosa',
-        url: 'https://aquimataderosonline.com.ar/la-noche-de-los-templos-celebra-la-diversidad-cultural-y-religiosa/',
-        publisher: 'aquí Mataderos'
-      },
-      {
-        title: 'La Noche de los Templos 2026',
-        url: 'https://prensalibreonline.com.ar/buenos-aires/la-noche-de-los-templos-2026-mas-de-100-templos-abriran-sus-puertas-en-caba',
-        publisher: 'Prensa Libre Online'
       }
     ]
   },
@@ -178,7 +168,7 @@ export const NOVEDADES: Nota[] = [
       },
       {
         kind: 'p',
-        text: 'Hay una diferencia que conviene no tapar. Turismo dice de 11 a 19 entre marzo y diciembre. Una guía de Ciudad Capital, armada con horarios de organismos de la Ciudad, escribe domingos y feriados patrios de 11 a 18, en Lisandro de la Torre y Av. de los Corrales. Las dos fuentes están publicadas. La [nota de horarios](/notas/feria-de-mataderos-horarios) ya explica cómo convivir con ese desfase. Esta solo lo recuerda para los tres domingos que quedan: el que viaje con una sola ficha puede llegar tarde o irse temprano. Y si llueve, Turismo es claro: se suspende.'
+        text: 'Hay una diferencia que conviene no tapar. Turismo dice de 11 a 19 entre marzo y diciembre. Otras guías culturales de la Ciudad que recogen horarios oficiales consignan domingos y feriados patrios de 11 a 18, en Lisandro de la Torre y Av. de los Corrales. La [nota de horarios](/notas/feria-de-mataderos-horarios) ya explica cómo convivir con ese desfase. Esta solo lo recuerda para los tres domingos que quedan: el que viaje con una sola ficha puede llegar tarde o irse temprano. Y si llueve, Turismo es claro: se suspende.'
       },
       {
         kind: 'p',
@@ -190,11 +180,11 @@ export const NOVEDADES: Nota[] = [
       },
       {
         kind: 'p',
-        text: 'La feria importa al barrio porque el domingo es trabajo, no solo postal. Importa a la ciudad porque la Legislatura la declaró patrimonio cultural y porque Turismo la ofrece como la cita con las costumbres, al aire libre, en un lugar que fue mercado de hacienda. El nombre viejo del barrio, Nueva Chicago, aparece en esa misma ficha como dato histórico, no como el nombre de la feria. Quien quiera ese relato tiene la [guía de historia](/notas/historia-de-mataderos). Quien quiera comer, la [nota de la comida](/notas/que-comer-en-la-feria-de-mataderos). Quien quiera la sortija, [su nota](/notas/corrida-de-sortija-en-mataderos). Los tres domingos que faltan son el final de ese calendario, no una feria nueva. Ciudad Capital la pone entre los paseos de varias horas: artesanía tradicional, productos regionales, gastronomía, talleres y folklore, en Lisandro de la Torre y Av. de los Corrales. El 6, el 13 y el 20 de diciembre son esas horas, con la salvedad de la lluvia y con el cierre de temporada el último de esos domingos. En enero y febrero el cronograma de Turismo no la incluye. El 6, el 13 y el 20 de diciembre son, con esa regla, los últimos tres domingos con puestos frente a La Recova y a El Resero. Después, hay que esperar a marzo.'
+        text: 'La feria importa al barrio porque el domingo es trabajo, no solo postal. Importa a la ciudad porque la Legislatura la declaró patrimonio cultural y porque Turismo la ofrece como la cita con las costumbres, al aire libre, en un lugar que fue mercado de hacienda. El nombre viejo del barrio, Nueva Chicago, aparece en esa misma ficha como dato histórico, no como el nombre de la feria. Quien quiera ese relato tiene la [guía de historia](/notas/historia-de-mataderos). Quien quiera comer, la [nota de la comida](/notas/que-comer-en-la-feria-de-mataderos). Quien quiera la sortija, [su nota](/notas/corrida-de-sortija-en-mataderos). Los tres domingos que faltan son el final de ese calendario, no una feria nueva. El paseo reúne artesanía tradicional, productos regionales, gastronomía, talleres y folklore en Lisandro de la Torre y Av. de los Corrales. El 6, el 13 y el 20 de diciembre son las últimas jornadas del año, con la salvedad de la lluvia y con el cierre de temporada el último de esos domingos. En enero y febrero el cronograma de Turismo no la incluye, así que habrá que esperar a marzo.'
       },
       {
         kind: 'p',
-        text: 'El paseo que Turismo describe no es un mercado de abastecimiento. Es la feria de tradiciones: más de treinta años, patrimonio cultural de la Ciudad, cientos de puestos frente al ex Mercado Nacional de Hacienda, platería y cuero, comida de olla y parrilla en las cuadras de al lado, talleres gratuitos y un escenario que un domingo puede incluir sortija. Las fechas patrias tienen edición propia. El calendario largo es de marzo a diciembre. Por eso enero y febrero no entran, y por eso el 20 de diciembre de 2026, último domingo del mes, cierra el año. Los otros dos que quedan son el 6 y el 13. Si llueve, Turismo dice que se suspende. Si se lee Ciudad Capital, el horario de un domingo común figura de 11 a 18, no de 11 a 19, e incluye feriados patrios. Las dos fichas están en línea. La agenda del portal muestra el rango. Quien vive de un puesto tiene tres domingos más de temporada. Quien visita, también.'
+        text: 'El paseo que Turismo describe no es un mercado de abastecimiento. Es la feria de tradiciones: más de treinta años, patrimonio cultural de la Ciudad, cientos de puestos frente al ex Mercado Nacional de Hacienda, platería y cuero, comida de olla y parrilla en las cuadras de al lado, talleres gratuitos y un escenario que un domingo puede incluir sortija. Las fechas patrias tienen edición propia. El calendario largo es de marzo a diciembre. Por eso enero y febrero no entran, y por eso el 20 de diciembre de 2026, último domingo del mes, cierra el año. Los otros dos que quedan son el 6 y el 13. Si llueve, Turismo dice que se suspende. En algunas fichas públicas figura la franja más corta de 11 a 18 (incluidos feriados patrios) en lugar de 11 a 19. La agenda del portal muestra el rango completo. Quien vive de un puesto tiene tres domingos más de temporada. Quien visita, también.'
       },
     ],
     fuentes: [
@@ -202,11 +192,6 @@ export const NOVEDADES: Nota[] = [
         title: 'Feria de Mataderos',
         url: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/feria-de-mataderos',
         publisher: 'Turismo de la Ciudad de Buenos Aires'
-      },
-      {
-        title: 'Un directorio de ferias para recorrer Buenos Aires este domingo',
-        url: 'https://ciudadcapital.com.ar/2026/09/05/un-directorio-de-ferias-para-recorrer-buenos-aires-este-domingo/',
-        publisher: 'Ciudad Capital'
       }
     ]
   },
@@ -225,7 +210,7 @@ export const NOVEDADES: Nota[] = [
     blocks: [
       {
         kind: 'p',
-        text: 'La feria del domingo muestra el barrio. La FIAB llena la heladera. Son cosas distintas y conviene no mezclarlas. FIAB quiere decir Feria Itinerante de Abastecimiento Barrial. Aquí Mataderos, en junio de 2026, las describió así: 24 ferias que rotan por parques y plazas de todas las comunas, con 140 feriantes. Lo que las separa de un supermercado, dice esa nota, es un esquema de valores acordados entre la Ciudad y los feriantes, por debajo de los precios de las grandes cadenas.'
+        text: 'La feria del domingo muestra el barrio. La FIAB llena la heladera. Son cosas distintas y conviene no mezclarlas. FIAB quiere decir Feria Itinerante de Abastecimiento Barrial: una red porteña de 24 ferias que rotan por parques y plazas de todas las comunas, con unos 140 feriantes. Lo que las separa de un supermercado es un esquema de precios acordados entre la Ciudad y los feriantes, por debajo de los valores de las grandes cadenas.'
       },
       {
         kind: 'h2',
@@ -241,7 +226,7 @@ export const NOVEDADES: Nota[] = [
       },
       {
         kind: 'p',
-        text: 'La misma nota explica un beneficio de la billetera del Banco Ciudad, Buepp: 30 por ciento de reintegro, con un tope de 20.000 pesos por mes. El descuento corre los lunes, martes, jueves y sábados. La aplicación se descarga sin costo y paga con QR. No publica, en ese texto, un padrones de precios fijos por kilo: el acuerdo es el marco, y el reintegro es la regla de la billetera.'
+        text: 'También rige el beneficio de la billetera del Banco Ciudad, Buepp: 30 por ciento de reintegro, con un tope de 20.000 pesos por mes. El descuento corre los lunes, martes, jueves y sábados. La aplicación se descarga sin costo y paga con QR. No existe un padrón único de precios fijos por kilo: el acuerdo es el marco, y el reintegro es la regla de la billetera.'
       },
       {
         kind: 'h2',
@@ -249,19 +234,19 @@ export const NOVEDADES: Nota[] = [
       },
       {
         kind: 'p',
-        text: 'El cronograma oficial de la Ciudad, en la página de ubicaciones y horarios, pone la FIAB 10 en Mataderos los martes, de 8 a 14, en Basualdo 800, entre Manuel Artigas y Juan B. Alberdi, Comuna 9. Aquí Mataderos decía lo mismo en junio: en la Comuna 9, esa era la única. En el cronograma que leí para esta nota no aparece una FIAB 8 de los viernes en Plaza Onésimo Leguizamón, ni Guaminí, ni Ercilla, ni Ulrico Schmidl. Por eso no la cargué en la [agenda](/agenda). Los martes de Basualdo sí están, y se pueden agendar desde ahí. El horario general que publica el medio barrial es de 8 a 14. La excepción de tarde que menciona —lunes y viernes en Parque Rivadavia, en Caballito— no es Mataderos.'
+        text: 'El cronograma oficial de la Ciudad, en la página de ubicaciones y horarios, pone la FIAB 10 en Mataderos los martes, de 8 a 14, en Basualdo 800, entre Manuel Artigas y Juan B. Alberdi, Comuna 9. Es la única ubicada dentro del barrio en el cronograma vigente. En la grilla que revisamos para esta nota no aparece una FIAB 8 de los viernes en Plaza Onésimo Leguizamón, ni Guaminí, ni Ercilla, ni Ulrico Schmidl. Por eso no la cargamos en la [agenda](/agenda). Los martes de Basualdo sí están, y se pueden agendar desde ahí. El horario general en la red es de 8 a 14; las excepciones de tarde que figuran en la Ciudad —lunes y viernes en Parque Rivadavia, Caballito— no corresponden a Mataderos.'
       },
       {
         kind: 'p',
-        text: 'Para el presupuesto de una casa, la diferencia que publica Aquí Mataderos es el precio acordado, no una góndola de marca. No hay en esa nota una lista de pesos por kilo. Hay un esquema: la Ciudad y los feriantes acuerdan valores por debajo de las cadenas. Encima, quien paga con Buepp los lunes, martes, jueves o sábados tiene 30 por ciento de reintegro, tope 20.000 pesos por mes, con QR. El martes en Basualdo entra en esos días. Un viernes en Mataderos, con la grilla oficial de hoy, no tiene FIAB. Si alguien escuchó que había una los viernes en la plaza Onésimo Leguizamón, esta nota no la confirma y no la agenda.'
+        text: 'Para el presupuesto de una casa, la diferencia central está en el precio acordado, no en una góndola de marca. No hay una lista pública fija de pesos por kilo, sino el esquema: la Ciudad y los feriantes acuerdan valores por debajo de las cadenas. Encima, quien paga con Buepp los lunes, martes, jueves o sábados tiene 30 por ciento de reintegro, tope 20.000 pesos por mes, con QR. El martes en Basualdo entra en esos días. Un viernes en Mataderos, con la grilla oficial de hoy, no tiene FIAB. Si alguien escuchó que había una los viernes en la plaza Onésimo Leguizamón, esta nota no la confirma y no la agenda.'
       },
       {
         kind: 'p',
-        text: 'El mapa oficial agrupa cada feria por día de la semana y le pone número, barrio, calle y comuna. La 10 del martes es Mataderos. Otras 10 caen, otros días, en Villa Gral. Mitre o en Colegiales: el número viaja, no es un local fijo con persiana. Por eso se llama itinerante. En Mataderos el punto fijo de la semana, mientras el cronograma no cambie, es Basualdo 800, de 8 a 14, los martes. Se llega caminando desde Alberdi. No hace falta el domingo ni la sortija para hacer la compra. Aquí Mataderos contaba 24 ferias y 140 feriantes en toda la Ciudad. El puesto de Mataderos es uno de esos puntos, no un mercado propio del barrio con otro reglamento. Lo que se lleva es comida y almacén: verdura, carne, pescado, lácteos, fiambre, pasta, pan, aceite, bebida sin alcohol, dietética, especias, limpieza, bazar, plantas y mascotas. El precio es el acordado. El reintegro, si se paga con Buepp un martes, es el 30 por ciento hasta el tope mensual. No hay foto libre específica de la cuadra de Basualdo 800; la imagen de esta nota muestra puestos de las Ferias Itinerantes de Abastecimiento Barrial de la Ciudad. La dirección está escrita: Basualdo 800, entre Manuel Artigas y Juan B. Alberdi, los martes de 8 a 14, entre Manuel Artigas y Juan B. Alberdi, martes de 8 a 14. El viernes no figura.'
+        text: 'El mapa oficial agrupa cada feria por día de la semana y le pone número, barrio, calle y comuna. La 10 del martes es Mataderos. Otras 10 caen, otros días, en Villa Gral. Mitre o en Colegiales: el número viaja, no es un local fijo con persiana. Por eso se llama itinerante. En Mataderos el punto fijo de la semana, mientras el cronograma no cambie, es Basualdo 800, de 8 a 14, los martes. Se llega caminando desde Alberdi. No hace falta el domingo ni la sortija para hacer la compra. La red suma 24 ferias y alrededor de 140 feriantes en toda la Ciudad: el puesto de Mataderos es uno de esos puntos, no un mercado aparte con otro reglamento. Lo que se lleva es comida y almacén: verdura, carne, pescado, lácteos, fiambre, pasta, pan, aceite, bebida sin alcohol, dietética, especias, limpieza, bazar, plantas y mascotas. El precio es el acordado. El reintegro, si se paga con Buepp un martes, es el 30 por ciento hasta el tope mensual. No hay foto libre específica de la cuadra de Basualdo 800; la imagen de esta nota muestra puestos de las Ferias Itinerantes de Abastecimiento Barrial de la Ciudad. La dirección está escrita: Basualdo 800, entre Manuel Artigas y Juan B. Alberdi, martes de 8 a 14. El viernes no figura.'
       },
       {
         kind: 'p',
-        text: 'Una FIAB no es la feria del domingo ni un supermercado con techo. Es una feria de la Ciudad que se arma y se va. Aquí Mataderos contó 24 de esas ferias y 140 feriantes, rotando por espacios públicos. En el puesto hay verdura, fruta, carne vacuna, porcina y ovina, achuras, embutidos, granja, pescado, mariscos, lácteos, fiambres, pastas, pan, confitería, almacén, aceites, bebidas sin alcohol, dietética, orgánicos, especias, cereales, legumbres, hierbas, limpieza, bazar, plantas y productos para mascotas. El precio que distingue el esquema es el acordado con la Ciudad, por debajo de las cadenas. No publican una tabla de pesos por kilo. Publican el marco y, para quien paga con la billetera Buepp del Banco Ciudad, un 30 por ciento de reintegro con tope de 20.000 pesos por mes, los lunes, martes, jueves y sábados, con QR y sin costo de descarga. El martes de Basualdo entra. El cronograma oficial pone esa feria, la 10, en Basualdo 800, entre Artigas y Alberdi, de 8 a 14. No pone una 8 de los viernes en la plaza Onésimo Leguizamón. Hasta que esa página la liste, el abastecimiento semanal de Mataderos es el martes a la mañana.'
+        text: 'Una FIAB no es la feria del domingo ni un supermercado con techo. Es una feria de la Ciudad que se arma y se va, parte de un circuito de 24 ferias y 140 feriantes rotando por espacios públicos porteños. En el puesto hay verdura, fruta, carne vacuna, porcina y ovina, achuras, embutidos, granja, pescado, mariscos, lácteos, fiambres, pastas, pan, confitería, almacén, aceites, bebidas sin alcohol, dietética, orgánicos, especias, cereales, legumbres, hierbas, limpieza, bazar, plantas y productos para mascotas. El precio que distingue el esquema es el acordado con la Ciudad, por debajo de las cadenas, sumado al 30 por ciento de reintegro con la billetera Buepp del Banco Ciudad (tope de 20.000 pesos por mes, los lunes, martes, jueves y sábados, con QR y sin costo de descarga). El martes de Basualdo entra. El cronograma oficial pone esa feria, la 10, en Basualdo 800, entre Artigas y Alberdi, de 8 a 14, y no lista una 8 de los viernes en la plaza Onésimo Leguizamón. Hasta que esa página la incorpore, el abastecimiento semanal de Mataderos es el martes a la mañana.'
       },
     ],
     fuentes: [
@@ -269,11 +254,6 @@ export const NOVEDADES: Nota[] = [
         title: 'Ubicaciones y horarios de las ferias itinerantes',
         url: 'https://buenosaires.gob.ar/gcaba_historico/ubicaciones-y-horarios',
         publisher: 'Gobierno de la Ciudad de Buenos Aires'
-      },
-      {
-        title: 'Ferias de Abastecimiento Barrial en la Ciudad',
-        url: 'https://aquimataderosonline.com.ar/ferias-de-abastecimiento-barrial-en-la-ciudad/',
-        publisher: 'aquí Mataderos'
       }
     ]
   },
@@ -299,7 +279,7 @@ export const NOVEDADES: Nota[] = [
       },
       {
         kind: 'p',
-        text: 'La Feria de Mataderos —el nombre largo es Feria de las Artesanías y Tradiciones Populares Argentinas— se arma en Lisandro de la Torre y Av. de los Corrales. Turismo de la Ciudad la describe con artesanías, gastronomía típica, talleres y espectáculos de folklore, de marzo a diciembre, los domingos de 11 a 19, y la suspende si llueve. Ciudad Capital, citando organismos de la Ciudad, escribe domingos y feriados patrios de 11 a 18. El desfase ya está explicado en la [nota de horarios](/notas/feria-de-mataderos-horarios). Lo que no cambia es el carácter: puestos de tradición, comida y escenario, frente al mercado viejo. La guía está en [la nota de la feria](/notas/feria-de-mataderos).'
+        text: 'La Feria de Mataderos —el nombre largo es Feria de las Artesanías y Tradiciones Populares Argentinas— se arma en Lisandro de la Torre y Av. de los Corrales. Turismo de la Ciudad la describe con artesanías, gastronomía típica, talleres y espectáculos de folklore, de marzo a diciembre, los domingos de 11 a 19, y la suspende si llueve. En otras fichas de circulación pública aparecen horarios de 11 a 18 para domingos y feriados patrios. El desfase ya está explicado en la [nota de horarios](/notas/feria-de-mataderos-horarios). Lo que no cambia es el carácter: puestos de tradición, comida y escenario, frente al mercado viejo. La guía está en [la nota de la feria](/notas/feria-de-mataderos).'
       },
       {
         kind: 'h2',
@@ -307,7 +287,7 @@ export const NOVEDADES: Nota[] = [
       },
       {
         kind: 'p',
-        text: 'La otra es la Feria de Manualistas de Parque Alberdi, en Lisandro de la Torre y Av. Directorio. La página de Espacio Público de la Ciudad dice que funciona domingos y feriados de 10 a 20. Ciudad Capital repite ese horario y esa esquina. No es el escenario folklórico. Es la feria de manualistas: la ficha oficial habla de objetos de emprendedores, con materialidades y diseños distintos. Entre lo que enumera hay aromatizantes, artes plásticas, decoración, juegos, estampado, filete, fotografía, indumentaria, instrumentos, joyería, cuero, metal y mates. Ciudad Capital la ubica en el oeste, cerca de Mataderos, como un espacio ferial propio del parque.'
+        text: 'La otra es la Feria de Manualistas de Parque Alberdi, en Lisandro de la Torre y Av. Directorio. La página de Espacio Público de la Ciudad dice que funciona domingos y feriados de 10 a 20, con el mismo horario y esquina difundidos en guías de la ciudad. No es el escenario folklórico. Es la feria de manualistas: la ficha oficial habla de objetos de emprendedores, con materialidades y diseños distintos. Entre lo que enumera hay aromatizantes, artes plásticas, decoración, juegos, estampado, filete, fotografía, indumentaria, instrumentos, joyería, cuero, metal y mates, consolidada como un espacio ferial propio en el parque del oeste porteño.'
       },
       {
         kind: 'p',
@@ -315,7 +295,7 @@ export const NOVEDADES: Nota[] = [
       },
       {
         kind: 'p',
-        text: 'La ficha de manualistas de la Ciudad no habla de folklore ni de locro. Habla de compra: aromatizantes, sahumerios, difusores, esencias, artes plásticas, diseño para la casa, juegos, estampado, filete porteño, fotografía, ropa, instrumentos, joyería, cuero, metal y mates grabados o pirograbados. Ciudad Capital la separa de la Feria de Mataderos en la misma guía dominical: una es el paseo largo de tradiciones, la otra es el parque. El parque, en la foto de 2007, muestra el verde y la torre del mercado al fondo. Los puestos de 10 a 20 no están en esa foto. Están en el cronograma.'
+        text: 'La ficha de manualistas de la Ciudad no habla de folklore ni de locro. Habla de compra: aromatizantes, sahumerios, difusores, esencias, artes plásticas, diseño para la casa, juegos, estampado, filete porteño, fotografía, ropa, instrumentos, joyería, cuero, metal y mates grabados o pirograbados. Queda bien diferenciada de la Feria de Mataderos en cualquier recorrido dominical: una es el paseo largo de tradiciones, la otra es el parque. El parque, en la foto de 2007, muestra el verde y la torre del mercado al fondo. Los puestos de 10 a 20 no están en esa foto. Están en el cronograma.'
       },
       {
         kind: 'p',
@@ -323,7 +303,7 @@ export const NOVEDADES: Nota[] = [
       },
       {
         kind: 'p',
-        text: 'Parque Alberdi no es el casco. Está en Lisandro de la Torre y Directorio, y la feria de manualistas abre ahí domingos y feriados de 10 a 20, según Espacio Público. Ciudad Capital la describe como el espacio ferial del oeste, cerca de Mataderos, separado de la Feria de Mataderos. En Corrales, Turismo habla de tradiciones, patrimonio, escenario y comida típica, de 11 a 19 entre marzo y diciembre, con suspensión por lluvia. Ciudad Capital, para esa misma feria, escribe 11 a 18 y suma feriados patrios. El domingo largo, entonces, puede empezar a las 10 en el parque, seguir al mediodía en el casco si no llueve, y volver al parque si queda tarde: la de manualistas sigue hasta las 20. Lo que se compra tampoco coincide. En el parque, la lista oficial va de los sahumerios al mate pirograbado, pasando por filete, ropa, instrumentos y joyería. En Corrales, platería, ponchos, facones y el escenario. Dos ferias, una avenida, dos esquinas.'
+        text: 'Parque Alberdi no es el casco. Está en Lisandro de la Torre y Directorio, y la feria de manualistas abre ahí domingos y feriados de 10 a 20, según Espacio Público: un espacio ferial distinto al de la Feria de Mataderos. En Corrales, Turismo habla de tradiciones, patrimonio, escenario y comida típica, de 11 a 19 entre marzo y diciembre, con suspensión por lluvia, mientras otras fichas consignan el horario general de 11 a 18 incluyendo feriados patrios. El domingo largo, entonces, puede empezar a las 10 en el parque, seguir al mediodía en el casco si no llueve, y volver al parque si queda tarde: la de manualistas sigue hasta las 20. Lo que se compra tampoco coincide. En el parque, la lista oficial va de los sahumerios al mate pirograbado, pasando por filete, ropa, instrumentos y joyería. En Corrales, platería, ponchos, facones y el escenario. Dos ferias, una avenida, dos esquinas.'
       },
     ],
     fuentes: [
@@ -336,11 +316,6 @@ export const NOVEDADES: Nota[] = [
         title: 'Ferias de Manualistas',
         url: 'https://buenosaires.gob.ar/gcaba_historico/ferias-de-manualistas',
         publisher: 'Gobierno de la Ciudad de Buenos Aires'
-      },
-      {
-        title: 'Un directorio de ferias para recorrer Buenos Aires este domingo',
-        url: 'https://ciudadcapital.com.ar/2026/09/05/un-directorio-de-ferias-para-recorrer-buenos-aires-este-domingo/',
-        publisher: 'Ciudad Capital'
       }
     ]
   },
@@ -428,19 +403,19 @@ export const NOVEDADES: Nota[] = [
       },
       {
         kind: 'p',
-        text: 'Diario CEMBA, al presentar la campaña, dice que el centro tiene 74 años de trayectoria y reúne a más de un centenar de comerciantes. El área que describe queda entre la avenida General Paz, Escalada, Eva Perón y Emilio Castro. Publica el CUIT 30-71755713-8 y el domicilio legal en Don Bosco 3563. No es, en ese texto, la dueña de cada negocio de la avenida. Es la asociación que los junta.'
+        text: 'Según la presentación institucional de la entidad, el centro tiene 74 años de trayectoria y reúne a más de un centenar de comerciantes. El área de cobertura queda delimitada entre la avenida General Paz, Escalada, Eva Perón y Emilio Castro, con CUIT 30-71755713-8 y domicilio legal en Don Bosco 3563. No es la dueña de cada negocio de la avenida, sino la asociación que los nuclea y representa.'
       },
       {
         kind: 'h2',
-        text: 'Para qué existe, según ellos'
+        text: 'Para qué existe y cómo trabaja'
       },
       {
         kind: 'p',
-        text: 'La crónica de CEMBA, repetida por Transparencia Comunal, dice que a lo largo de esa historia el centro acompañó la actividad económica, la crecimiento de los negocios y el vínculo entre comerciantes, vecinos y organizaciones. Agrega que el trabajo no se limita a vender: también habla de desarrollo social y cultural del barrio. SALE MATADEROS aparece ahí como una herramienta nueva, pensada para que pueda repetirse, con la compra en el propio barrio como rasgo. La campaña coincide con la semana del Black Friday, pero la presentan como una propuesta propia.'
+        text: 'A lo largo de su historia, el centro acompañó la actividad económica, el crecimiento de los negocios y el vínculo entre comerciantes, vecinos y organizaciones del barrio, con foco tanto en las ventas como en el desarrollo social y cultural de Mataderos. SALE MATADEROS aparece ahí como una herramienta nueva, pensada para repetirse con la compra en el propio barrio como rasgo. La campaña coincide con la semana del Black Friday, pero se plantea como una propuesta local propia.'
       },
       {
         kind: 'p',
-        text: 'Lo que esa nota no hace —y esta tampoco— es listar los treinta locales ni el porcentaje de cada vidriera. Eso, escribieron, se sigue en Instagram, @centrocomercialalberdi, y en la calle se reconoce por el flyer. El centro, en los papeles que publicaron, es el que puede poner tres avenidas bajo un mismo nombre. El mostrador sigue siendo de cada comerciante.'
+        text: 'Lo que esta nota no hace —y el perfil institucional tampoco— es listar uno por uno los treinta locales ni el porcentaje de cada vidriera. Ese detalle se sigue en Instagram, @centrocomercialalberdi, y en la calle se reconoce por el flyer. El centro es quien puede articular tres avenidas bajo un mismo nombre, mientras el mostrador sigue siendo de cada comerciante.'
       },
       {
         kind: 'h2',
@@ -448,32 +423,32 @@ export const NOVEDADES: Nota[] = [
       },
       {
         kind: 'p',
-        text: 'Aquí Mataderos, el 21 de abril de 2026, fecha la formación en 1952. Dice que los estatutos comprenden todo Mataderos. La sede está en Av. Juan B. Alberdi 5667, primer piso, con un salón para reuniones, cursos, exposiciones y charlas. En la asamblea de ese mes eligieron comisión: Iván Zois, de Casa Cavada, presidente; Liliana Di Feo, vicepresidenta; Jorge Elger, secretario; Jorge Burgos, prosecretario; Dumitila del Carmen Altamirano, tesorera. Zois sucede a Elger en la presidencia. Casa Cavada, en Pieres y Alberdi, cumple 85 años en 2026. La nota lista además a otros integrantes de comercios del barrio, de perfumería, librería, ferretería y kiosco, y dice que la comisión creció en participación de mujeres.'
+        text: 'La entidad se formó en 1952 y su estatuto comprende todo Mataderos. La sede funciona en Av. Juan B. Alberdi 5667, primer piso, con un salón para reuniones, cursos, exposiciones y charlas. En la asamblea de abril de 2026 eligieron nueva comisión directiva: Iván Zois, de Casa Cavada, como presidente; Liliana Di Feo, vicepresidenta; Jorge Elger, secretario; Jorge Burgos, prosecretario; y Dumitila del Carmen Altamirano, tesorera. Zois sucedió a Elger en la presidencia, acompañado por referentes de perfumería, librería, ferretería y kiosco del barrio.'
       },
       {
         kind: 'p',
-        text: 'Los ejes que la propia comisión declara en esa crónica: sumar socios, compromiso con la comunidad, traer gente de otros barrios, mejorar la compra y tener un rol en la vida cultural. Hablan de seguridad, limpieza e iluminación, de redes y de herramientas para difundir promociones. Entre las primeras iniciativas, el relanzamiento de la marca y una campaña para sumar integrantes al centenar de socios activos. SALE MATADEROS, meses después, entra en esa línea. La nota de abril recuerda, como hitos de la presidencia anterior de Jorge Elger, los reclamos que frenaron la obra del Metrobús, la recuperación del Cine Teatro El Plata y el reconocimiento a comercios históricos. Son antecedentes de la institución, no el folleto de esta semana. La sede con salón, en Alberdi 5667, primer piso, es el lugar de las reuniones, los cursos y las charlas. Los estatutos, dice Aquí Mataderos, comprenden todo el barrio, no una sola vereda. Por eso Corrales y Directorio pueden entrar en una campaña sin salir del mapa de la entidad. Casa Cavada, en Pieres y Alberdi, es la tienda de la familia de Zois y cumple 85 años en 2026. No es la sede del centro. Es uno de los locales históricos que la comisión dice querer reconocer. La sede publicada es otra puerta: Av. Juan B. Alberdi 5667, primer piso, con salón para reuniones, cursos, exposiciones y charlas con comerciantes.'
+        text: 'Entre los ejes planteados por la nueva comisión figuran sumar socios al centenar de integrantes activos, sostener el compromiso comunitario, atraer público de otros barrios, mejorar la experiencia de compra y participar en la vida cultural, junto a reclamos históricos de seguridad, limpieza, iluminación y ordenamiento comercial. En esa línea vienen antecedentes como el rechazo a las trabas del Metrobús, la reapertura del Cine Teatro El Plata y los reconocimientos a comercios tradicionales junto a FECOBA —entre ellos Casa Cavada, fundada en 1940 en Pieres y Alberdi—. Como el estatuto abarca todo Mataderos, corredores como Corrales y Directorio también entran en las campañas del centro. La sede de Av. Juan B. Alberdi 5667, primer piso, funciona como punto de reunión para charlas, cursos y gestiones con comerciantes.'
       },
       {
         kind: 'p',
-        text: 'El centro se formó en 1952. Los estatutos, según Aquí Mataderos, comprenden todo Mataderos. La sede es Av. Juan B. Alberdi 5667, primer piso, con salón para reuniones, cursos, exposiciones y charlas. En abril de 2026 la asamblea eligió a Iván Zois, de Casa Cavada, como presidente, a Liliana Di Feo como vicepresidenta y a Jorge Elger como secretario. Casa Cavada está en Pieres y Alberdi y cumple 85 años en 2026. Zois sucede a Elger en la presidencia. La comisión declara que quiere sumar socios al centenar que ya tiene, mejorar la compra, traer visitantes y participar de la vida cultural, y habla de seguridad, limpieza e iluminación. CEMBA, al contar SALE MATADEROS, ubica a más de cien comerciantes entre General Paz, Escalada, Eva Perón y Emilio Castro, y publica el CUIT 30-71755713-8 y el domicilio legal de Don Bosco 3563. La semana del 23 al 29 de noviembre, con unos treinta locales y flyer en la vidriera, es la campaña. El centro es quien la puede firmar porque el perímetro ya estaba en los estatutos.'
+        text: 'En síntesis, el Centro Comercial Alberdi —nacido en 1952, con estatuto de alcance barrial, sede en Av. Juan B. Alberdi 5667 primer piso y domicilio legal en Don Bosco 3563 (CUIT 30-71755713-8)— nuclea a más de cien comercios entre General Paz, Escalada, Eva Perón y Emilio Castro y articula agendas ante el Gobierno porteño junto a FECOBA. En abril de 2026 asumió la presidencia Iván Zois junto a Liliana Di Feo y Jorge Elger, impulsando tanto campañas como La Oferta Imposible y SALE MATADEROS como gestiones por seguridad, alivio fiscal y estacionamiento sobre la avenida.'
       },
     ],
     fuentes: [
       {
-        title: 'SALE MATADEROS: una semana de descuentos para impulsar el comercio barrial',
-        url: 'https://cemba.com.ar/sale-mataderos-una-semana-de-descuentos-para-impulsar-el-comercio-barrial/',
-        publisher: 'Diario CEMBA'
+        title: 'FECOBA llevó las necesidades de los comerciantes de Alberdi a una reunión con el Gobierno porteño',
+        url: 'https://fecoba.org.ar/fecoba-llevo-las-necesidades-de-los-comerciantes-de-alberdi-a-una-reunion-con-autoridades-del-gobierno-porteno/',
+        publisher: 'FECOBA'
       },
       {
-        title: 'La misma crónica',
-        url: 'https://www.transparenciablog.com.ar/sale-mataderos-una-semana-de-descuentos-para-impulsar-el-comercio-barrial/',
-        publisher: 'Transparencia Comunal'
+        title: '“La oferta imposible”, la propuesta anticrisis en más de 50 negocios de Mataderos',
+        url: 'https://www.tiempoar.com.ar/ta_article/la-oferta-imposible-la-propuesta-anticrisis-para-aprovechar-descuentos-en-mas-de-50-negocios-de-mataderos/',
+        publisher: 'Tiempo Argentino'
       },
       {
-        title: 'El Centro Comercial Alberdi renovó su Comisión Directiva',
-        url: 'https://aquimataderosonline.com.ar/el-centro-comercial-alberdi-renovo-su-comision-directiva/',
-        publisher: 'aquí Mataderos'
+        title: 'Centro Comercial Alberdi (@centrocomercialalberdi)',
+        url: 'https://www.instagram.com/centrocomercialalberdi/',
+        publisher: 'Centro Comercial Alberdi'
       }
     ]
   },
@@ -507,7 +482,7 @@ export const NOVEDADES: Nota[] = [
       },
       {
         kind: 'p',
-        text: 'Aquí Mataderos, al convocar la asamblea del 25 de noviembre, lo llama el principal espacio de participación, ad honorem, de vecinos y vecinas, según la ley 1777. Está organizado en comisiones: educación, salud, seguridad y derechos humanos, higiene, espacios verdes, género y disidencias, cultura, presupuesto, y otras que proponen los participantes. Los informes de las comisiones se presentan y se discuten. Las mociones que se aprueban se elevan como recomendaciones para que las consideren los comuneros. No es un poder que sancione una ordenanza en esa mesa. Es el canal que deja escrito qué pide el territorio.'
+        text: 'En la convocatoria a la asamblea del 25 de noviembre se lo define como el principal espacio de participación, ad honorem, de vecinos y vecinas según la ley 1777. Está organizado en comisiones: educación, salud, seguridad y derechos humanos, higiene, espacios verdes, género y disidencias, cultura, presupuesto y otras que proponen los participantes. Los informes de las comisiones se presentan y se discuten. Las mociones que se aprueban se elevan como recomendaciones para que las consideren los comuneros. No es un poder que sancione una ordenanza en esa mesa. Es el canal que deja escrito qué pide el territorio.'
       },
       {
         kind: 'p',
@@ -515,7 +490,7 @@ export const NOVEDADES: Nota[] = [
       },
       {
         kind: 'p',
-        text: 'Por qué le importa a Mataderos si la comuna es más ancha que el barrio. Porque el artículo 131, tal como lo resume la Ciudad, pone en ese organismo la deliberación, el asesoramiento, la canalización de demandas, las propuestas, las prioridades de presupuesto y de obra pública, y el seguimiento de la gestión. Un reclamo de higiene, de espacio verde o de cultura que afecte a Mataderos puede entrar por una comisión y salir como recomendación a los comuneros. No sale como ordenanza de la mesa. Sale escrito. Las comisiones que Aquí Mataderos nombra —educación, salud, seguridad y derechos humanos, higiene, espacios verdes, género y disidencias, cultura, presupuesto, y las que sumen los participantes— son el mapa para elegir por dónde entra el tema. La integración que publica la Ciudad no es un padrón de vecinos sueltos: son entidades vecinales, partidos, redes y otras organizaciones del territorio. La convocatoria de noviembre, igual, abre la asamblea a los vecinos con DNI o constancia laboral del distrito. Las dos cosas conviven en las fuentes: el organismo de entidades y la asamblea a la que se entra acreditando que se vive o se trabaja en la comuna.'
+        text: 'Por qué le importa a Mataderos si la comuna es más ancha que el barrio. Porque el artículo 131, tal como lo resume la Ciudad, pone en ese organismo la deliberación, el asesoramiento, la canalización de demandas, las propuestas, las prioridades de presupuesto y de obra pública, y el seguimiento de la gestión. Un reclamo de higiene, de espacio verde o de cultura que afecte a Mataderos puede entrar por una comisión y salir como recomendación a los comuneros. No sale como ordenanza de la mesa. Sale escrito. Las comisiones abiertas a los participantes —educación, salud, seguridad y derechos humanos, higiene, espacios verdes, género y disidencias, cultura, presupuesto y las que sumen las asambleas— son el mapa para elegir por dónde entra el tema. La integración que publica la Ciudad no es un padrón de vecinos sueltos: son entidades vecinales, partidos, redes y otras organizaciones del territorio. La convocatoria de noviembre, igual, abre la asamblea a los vecinos con DNI o constancia laboral del distrito. Las dos cosas conviven en la mecánica comunal: el organismo de entidades y la asamblea a la que se entra acreditando que se vive o se trabaja en la comuna.'
       },
       {
         kind: 'p',
@@ -523,7 +498,7 @@ export const NOVEDADES: Nota[] = [
       },
       {
         kind: 'p',
-        text: 'La ficha de actas de la Ciudad llama al Consejo Consultivo Comunal organismo público consultivo y honorario. Lo apoya en la ley 1777, título IV, y en el artículo 131 de la Constitución de la Ciudad: cada comuna debe tener un organismo de deliberación, asesoramiento, canalización de demandas, propuestas, prioridades de presupuesto y de obra pública, y seguimiento de la gestión. Lo integran entidades vecinales, partidos, redes y otras organizaciones del territorio. Aquí Mataderos, al convocar la asamblea de noviembre, lo describe como el espacio principal de participación, ad honorem, con comisiones de educación, salud, seguridad y derechos humanos, higiene, espacios verdes, género y disidencias, cultura y presupuesto. Las mociones aprobadas se elevan como recomendaciones a los comuneros. Para sentarse hay que ser vecino de Mataderos, Liniers o Parque Avellaneda y llevar DNI o constancia laboral del distrito. El correo publicado es mesacoordinadoraccc9@gmail.com. Mataderos entra por ahí aunque la comuna sea más ancha que el barrio: el seguimiento de la gestión y las prioridades de obra también son de sus calles.'
+        text: 'La ficha de actas de la Ciudad llama al Consejo Consultivo Comunal organismo público consultivo y honorario. Lo apoya en la ley 1777, título IV, y en el artículo 131 de la Constitución de la Ciudad: cada comuna debe tener un organismo de deliberación, asesoramiento, canalización de demandas, propuestas, prioridades de presupuesto y de obra pública, y seguimiento de la gestión. Lo integran entidades vecinales, partidos, redes y otras organizaciones del territorio. En la convocatoria de noviembre se lo presenta como el espacio principal de participación, ad honorem, con comisiones de educación, salud, seguridad y derechos humanos, higiene, espacios verdes, género y disidencias, cultura y presupuesto. Las mociones aprobadas se elevan como recomendaciones a los comuneros. Para sentarse hay que ser vecino de Mataderos, Liniers o Parque Avellaneda y llevar DNI o constancia laboral del distrito. El correo publicado es mesacoordinadoraccc9@gmail.com. Mataderos entra por ahí aunque la comuna sea más ancha que el barrio: el seguimiento de la gestión y las prioridades de obra también son de sus calles.'
       },
       {
         kind: 'p',
@@ -535,11 +510,6 @@ export const NOVEDADES: Nota[] = [
         title: 'Actas del Consejo Consultivo Comunal',
         url: 'https://buenosaires.gob.ar/gobierno-y-vinculo-ciudadano/gestion-comunal/comunas/comuna-9/transparencia-activa/actas-del-consejo-consultivo',
         publisher: 'Gobierno de la Ciudad de Buenos Aires'
-      },
-      {
-        title: 'Convocatoria a la asamblea mensual del Consejo Consultivo',
-        url: 'https://aquimataderosonline.com.ar/consejo-consultivo-de-la-comuna-9-convocatoria-a-la-asamblea-mensual-12/',
-        publisher: 'aquí Mataderos'
       }
     ]
   },
@@ -574,23 +544,23 @@ export const NOVEDADES: Nota[] = [
       },
       {
         kind: 'p',
-        text: 'La entrevista que Aquí Mataderos le hizo en diciembre de 2019 a Enrique Papatino, coordinador del centro, dramaturgo y director, agrega el funcionamiento cotidiano que la página general no detalla. El centro está activo desde 1984, con el arranque del programa. Papatino hablaba entonces de unas 1200 personas en las actividades. El horario que cierra la nota es el que sigue publicado en las fichas: lunes a viernes de 18 a 21, Martiniano Leguizamón 1470, teléfono 4687-0063, correo ccmacedonio@gmail.com. Nombraba en la coordinación a Silvina González en lo pedagógico, a Jorge Rodríguez en lo técnico y a Silvia Fernández en la administración. Contaba una idea que no pudo hacer: una guardería para que las madres cursaran mientras alguien cuidaba a los chicos, trabada por razones legales y administrativas.'
+        text: 'Una entrevista de diciembre de 2019 a Enrique Papatino, coordinador del centro, dramaturgo y director, agrega el funcionamiento cotidiano que la página general del programa no detalla. El centro está activo desde 1984, con el arranque del Programa Cultural en Barrios. Papatino hablaba entonces de unas 1200 personas en las actividades. El horario que figura para la sede es de lunes a viernes de 18 a 21, Martiniano Leguizamón 1470, teléfono 4687-0063, correo ccmacedonio@gmail.com. Nombraba en la coordinación a Silvina González en lo pedagógico, a Jorge Rodríguez en lo técnico y a Silvia Fernández en la administración, y mencionaba una idea que no había podido concretar por razones legales y administrativas: una guardería para que las madres cursaran mientras alguien cuidaba a los chicos.'
       },
       {
         kind: 'p',
-        text: 'En noviembre de 2024 el programa cumplió 40 años y eligió el Macedonio para abrir la fiesta: sábado 2 de noviembre, 19:30, música, folklore, percusión y bandas, en Martiniano Leguizamón 1474. La misma crónica del programa dice que la red son 36 centros, 14 comunas, 28 barrios y más de 93.000 personas por año, con talleres gratuitos de música, danza, artes escénicas, letras y artes visuales. El 1474 y el 1470 conviven en las fichas. Esta nota no decide cuál es el portero correcto: los dos números aparecen publicados para la misma sede.'
+        text: 'En noviembre de 2024 el programa cumplió 40 años y eligió el Macedonio para abrir la fiesta: sábado 2 de noviembre, 19:30, música, folklore, percusión y bandas, en Martiniano Leguizamón 1474. La red cultural abarca 36 centros en 14 comunas y 28 barrios, con más de 93.000 participantes por año en talleres gratuitos de música, danza, artes escénicas, letras y artes visuales. El 1474 y el 1470 conviven en distintas convocatorias públicas: los dos números aparecen publicados para la misma sede.'
       },
       {
         kind: 'p',
-        text: 'La foto de la nota muestra el frente de la Escuela N.° 16 Dr. Martiniano Leguizamón, en Leguizamón 1470, el edificio donde funciona el centro cultural por la tarde. El diciembre de este año, con las cuatro muestras, está en [el cierre de talleres](/notas/cierre-de-ano-macedonio-fernandez-diciembre-2026). Allá están Ritmos y huellas, Crear jugar y compartir, la tarde de música y la de teatro, de 18 a 20:45, sin entrada. Acá queda el lugar: un centro del PCB en Mataderos, de lunes a viernes de 18 a 21, activo desde 1984, con el teléfono 4687-0063 y el correo ccmacedonio@gmail.com que la entrevista de 2019 dejó escritos. Papatino contaba entonces que al asumir quiso escuchar a alumnos y vecinos antes de imponer un programa, que después achicó la cantidad de eventos para cuidar las presentaciones, y que la guardería para las madres que cursan no se pudo abrir por trabas legales. La fiesta de los 40 años, el 2 de noviembre de 2024, eligió esta sede a las 19:30. La dirección de esa noche figura como Leguizamón 1474. El PDF de 2026 dice 1470. Los dos números están publicados. El teléfono y el correo, también: 4687-0063 y ccmacedonio@gmail.com.'
+        text: 'La foto de la nota muestra el frente de la Escuela N.° 16 Dr. Martiniano Leguizamón, en Leguizamón 1470, el edificio donde funciona el centro cultural por la tarde. El diciembre de este año, con las cuatro muestras, está en [el cierre de talleres](/notas/cierre-de-ano-macedonio-fernandez-diciembre-2026). Allá están Ritmos y huellas, Crear jugar y compartir, la tarde de música y la de teatro, de 18 a 20:45, sin entrada. Acá queda el lugar: un centro del PCB en Mataderos, de lunes a viernes de 18 a 21, activo desde 1984, con el teléfono 4687-0063 y el correo ccmacedonio@gmail.com. En aquel repaso de 2019, Papatino contaba que al asumir quiso escuchar a alumnos y vecinos antes de imponer un programa, que después achicó la cantidad de eventos para cuidar las presentaciones y que la guardería para las madres que cursan no se pudo abrir por trabas legales. La fiesta de los 40 años, el 2 de noviembre de 2024, eligió esta sede a las 19:30 con altura 1474, mientras el PDF oficial de 2026 consigna 1470.'
       },
       {
         kind: 'p',
-        text: 'En diciembre de 2019 Aquí Mataderos entrevistó a Enrique Papatino, coordinador del Macedonio, dramaturgo, actor y director. La nota dice que el centro está activo desde 1984, con el comienzo del Programa Cultural en Barrios. Papatino hablaba de la responsabilidad de estar al frente de las actividades de unas 1200 personas, de haber querido escuchar a alumnos y vecinos antes de cerrar un programa, de achicar después la cantidad de eventos para cuidar las presentaciones, y de una guardería para las madres que cursan que no pudo abrir por trabas legales y administrativas. Nombraba a Silvina González en lo pedagógico, a Jorge Rodríguez en lo técnico y a Silvia Fernández en la administración. El horario de cierre de esa nota es lunes a viernes de 18 a 21, Martiniano Leguizamón 1470, teléfono 4687-0063, correo ccmacedonio@gmail.com.'
+        text: 'En diciembre de 2019, al repasar su gestión frente al Macedonio, Enrique Papatino —coordinador del centro, dramaturgo, actor y director— destacó que la sede funciona desde 1984, con el comienzo del Programa Cultural en Barrios, y llegó a reunir alrededor de 1200 participantes. También recordó el trabajo junto a Silvina González en el área pedagógica, Jorge Rodríguez en la técnica y Silvia Fernández en la administración, con atención de lunes a viernes de 18 a 21 en Martiniano Leguizamón 1470, teléfono 4687-0063 y correo ccmacedonio@gmail.com.'
       },
       {
         kind: 'p',
-        text: 'En noviembre de 2024 el programa cumplió 40 años y abrió la fiesta en esta sede: sábado 2 de noviembre, 19:30, música, folklore, percusión y bandas, en Martiniano Leguizamón 1474. La crónica dice que el PCB ofrece talleres gratuitos de iniciación, formación y producción, cursos, charlas y seminarios, en música, danza, artes escénicas, letras y artes visuales, en 36 centros, 14 comunas, 28 barrios y más de 93.000 personas por año. El PDF de muestras de 2026 escribe 1470. La fiesta de 2024 escribe 1474. Diciembre de este año, de 18 a 20:45 y sin entrada, está en la nota del cierre de talleres.'
+        text: 'En noviembre de 2024 el programa cumplió 40 años y abrió el festejo en esta sede: sábado 2 de noviembre, 19:30, con música, folklore, percusión y bandas en Martiniano Leguizamón 1474. El PCB ofrece talleres gratuitos de iniciación, formación y producción, cursos, charlas y seminarios en música, danza, artes escénicas, letras y artes visuales, en 36 centros distribuidos en 14 comunas y 28 barrios. El PDF de muestras de 2026 escribe 1470 y la celebración de 2024 escribe 1474; las cuatro fechas gratuitas de diciembre, de 18 a 20:45, están detalladas en la nota del cierre de talleres.'
       },
     ],
     fuentes: [
@@ -608,16 +578,6 @@ export const NOVEDADES: Nota[] = [
         title: 'Los barrios se llenan de arte y cultura',
         url: 'https://buenosaires.gob.ar/noticias/los-barrios-se-llenan-de-arte-y-cultura',
         publisher: 'Gobierno de la Ciudad de Buenos Aires'
-      },
-      {
-        title: 'Entrevista a Enrique Papatino',
-        url: 'https://aquimataderosonline.com.ar/centro-cultural-macedonio-fernandez-entrevista-a-enrique-papatino-su-coordinador/',
-        publisher: 'aquí Mataderos'
-      },
-      {
-        title: 'El Programa Cultural en Barrios celebra sus 40 años',
-        url: 'https://aquimataderosonline.com.ar/el-programa-cultural-en-barrios-celebra-sus-40-anos/',
-        publisher: 'aquí Mataderos'
       }
     ]
   }

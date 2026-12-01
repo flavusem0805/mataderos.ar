@@ -112,21 +112,6 @@ export const NOVEDADES_30: Nota[] = [
         url: 'https://fecoba.org.ar/fecoba-llevo-las-necesidades-de-los-comerciantes-de-alberdi-a-una-reunion-con-autoridades-del-gobierno-porteno/',
         publisher: 'FECOBA',
       },
-      {
-        title: 'Comerciantes de Mataderos repudian los acarreos',
-        url: 'https://avispados.com.ar/2026/11/comerciantes-de-mataderos-repudian-los-acarreos/',
-        publisher: 'Avispados',
-      },
-      {
-        title: 'Grúas y recesión, el combo perfecto para vaciar el arbolito',
-        url: 'https://cosasdebarrioweb.com.ar/2026/11/28/gruas-y-recesion-el-combo-perfecto-para-vaciar-el-arbolito/',
-        publisher: 'Cosas de Barrio',
-      },
-      {
-        title: 'Dónde buscaremos el auto acarreado en las Comunas 9, 10 y 11',
-        url: 'https://comunasweb.com.ar/2026/08/19/donde-buscaremos-el-auto-acarreado-en-las-comunas-9-10-y-11/',
-        publisher: 'Comunas Web',
-      },
     ],
   },
   {
@@ -245,16 +230,6 @@ export const NOVEDADES_30: Nota[] = [
         url: 'https://buenosaires.gob.ar/gcaba_historico/noticias/la-ciudad-suma-inversion-privada-para-mejorar-16-parques-y-plazas-con',
         publisher: 'Buenos Aires Ciudad',
       },
-      {
-        title: 'Mataderos tendrá un nuevo bar en el Parque Alberdi',
-        url: 'https://www.transparenciablog.com.ar/mataderos-tendra-un-nuevo-bar-en-el-parque-alberdi/',
-        publisher: 'Transparencia Comunal',
-      },
-      {
-        title: 'Anfiteatro del Parque Alberdi: falta de información y polémica',
-        url: 'https://aquimataderosonline.com.ar/anfiteatro-del-parque-alberdi-falta-de-informacion-y-polemica/',
-        publisher: 'Aquí Mataderos',
-      },
     ],
   },
   {
@@ -364,16 +339,6 @@ export const NOVEDADES_30: Nota[] = [
         title: 'Educación Profesional Secundaria (EPS) — Requisitos y sedes',
         url: 'https://buenosaires.gob.ar/educacion/educacion-profesional-secundaria-eps',
         publisher: 'Buenos Aires Ciudad',
-      },
-      {
-        title: 'El CFP 4 de Mataderos recibió la placa que celebra sus 60 años',
-        url: 'https://aquimataderosonline.com.ar/el-cfp4-de-mataderos-recibio-la-placa-que-celebra-sus-60-anos/',
-        publisher: 'Aquí Mataderos',
-      },
-      {
-        title: 'El CFP N° 4 de Mataderos celebró sus 60 años con una placa conmemorativa',
-        url: 'https://www.transparenciablog.com.ar/el-cfp-n-4-de-mataderos-celebro-sus-60-anos-con-una-placa-conmemorativa/',
-        publisher: 'Transparencia Comunal',
       },
     ],
   },
@@ -492,21 +457,6 @@ export const NOVEDADES_30: Nota[] = [
         title: 'Circular Aclaratoria con Consulta N° 4 (PLIEG-2026-35578201-GCABA-DGPARE)',
         url: 'https://documentosboletinoficial.buenosaires.gob.ar/publico/LIC-LPU-CIRCULARCONCONSULTA-4-MEDGC-DGPARE-0045-26-ANX.pdf',
         publisher: 'Boletín Oficial CABA',
-      },
-      {
-        title: 'Se harán obras en el área deportiva del Polo Educativo Mataderos',
-        url: 'https://aquimataderosonline.com.ar/se-haran-obras-en-el-area-deportiva-del-polo-educativo-mataderos/',
-        publisher: 'Aquí Mataderos',
-      },
-      {
-        title: 'Centro Operativo de Mantenimiento Escolar en Mataderos',
-        url: 'https://barrioscomuna9.com.ar/centro-operativo-de-mantenimiento-escolar-en-mataderos/',
-        publisher: 'Barrios Comuna 9',
-      },
-      {
-        title: 'Mosquera Fantoni y Quintana recorrieron el Polo Educativo y analizaron nuevos proyectos',
-        url: 'https://cemba.com.ar/mosquera-fantoni-y-quintana-recorrieron-el-polo-educativo-y-analizaron-nuevos-proyectos-para-la-comuna-9/',
-        publisher: 'Diario CEMBA',
       },
     ],
   },

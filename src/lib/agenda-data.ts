@@ -77,8 +77,8 @@ export const AGENDA_ITEMS: AgendaItem[] = [
     isFree: true,
     highlightTag: 'Comercio barrial',
     source: {
-      label: 'CEMBA',
-      url: 'https://cemba.com.ar/sale-mataderos-una-semana-de-descuentos-para-impulsar-el-comercio-barrial/'
+      label: 'Centro Comercial Alberdi (@centrocomercialalberdi)',
+      url: 'https://www.instagram.com/centrocomercialalberdi/'
     },
     relatedNotaSlug: 'sale-mataderos-noviembre-2026',
     photoId: 'corrales'
@@ -426,8 +426,8 @@ export const AGENDA_ITEMS: AgendaItem[] = [
     isFree: true,
     highlightTag: 'La Noche de los Templos',
     source: {
-      label: 'Aquí Mataderos',
-      url: 'https://aquimataderosonline.com.ar/la-noche-de-los-templos-celebra-la-diversidad-cultural-y-religiosa/'
+      label: 'La Noche de los Templos',
+      url: 'https://www.lanochedelostemplos.com/'
     },
     relatedNotaSlug: 'san-vicente-de-paul-y-la-noche-de-los-templos'
   },
@@ -871,9 +871,9 @@ export const AGENDA_ITEMS: AgendaItem[] = [
     isFree: true,
     highlightTag: 'Mascotas · Inscripción previa',
     source: {
-      label: 'Formulario oficial GCBA (vía Avispados)',
+      label: 'Formulario oficial GCBA',
       url: 'https://www.formulariosgcba.gob.ar/lVPmwqM1YvLv7QepbBZ5/canal/facebook',
-      note: 'Confirmado por Avispados (28/11/2026) con enlace al formulario oficial del GCBA. Dirección exacta y hora de inicio se informan al confirmar el cupo.'
+      note: 'Convocatoria de la Comuna 9 con inscripción online en formulario oficial del GCBA. Dirección exacta y hora de inicio se informan al confirmar el cupo.'
     }
   },
   {
@@ -897,8 +897,8 @@ export const AGENDA_ITEMS: AgendaItem[] = [
     isFree: true,
     highlightTag: 'Educación musical · 7 a 13 años',
     source: {
-      label: 'Cosas de Barrio',
-      url: 'https://cosasdebarrioweb.com.ar/2026/11/27/cuando-la-diversion-se-hace-musica/'
+      label: 'Escuelas de Música · GCBA',
+      url: 'https://buenosaires.gob.ar/gcaba_historico/educacion/estudiantes/sistema-educativo/escuelas-de-musica/sedes'
     }
   },
   {

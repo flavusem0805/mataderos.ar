@@ -6,20 +6,20 @@ Catálogo operativo de fuentes de datos consultables de manera periódica para m
 
 ---
 
-## 1. Prensa local y agendas de proximidad
+## 1. Prensa local y agendas de proximidad (solo radar interno)
 
-Son las fuentes que mejor capturan convocatorias barriales (actos conmemorativos, campañas comerciales, jornadas parroquiales, actividades en clubes y consejos vecinales).
+Sirven para detectar rápido convocatorias barriales (actos conmemorativos, jornadas parroquiales, actividades en clubes y consejos vecinales). **Regla editorial:** no citar ni enlazar estos medios competidores como fuente pública en `/agenda` ni en `/notas`; reemplazar siempre por la fuente primaria oficial (GCBA, Boletín Oficial, organismo organizador, club o ticketera). Solo se consideraría enlace cruzado si existiera acuerdo explícito de apoyo mutuo.
 
 | Medio / Fuente | URL de consulta | Qué publica con frecuencia | Precauciones editoriales |
 | --- | --- | --- | --- |
-| **Aquí Mataderos** (sección Agenda) | https://aquimataderosonline.com.ar/agenda/ | Programación mensual de El Plata, Noche de los Templos, Noche de los Museos, campañas del Centro Comercial Alberdi, Foro de la Memoria, Consejo Consultivo. | Chequear siempre la **fecha de publicación** y la **dirección**: mezcla noticias de Liniers/Parque Avellaneda/Legislatura y a veces reutiliza placas o epígrafes de años anteriores. |
-| **BarriosComuna9** (Mataderos / Comuna 9) | https://barrioscomuna9.com.ar/mataderos-noticias/ | Recorridos patrimoniales, agenda parroquial, notas mensuales de cultura barrial y reseñas de eventos de Mataderos. | Filtrar notas de `liniers-noticias` o `parque-avellaneda` (p. ej. Chacra de los Remedios). |
-| **Cosas de Barrio** | https://cosasdebarrioweb.com.ar/ | Cobertura de comercios de Av. Alberdi (`Sale Mataderos`), homenajes y grillas de Feria de Mataderos, ciclos en Vecchia República. | Medio comunal amplio; confirmar que la sede quede dentro de Mataderos. |
-| **Línea Oeste** | https://www.lineaoeste.com.ar/noticias.php | Campañas comerciales (`La Oferta Imposible`), talleres abiertos de El Plata, escuelas y clubes del oeste porteño. | Cubre Comunas 9 y 10; verificar dirección antes de cargar. |
-| **Avispados** | https://avispados.com.ar/ | Actividades vecinales, patrimonio de Los Perales, clubes y temas de Comuna 9. | Revisar año y barrio exacto. |
-| **Info Mataderos** | http://infomataderos.com.ar/ | Novedades locales, convocatorias culturales y notas de servicio del barrio. | Suele replicar gacetillas de CABA; confirmar sede específica en Mataderos. |
-| **Prensa Libre Online** (CABA) | https://prensalibreonline.com.ar/ | Desgloses por barrio de eventos masivos porteños (templos, museos, ferias). | En ocasiones etiqueta actividades de *Parque Avellaneda / Chacra de los Remedios* como «en Mataderos»; verificar siempre la esquina. |
-| **Barriada** | https://www.barriada.com.ar/ | Notas históricas, bares y pizzerías notables, parroquias y patrimonio porteño. | Útil para contexto y fichas estables; corroborar vigencia si se toma un horario. |
+| **Aquí Mataderos** (sección Agenda) | https://aquimataderosonline.com.ar/agenda/ | Programación mensual de El Plata, Noche de los Templos, Noche de los Museos, campañas comerciales, Foro de la Memoria, Consejo Consultivo. | Solo detección interna. Chequear fecha, dirección y buscar la ficha oficial del GCBA/organizador antes de publicar. |
+| **BarriosComuna9** (Mataderos / Comuna 9) | https://barrioscomuna9.com.ar/mataderos-noticias/ | Recorridos patrimoniales, agenda parroquial, notas mensuales de cultura barrial y reseñas de eventos de Mataderos. | Solo detección interna. Filtrar notas de Liniers o Parque Avellaneda y respaldar contra fuente oficial. |
+| **Cosas de Barrio** | https://cosasdebarrioweb.com.ar/ | Cobertura de comercios de Av. Alberdi, escuelas y grillas barriales, ciclos en Vecchia República. | Solo detección interna. Confirmar sede en Mataderos y enlazar siempre al organismo o espacio oficial. |
+| **Línea Oeste** | https://www.lineaoeste.com.ar/noticias.php | Campañas comerciales, talleres abiertos de El Plata, escuelas y clubes del oeste porteño. | Solo detección interna. Cubre Comunas 9 y 10; verificar dirección y buscar URL oficial. |
+| **Avispados** | https://avispados.com.ar/ | Actividades vecinales, patrimonio de Los Perales, clubes y temas de Comuna 9. | Solo detección interna. Si difunde un formulario o parte del GCBA, enlazar directo al GCBA/organizador. |
+| **Info Mataderos** | http://infomataderos.com.ar/ | Novedades locales, convocatorias culturales y notas de servicio del barrio. | Solo detección interna. Suele replicar gacetillas de CABA; usar la URL original de `buenosaires.gob.ar`. |
+| **Prensa Libre Online** (CABA) | https://prensalibreonline.com.ar/ | Desgloses por barrio de eventos masivos porteños (templos, museos, ferias). | Solo detección interna; suele confundir *Parque Avellaneda* con Mataderos. Verificar siempre la esquina y el sitio oficial. |
+| **Barriada** | https://www.barriada.com.ar/ | Notas históricas, bares y pizzerías notables, parroquias y patrimonio porteño. | Útil para contexto y fichas estables; corroborar vigencia con fuentes oficiales antes de publicar. |
 
 ---
 

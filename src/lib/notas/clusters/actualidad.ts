@@ -53,11 +53,6 @@ export const ACTUALIDAD: Nota[] = [
         publisher: 'Complejo Teatral de Buenos Aires'
       },
       {
-        title: 'Luciano Cáceres presenta “Paraíso” en el Cine Teatro El Plata',
-        url: 'https://avispados.com.ar/2026/06/luciano-caceres-presenta-paraiso-en-el-cine-teatro-el-plata/',
-        publisher: 'Avispados'
-      },
-      {
         title: 'Anuncio de estreno del mural en la Feria',
         url: 'https://x.com/ChicagoPinta/status/2123539602090950686',
         publisher: '@ChicagoPinta en X (fuente única)'
@@ -147,29 +142,19 @@ export const ACTUALIDAD: Nota[] = [
     },
     fuentes: [
       {
-        title: 'SALE MATADEROS: una semana de descuentos para impulsar el comercio barrial',
-        url: 'https://cemba.com.ar/sale-mataderos-una-semana-de-descuentos-para-impulsar-el-comercio-barrial/',
-        publisher: 'CEMBA'
+        title: 'Convocatoria y locales adheridos — Centro Comercial Alberdi (@centrocomercialalberdi)',
+        url: 'https://www.instagram.com/centrocomercialalberdi/',
+        publisher: 'Centro Comercial Alberdi'
       },
       {
-        title: 'Las compras para el arbolito se resuelven con las ofertas de Alberdi',
-        url: 'https://cosasdebarrioweb.com.ar/2026/11/22/las-compras-para-el-arbolito-se-resuelven-con-las-ofertas-de-alberdi/',
-        publisher: 'Cosas de Barrio'
+        title: 'FECOBA llevó las necesidades de los comerciantes de Alberdi a una reunión con el Gobierno porteño',
+        url: 'https://fecoba.org.ar/fecoba-llevo-las-necesidades-de-los-comerciantes-de-alberdi-a-una-reunion-con-autoridades-del-gobierno-porteno/',
+        publisher: 'FECOBA'
       },
       {
-        title: 'SALE MATADEROS: una semana de descuentos para impulsar el comercio barrial',
-        url: 'https://www.transparenciablog.com.ar/sale-mataderos-una-semana-de-descuentos-para-impulsar-el-comercio-barrial/',
-        publisher: 'Transparencia Comunal'
-      },
-      {
-        title: 'El Centro Comercial Alberdi renovó su Comisión Directiva',
-        url: 'https://aquimataderosonline.com.ar/el-centro-comercial-alberdi-renovo-su-comision-directiva/',
-        publisher: 'Aquí Mataderos'
-      },
-      {
-        title: 'Vuelve “La Oferta Imposible”, parte de la identidad de Mataderos',
-        url: 'https://aquimataderosonline.com.ar/vuelve-la-oferta-imposible-parte-de-la-identidad-de-mataderos/',
-        publisher: 'Aquí Mataderos'
+        title: '“La oferta imposible”, la propuesta anticrisis en más de 50 negocios de Mataderos',
+        url: 'https://www.tiempoar.com.ar/ta_article/la-oferta-imposible-la-propuesta-anticrisis-para-aprovechar-descuentos-en-mas-de-50-negocios-de-mataderos/',
+        publisher: 'Tiempo Argentino'
       }
     ],
     blocks: [
@@ -195,7 +180,7 @@ export const ACTUALIDAD: Nota[] = [
       },
       {
         kind: 'p',
-        text: 'Según relevaron [CEMBA](https://cemba.com.ar/sale-mataderos-una-semana-de-descuentos-para-impulsar-el-comercio-barrial/) y los medios locales Cosas de Barrio y Transparencia Comunal, los descuentos alcanzan a rubros cotidianos y de regalo: indumentaria para hombres, mujeres y chicos, calzado, uniformes, blanquería, iluminación, artículos deportivos, artículos regionales, regalería, cotillón, adornos y productos navideños, artículos para el hogar, mercería, limpieza, tecnología, bebidas y gastronomía.'
+        text: 'De acuerdo con el anuncio del Centro Comercial Alberdi, los descuentos alcanzan a rubros cotidianos y de regalo: indumentaria para hombres, mujeres y chicos, calzado, uniformes, blanquería, iluminación, artículos deportivos, artículos regionales, regalería, cotillón, adornos y productos navideños, artículos para el hogar, mercería, limpieza, tecnología, bebidas y gastronomía.'
       },
       {
         kind: 'p',
@@ -273,26 +258,6 @@ export const ACTUALIDAD: Nota[] = [
         title: 'Los barrios se llenan de arte y cultura',
         url: 'https://buenosaires.gob.ar/noticias/los-barrios-se-llenan-de-arte-y-cultura',
         publisher: 'Gobierno de la Ciudad de Buenos Aires'
-      },
-      {
-        title: 'Muestras de fin de año de los talleres del Programa Cultural en Barrios',
-        url: 'https://aquimataderosonline.com.ar/muestras-de-fin-de-ano-de-los-talleres-del-programa-cultural-en-barrios/',
-        publisher: 'Aquí Mataderos'
-      },
-      {
-        title: 'Inscripción para Talleres del Programa Cultural en Barrios',
-        url: 'https://aquimataderosonline.com.ar/inscripcion-para-talleres-del-programa-cultural-en-barrios/',
-        publisher: 'Aquí Mataderos'
-      },
-      {
-        title: 'Centro Cultural Macedonio Fernández: entrevista a Enrique Papatino',
-        url: 'https://aquimataderosonline.com.ar/centro-cultural-macedonio-fernandez-entrevista-a-enrique-papatino-su-coordinador/',
-        publisher: 'Aquí Mataderos'
-      },
-      {
-        title: 'El Programa Cultural en Barrios celebra sus 40 años',
-        url: 'https://aquimataderosonline.com.ar/el-programa-cultural-en-barrios-celebra-sus-40-anos/',
-        publisher: 'Aquí Mataderos'
       }
     ],
     blocks: [
@@ -385,34 +350,9 @@ export const ACTUALIDAD: Nota[] = [
         publisher: 'Gobierno de la Ciudad de Buenos Aires'
       },
       {
-        title: 'Trabajos de restauración de la Recova y el Monumento El Resero',
-        url: 'https://aquimataderosonline.com.ar/trabajos-de-restauracion-de-la-recova-y-el-monumento-el-resero/',
-        publisher: 'Aquí Mataderos'
-      },
-      {
-        title: 'Puesta en Valor del Casco histórico de Mataderos: el Reloj de la Torre',
-        url: 'https://aquimataderosonline.com.ar/puesta-en-valor-del-casco-historico-de-mataderos-el-reloj-de-la-torre/',
-        publisher: 'Aquí Mataderos'
-      },
-      {
-        title: 'Avanzan las obras de restauración del casco histórico de Mataderos',
-        url: 'https://cosasdebarrioweb.com.ar/2026/01/26/avanzan-las-obras-de-restauracion-del-casco-historico-de-mataderos/',
-        publisher: 'Cosas de Barrio'
-      },
-      {
         title: 'Restauración en Mataderos: el histórico Mercado de Hacienda recupera su esplendor original',
         url: 'https://metropolis.com.ar/restauracion-en-mataderos-el-historico-mercado-de-hacienda-recupera-su-esplendor-original/',
         publisher: 'Metrópolis'
-      },
-      {
-        title: 'Invitan a recorrer la obra de la Recova de Mataderos',
-        url: 'https://avispados.com.ar/2026/11/invitan-a-recorrer-la-obra-de-la-recova-de-mataderos/',
-        publisher: 'Avispados'
-      },
-      {
-        title: 'Mataderos: recorrieron las obras de restauración de la histórica Recova',
-        url: 'https://www.transparenciablog.com.ar/mataderos-recorrieron-las-obras-de-restauracion-de-la-historica-recova/',
-        publisher: 'Transparencia Comunal'
       },
       {
         title: '¿Se acuerdan de las vacas? El ex Mercado de Liniers a cuatro años de su cierre',
@@ -431,11 +371,11 @@ export const ACTUALIDAD: Nota[] = [
       },
       {
         kind: 'p',
-        text: 'El plan del Ministerio de Espacio Público e Higiene Urbana porteño se dividió en dos tramos. La primera etapa, sobre la avenida de los Corrales y la Plazoleta El Resero, ya está terminada: según el balance oficial de la Ciudad, abarcó la renovación de 14.800 m² de espacio público, con 856 m² de nueva superficie verde en el bulevar central, nuevo equipamiento urbano, bancos, árboles, farolas, bolardos, mejora de veredas y recuperación del adoquinado (en la ficha oficial figuran 32 farolas nuevas en el corredor, mientras que los relevamientos barriales contaron 44 luminarias peatonales, 16 bancos y 17 árboles sumando la plazoleta).'
+        text: 'El plan del Ministerio de Espacio Público e Higiene Urbana porteño se dividió en dos tramos. La primera etapa, sobre la avenida de los Corrales y la Plazoleta El Resero, ya está terminada: según el balance oficial de la Ciudad, abarcó la renovación de 14.800 m² de espacio público, con 856 m² de nueva superficie verde en el bulevar central, nuevo equipamiento urbano, bancos, árboles, farolas, bolardos, mejora de veredas y recuperación del adoquinado (en la ficha oficial figuran 32 farolas nuevas en el corredor, además del equipamiento peatonal, bancos y forestación sumados alrededor de la plazoleta).'
       },
       {
         kind: 'p',
-        text: 'La segunda etapa, a cargo de la Dirección General de Regeneración Urbana y adjudicada a OSP SA, concentra las fachadas del edificio central y de las recovas norte y sur, el reloj monumental y El Resero. Aunque a comienzos de año [Metrópolis](https://metropolis.com.ar/restauracion-en-mataderos-el-historico-mercado-de-hacienda-recupera-su-esplendor-original/) informaba una previsión para octubre de 2026, los trabajos continúan en noviembre: el miércoles 4 hubo una recorrida abierta con visita al [Museo Criollo de los Corrales](/notas/museo-criollo-de-los-corrales), el 9 de noviembre [Transparencia Comunal](https://www.transparenciablog.com.ar/mataderos-recorrieron-las-obras-de-restauracion-de-la-historica-recova/) difundió la recorrida del ministro Ignacio Baistrocchi y el presidente comunal Maximiliano Mosquera Fantoni, y el 25 de noviembre la Ciudad actualizó el parte oficial.'
+        text: 'La segunda etapa, a cargo de la Dirección General de Regeneración Urbana y adjudicada a OSP SA, concentra las fachadas del edificio central y de las recovas norte y sur, el reloj monumental y El Resero. Aunque a comienzos de año [Metrópolis](https://metropolis.com.ar/restauracion-en-mataderos-el-historico-mercado-de-hacienda-recupera-su-esplendor-original/) informaba una previsión para octubre de 2026, los trabajos continúan en noviembre: a comienzos de mes hubo recorridas abiertas y de autoridades porteñas y comunales por las obras —con visita al [Museo Criollo de los Corrales](/notas/museo-criollo-de-los-corrales)—, y el 25 de noviembre la Ciudad actualizó el parte oficial.'
       },
       {
         kind: 'h2',
@@ -443,7 +383,7 @@ export const ACTUALIDAD: Nota[] = [
       },
       {
         kind: 'p',
-        text: 'El hito confirmado por la Ciudad es que el reloj centenario, ubicado en la torre central de unos 20 metros, volvió a ponerse en marcha tras más de una década sin funcionar (los pliegos relevados por [Aquí Mataderos](https://aquimataderosonline.com.ar/puesta-en-valor-del-casco-historico-de-mataderos-el-reloj-de-la-torre/) ubicaban su detención hacia el año 2000 por el ingreso de palomas). Primero se acondicionó el interior de la torre, luego se armó la estructura de soporte y por último se montó la máquina restaurada por Guillermo del Valle, relojero que también intervino los relojes monumentales de la Casa Rosada y el Cabildo.'
+        text: 'El hito confirmado por la Ciudad es que el reloj centenario, ubicado en la torre central de unos 20 metros, volvió a ponerse en marcha tras más de una década sin funcionar (los antecedentes técnicos de la intervención situaban su detención hacia el año 2000 por el ingreso de palomas). Primero se acondicionó el interior de la torre, luego se armó la estructura de soporte y por último se montó la máquina restaurada por Guillermo del Valle, relojero que también intervino los relojes monumentales de la Casa Rosada y el Cabildo.'
       },
       {
         kind: 'p',
@@ -468,10 +408,6 @@ export const ACTUALIDAD: Nota[] = [
       {
         kind: 'p',
         text: 'En paralelo se restaura la figura ecuestre de bronce de Emilio Sarniguet y su base de granito —Bien de Interés Histórico y Artístico Nacional por Decreto 769/2019—, bajo supervisión del MOA (Monumentos y Obras de Arte). Antes de iniciar las tareas se realizó una fotogrametría completa para relevar patologías, seguida de limpieza mecánica y química, remoción de vegetación invasiva como plantas y musgos, recuperación de pátinas y protección especial contra la corrosión.'
-      },
-      {
-        kind: 'p',
-        text: 'Según contó a [Cosas de Barrio](https://cosasdebarrioweb.com.ar/2026/01/26/avanzan-las-obras-de-restauracion-del-casco-historico-de-mataderos/) Orlando Falco, director del Museo Criollo y presidente de la Junta de Estudios Históricos de Mataderos, del interior hueco de la figura se extrajeron diez litros de agua filtrada por fisuras ya reparadas, el pulido devolvió visibilidad a la marca de los Güiraldes en el cuarto trasero izquierdo del caballo y se encaró la reposición de riendas y cabestro vandalizados en abril de 2024.'
       },
       {
         kind: 'h2',
@@ -531,19 +467,19 @@ export const ACTUALIDAD: Nota[] = [
         publisher: 'Infobae'
       },
       {
-        title: 'Descendió Chicago',
-        url: 'https://avispados.com.ar/2026/11/descendio-chicago/',
-        publisher: 'Avispados'
+        title: 'La AFA decidió quedarse con los derechos del ascenso y transmitir vía streaming por LPF Play',
+        url: 'https://www.dobleamarilla.com.ar/rosca/bomba--tras-desechar-ofertas--el-comite-ejecutivo-de-la-afa-decidio-quedarse-con-los-derechos-del-ascenso-y-transmitir-via-streaming-los-partidos_a698b60abb3f0a62497d4deb5',
+        publisher: 'Doble Amarilla'
+      },
+      {
+        title: 'AFA se quedó con los derechos televisivos de la Primera Nacional',
+        url: 'https://www.ellitoral.com/deportes/colon-derechos-televisivos-primera-nacional-afa-play_0_1zjSrhnNSm.html',
+        publisher: 'El Litoral'
       },
       {
         title: '“No hay ninguna chance de irnos antes de 2028”',
         url: 'https://www.soloascenso.com.ar/notas/nueva-chicago/no-hay-ninguna-chance-de-irnos-antes-de-2028/234288',
         publisher: 'Solo Ascenso'
-      },
-      {
-        title: '“Gomito” Gómez se fue de Chicago',
-        url: 'https://avispados.com.ar/2026/11/gomito-gomez-se-fue-de-chicago/',
-        publisher: 'Avispados'
       },
       {
         title: 'Dos candidatos, un objetivo: Chicago busca su nuevo DT',
@@ -581,7 +517,7 @@ export const ACTUALIDAD: Nota[] = [
       },
       {
         kind: 'p',
-        text: 'La pérdida de categoría también pega directo en el presupuesto. Según publicó [Avispados](https://avispados.com.ar/2026/11/descendio-chicago/), por derechos de transmisión de LPF Play los clubes de la Primera B perciben $20 millones mensuales, es decir $45 millones menos por mes que en la Primera Nacional. Ese recorte explica por qué la reducción del plantel y el ordenamiento salarial pasaron al primer lugar de la agenda de noviembre.'
+        text: 'La pérdida de categoría también pega directo en el presupuesto. Según informaron [Doble Amarilla](https://www.dobleamarilla.com.ar/rosca/bomba--tras-desechar-ofertas--el-comite-ejecutivo-de-la-afa-decidio-quedarse-con-los-derechos-del-ascenso-y-transmitir-via-streaming-los-partidos_a698b60abb3f0a62497d4deb5) y [El Litoral](https://www.ellitoral.com/deportes/colon-derechos-televisivos-primera-nacional-afa-play_0_1zjSrhnNSm.html), en el esquema de derechos de transmisión de LPF Play los clubes de la Primera B Metropolitana perciben $20 millones mensuales, frente a $65 millones en la Primera Nacional: $45 millones menos por mes. Ese recorte explica por qué la reducción del plantel y el ordenamiento salarial pasaron al primer lugar de la agenda de noviembre.'
       },
       {
         kind: 'h2',

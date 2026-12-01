@@ -39,11 +39,6 @@ export const PATRIMONIO: Nota[] = [
         publisher: 'Boletín Oficial de la Ciudad de Buenos Aires'
       },
       {
-        title: 'El Resero, bien de interés histórico nacional',
-        url: 'https://aquimataderosonline.com.ar/el-resero-bien-de-interes-historico-nacional/',
-        publisher: 'Aquí Mataderos'
-      },
-      {
         title: 'Museo Criollo de los Corrales',
         url: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/museo-criollo-de-los-corrales',
         publisher: 'Turismo Buenos Aires'
@@ -68,7 +63,7 @@ export const PATRIMONIO: Nota[] = [
       },
       {
         kind: 'p',
-        text: 'La misma ficha da el calendario de obra. En 1888, anegados los corrales del Sur, se decidió el traslado a campos dos o tres kilómetros al sur de Liniers. La piedra fundamental figura ahí el 18 de abril de 1889 —la Ciudad y la Legislatura usan el 14, y la diferencia está explicada en la historia del barrio—. El establecimiento se inauguró el 21 de marzo de 1900. Las construcciones ocuparon primero ocho de unas veinte hectáreas. El Decreto 1021 de 1979 declaró Monumento Histórico Nacional a la administración. Aquí Mataderos recuerda que ese decreto cubre los edificios de la administración de los antiguos mataderos, y que El Resero entró en otro reconocimiento, en 2019.'
+        text: 'La misma ficha da el calendario de obra. En 1888, anegados los corrales del Sur, se decidió el traslado a campos dos o tres kilómetros al sur de Liniers. La piedra fundamental figura ahí el 18 de abril de 1889 —la Ciudad y la Legislatura usan el 14, y la diferencia está explicada en la historia del barrio—. El establecimiento se inauguró el 21 de marzo de 1900. Las construcciones ocuparon primero ocho de unas veinte hectáreas. El Decreto 1021 de 1979 declaró Monumento Histórico Nacional a la administración: ese decreto cubre específicamente los edificios administrativos de los antiguos mataderos, mientras que El Resero entró en otro reconocimiento nacional aparte, en 2019.'
       },
       {
         kind: 'h2',
@@ -76,7 +71,7 @@ export const PATRIMONIO: Nota[] = [
       },
       {
         kind: 'p',
-        text: 'Emilio Jacinto Sarniguet modeló un resero a caballo: el trabajador que conduce la hacienda, con el caballo al paso, las riendas flojas y la cabeza gacha. El intendente José Luis Cantilo le encargó la obra en 1929 para la entrada del mercado. En 1932 obtuvo el primer premio del Salón Nacional y, por el tamaño, se mostró fuera del Palais de Glace, sobre la calle Posadas. Llegó a Mataderos para los festejos de mayo de 1934 y se inauguró en la plazoleta el 26 de mayo. Aquí Mataderos subraya un dato que el centro de la ciudad suele pasar por alto: es la estatua ecuestre porteña de un trabajador, no de un militar.'
+        text: 'Emilio Jacinto Sarniguet modeló un resero a caballo: el trabajador que conduce la hacienda, con el caballo al paso, las riendas flojas y la cabeza gacha. El intendente José Luis Cantilo le encargó la obra en 1929 para la entrada del mercado. En 1932 obtuvo el primer premio del Salón Nacional y, por el tamaño, se mostró fuera del Palais de Glace, sobre la calle Posadas. Llegó a Mataderos para los festejos de mayo de 1934 y se inauguró en la plazoleta el 26 de mayo. Hay un rasgo que el centro de la ciudad suele pasar por alto: es la estatua ecuestre porteña de un trabajador, no de un militar.'
       },
       {
         kind: 'p',
@@ -170,16 +165,6 @@ export const PATRIMONIO: Nota[] = [
         publisher: 'Gobierno de la Ciudad de Buenos Aires'
       },
       {
-        title: 'Patrimonio del casco histórico',
-        url: 'https://aquimataderosonline.com.ar/patrimonio-historico-arquitectonico-del-barrio-de-mataderos/',
-        publisher: 'Aquí Mataderos'
-      },
-      {
-        title: 'Puesta en Valor del Casco histórico de Mataderos: el Reloj de la Torre',
-        url: 'https://aquimataderosonline.com.ar/puesta-en-valor-del-casco-historico-de-mataderos-el-reloj-de-la-torre/',
-        publisher: 'Aquí Mataderos'
-      },
-      {
         title: 'Ley 3685 — APH 21',
         url: 'https://boletinoficial.buenosaires.gob.ar/normativaba/norma/165471',
         publisher: 'Boletín Oficial de la Ciudad de Buenos Aires'
@@ -200,7 +185,7 @@ export const PATRIMONIO: Nota[] = [
       },
       {
         kind: 'p',
-        text: 'Aquí Mataderos agrega el lenguaje del Código de Planeamiento: el distrito APH 21 lo define como conjunto italianizante de recovas y mirador, con alto valor simbólico, porque la instalación del mercado inició la urbanización de la zona. El nivel de protección es estructural. En Lisandro de la Torre 2407, esquina de los Corrales, el mismo relevamiento habla de una fachada de rasgos neorrenacentistas, mampostería de ladrillo y revoque con molduras de mano italiana. Son matices de un mismo conjunto, no dos monumentos rivales. La guía que los junta es [patrimonio de Mataderos](/notas/patrimonio-de-mataderos).'
+        text: 'El Código de Planeamiento y la Ley 3685 definen el distrito APH 21 como un conjunto italianizante de recovas y mirador, con alto valor simbólico, porque la instalación del mercado inició la urbanización de la zona. El nivel de protección es estructural. En Lisandro de la Torre 2407, esquina de los Corrales, el inventario patrimonial registra una fachada de rasgos neorrenacentistas, mampostería de ladrillo y revoque con molduras de mano italiana. Son matices de un mismo conjunto, no dos monumentos rivales. La guía que los junta es [patrimonio de Mataderos](/notas/patrimonio-de-mataderos).'
       },
       {
         kind: 'h2',
@@ -267,11 +252,6 @@ export const PATRIMONIO: Nota[] = [
         publisher: 'Gobierno de la Ciudad de Buenos Aires'
       },
       {
-        title: 'El Resero, bien de interés histórico nacional',
-        url: 'https://aquimataderosonline.com.ar/el-resero-bien-de-interes-historico-nacional/',
-        publisher: 'Aquí Mataderos'
-      },
-      {
         title: 'Plazoleta El Resero',
         url: 'https://www.plazasdebuenosaires.com/plazoletaelresero.php',
         publisher: 'Plazas de Buenos Aires'
@@ -300,7 +280,7 @@ export const PATRIMONIO: Nota[] = [
       },
       {
         kind: 'p',
-        text: 'El traslado no fue automático. Hizo falta la gestión del concejal Fernando Ghío, vecino del barrio, ante el intendente Mariano de Vedia y Mitre, y la del director del mercado, Edmundo Kelly. Ghío había llegado a la zona de chico, en 1898, y tenía un bar frente al lugar donde hoy está el monumento. La escultura llegó poco antes del 25 de mayo de 1934. Hubo fiesta patria y al día siguiente, el 26, la inauguración, con Sarniguet presente. Algunas fichas de archivo titulan la foto el 25 de mayo; las crónicas que reconstruyen el acto separan la fiesta de la inauguración del día siguiente. Esta nota sigue el 26 de mayo, que es la fecha que repiten Wikipedia, Aquí Mataderos y el catálogo de plazas.'
+        text: 'El traslado no fue automático. Hizo falta la gestión del concejal Fernando Ghío, vecino del barrio, ante el intendente Mariano de Vedia y Mitre, y la del director del mercado, Edmundo Kelly. Ghío había llegado a la zona de chico, en 1898, y tenía un bar frente al lugar donde hoy está el monumento. La escultura llegó poco antes del 25 de mayo de 1934. Hubo fiesta patria y al día siguiente, el 26, la inauguración, con Sarniguet presente. Algunas fichas de archivo titulan la foto el 25 de mayo; las crónicas que reconstruyen el acto separan la fiesta de la inauguración del día siguiente. Esta nota sigue el 26 de mayo, que es la fecha que coinciden en registrar el catálogo de plazas y las fichas de archivo.'
       },
       {
         kind: 'p',
@@ -312,7 +292,7 @@ export const PATRIMONIO: Nota[] = [
       },
       {
         kind: 'p',
-        text: 'La vestimenta y el apero están resueltos con precisión de oficio, no de fantasía. El caballo anda. El jinete no posa para un prócer. Aquí Mataderos lo dice con una frase que vale la pena conservar: es la estatua ecuestre de la ciudad que muestra a un trabajador. En 1995 hubo que enrejarla. La Ciudad explica por qué: los chicos se subían, primero se elevó la plataforma y después el cerco se volvió inevitable. El bronce se mira desde afuera de esa reja.'
+        text: 'La vestimenta y el apero están resueltos con precisión de oficio, no de fantasía. El caballo anda. El jinete no posa para un prócer: es la estatua ecuestre porteña que elige mostrar a un trabajador en plena tarea. En 1995 hubo que enrejarla. La Ciudad explica por qué: los chicos se subían, primero se elevó la plataforma y después el cerco se volvió inevitable. El bronce se mira desde afuera de esa reja.'
       },
       {
         kind: 'p',
@@ -447,11 +427,6 @@ export const PATRIMONIO: Nota[] = [
         publisher: 'Gobierno de la Ciudad de Buenos Aires'
       },
       {
-        title: 'Patrimonio del casco',
-        url: 'https://aquimataderosonline.com.ar/patrimonio-historico-arquitectonico-del-barrio-de-mataderos/',
-        publisher: 'Aquí Mataderos'
-      },
-      {
         title: 'Administración de los Mataderos',
         url: 'https://www.argentina.gob.ar/capital-humano/cultura/monumentos/administracion-de-los-mataderos',
         publisher: 'Gobierno de la Nación'
@@ -468,7 +443,7 @@ export const PATRIMONIO: Nota[] = [
       },
       {
         kind: 'p',
-        text: 'El artículo de carácter es una buena definición de arquitectura, no un folleto. Habla de un conjunto italianizante con recovas y un mirador singular, en la confluencia de dos avenidas, de alto valor simbólico. La planta en U abraza una plazoleta donde se destaca el monumento El Resero. Los inmuebles catalogados llevan protección estructural. La intervención sobre el monumento se consulta con el organismo de aplicación. Aquí Mataderos agrega que también se protegen las tipas de la forestación y que se regulan veredas, toldos, publicidad, iluminación y mobiliario.'
+        text: 'El artículo de carácter es una buena definición de arquitectura, no un folleto. Habla de un conjunto italianizante con recovas y un mirador singular, en la confluencia de dos avenidas, de alto valor simbólico. La planta en U abraza una plazoleta donde se destaca el monumento El Resero. Los inmuebles catalogados llevan protección estructural. La intervención sobre el monumento se consulta con el organismo de aplicación. La norma protege además las tipas de la forestación y regula veredas, toldos, publicidad, iluminación y mobiliario.'
       },
       {
         kind: 'p',

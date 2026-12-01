@@ -2,7 +2,7 @@ export const PORTAL_WHATSAPP_NUMBER = '5491135605731';
 export const PORTAL_WHATSAPP_DISPLAY = '+54 9 11 3560-5731';
 export const PORTAL_EMAIL = 'info@mataderos.ar';
 export const PORTAL_DOMAIN = 'mataderos.ar';
-export const PORTAL_URL = 'https://mataderos.ar';
+export const PORTAL_URL = 'https://www.mataderos.ar';
 export const OPERATOR_NAME = 'Atipika Digital';
 export const OPERATOR_URL = 'https://atipikadigital.com';
 

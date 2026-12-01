@@ -714,6 +714,50 @@ function NewsCarousel({ notes }: { notes: HomeNote[] }) {
   );
 }
 
+function resolveAgendaPhoto(item: AgendaItem): Foto | undefined {
+  const spot = AGENDA_SPOTS.find((s) => s.match(item));
+  const photoId = item.photoId ?? spot?.photoId;
+  return photoId ? FOTOS[photoId] : undefined;
+}
+
+function AgendaThumb({
+  photo,
+  category,
+  desktop = false
+}: {
+  photo?: Foto;
+  category: string;
+  desktop?: boolean;
+}) {
+  const sizeClass = desktop ? 'h-14 w-14' : 'h-[52px] w-[52px]';
+  if (!photo) {
+    return (
+      <span
+        aria-hidden="true"
+        className={`flex ${sizeClass} shrink-0 items-center justify-center border border-carbon/20 bg-chicago-dark font-display text-lg font-semibold uppercase text-pampa`}
+      >
+        {category.slice(0, 2)}
+      </span>
+    );
+  }
+  return (
+    <span
+      aria-hidden="true"
+      className={`relative block ${sizeClass} shrink-0 overflow-hidden border border-carbon/20 bg-carbon`}
+    >
+      <Image
+        src={photo.src}
+        alt=""
+        fill
+        sizes={desktop ? '56px' : '52px'}
+        quality={60}
+        className="object-cover"
+        style={{ objectPosition: photo.objectPosition ?? 'center' }}
+      />
+    </span>
+  );
+}
+
 function AgendaStrip({ agendaItems, serverNow }: { agendaItems: AgendaItem[]; serverNow: number }) {
   const [now, setNow] = useState<number>(serverNow);
   const [selectedItemId, setSelectedItemId] = useState<string | null>(null);
@@ -745,9 +789,7 @@ function AgendaStrip({ agendaItems, serverNow }: { agendaItems: AgendaItem[]; se
     quickList[0];
   const featuredStatus = agendaStatus(featuredItem, now);
   const featuredStartTs = agendaTimestamps(featuredItem).startTs;
-  const featuredSpot = AGENDA_SPOTS.find((spot) => spot.match(featuredItem));
-  const featuredPhotoId = featuredItem.photoId ?? featuredSpot?.photoId;
-  const featuredPhoto: Foto | undefined = featuredPhotoId ? FOTOS[featuredPhotoId] : undefined;
+  const featuredPhoto = resolveAgendaPhoto(featuredItem);
 
   const radarItems = quickList.slice(0, 7);
   const mobileRadarItems = quickList.slice(0, 6);
@@ -967,6 +1009,7 @@ function AgendaStrip({ agendaItems, serverNow }: { agendaItems: AgendaItem[]; se
                     const dm = formatBaDayMonth(startTs);
                     const active = item.id === featuredItem.id;
                     const isReview = item.highlightTag === 'A revisar';
+                    const photo = resolveAgendaPhoto(item);
 
                     return (
                       <li key={item.id}>
@@ -974,10 +1017,12 @@ function AgendaStrip({ agendaItems, serverNow }: { agendaItems: AgendaItem[]; se
                           type="button"
                           aria-pressed={active}
                           onClick={() => selectEvent(item, 'mobile', true)}
-                          className={`grid w-full grid-cols-[58px_1fr] items-start gap-3.5 px-4 py-3.5 text-left transition-colors ${
+                          className={`grid w-full grid-cols-[52px_54px_1fr] items-start gap-3 px-4 py-3.5 text-left transition-colors ${
                             active ? 'border-l-4 border-l-chicago bg-pampa' : 'hover:bg-pampa/60'
                           }`}
                         >
+                          <AgendaThumb photo={photo} category={item.category} />
+
                           <div className="pt-0.5">
                             <span className="block font-display text-[1.75rem] font-semibold uppercase leading-none text-carbon">
                               {dm.day}
@@ -1211,6 +1256,7 @@ function AgendaStrip({ agendaItems, serverNow }: { agendaItems: AgendaItem[]; se
                         const dm = formatBaDayMonth(startTs);
                         const active = item.id === featuredItem.id;
                         const isReview = item.highlightTag === 'A revisar';
+                        const photo = resolveAgendaPhoto(item);
 
                         return (
                           <li key={item.id}>
@@ -1218,10 +1264,12 @@ function AgendaStrip({ agendaItems, serverNow }: { agendaItems: AgendaItem[]; se
                               type="button"
                               aria-pressed={active}
                               onClick={() => selectEvent(item, 'desktop')}
-                              className={`grid w-full grid-cols-[72px_1fr] items-start gap-4 px-5 py-3 text-left transition-colors ${
+                              className={`grid w-full grid-cols-[56px_68px_1fr] items-start gap-3.5 px-5 py-3 text-left transition-colors ${
                                 active ? 'border-l-4 border-l-chicago bg-pampa' : 'hover:bg-pampa/60'
                               }`}
                             >
+                              <AgendaThumb photo={photo} category={item.category} desktop />
+
                               <div className="pt-0.5">
                                 <span className="block font-display text-2xl font-semibold uppercase leading-none text-carbon">
                                   {dm.day}

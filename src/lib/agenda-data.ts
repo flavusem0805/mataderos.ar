@@ -52,7 +52,7 @@ export interface AgendaItem {
 }
 
 /**
- * Agenda verificada de noviembre y diciembre de 2026.
+ * Agenda verificada de cierre de noviembre, diciembre de 2026 y temporada de verano 2027.
  * Estructura alineada con la tabla `public.events` de Supabase para migrar sin refactor.
  */
 export const AGENDA_ITEMS: AgendaItem[] = [
@@ -114,7 +114,7 @@ export const AGENDA_ITEMS: AgendaItem[] = [
     venueName: 'Cine Teatro El Plata',
     title: 'Milonga en El Plata',
     description:
-      'Points of Tango anuncia una milonga el viernes 11 de diciembre en el Cine Teatro El Plata, de 19 a 22, con precio 0. El aviso no detalla orquesta, clase ni coordinación. El Complejo Teatral describe el ciclo, de marzo a diciembre, como una actividad en el hall, pero ni su ficha ni Linda BA listan esta fecha. Queda a revisar contra una fuente oficial.',
+      'Points of Tango anuncia una milonga el viernes 11 de diciembre en el Cine Teatro El Plata, de 19 a 22, con precio 0. El aviso no detalla orquesta, clase ni coordinación. Al 1/12/2026, Linda BA da el ciclo por finalizado tras la fecha del 27/11 y el Complejo Teatral no lista funciones para diciembre. Queda a revisar contra confirmación oficial.',
     category: 'Cultura',
     barrio: 'Mataderos',
     ambito: 'Mataderos',
@@ -129,7 +129,7 @@ export const AGENDA_ITEMS: AgendaItem[] = [
     source: {
       label: 'Points of Tango',
       url: 'https://web.pointsoftango.app/event/ARG-11122026_MEEP44619',
-      note: 'Linda BA y la ficha del Complejo Teatral, consultadas el 30/11/2026, no listan el 11 de diciembre. El horario se tomó del reloj que publica el aviso (19 a 22), no de una conversión del huso Z del schema.'
+      note: 'Verificación del 1/12/2026: Linda BA marca el evento del 27/11 como finalizado y la ficha del Complejo Teatral no lista el 11 de diciembre. El horario se tomó del reloj que publica el aviso (19 a 22), no de una conversión del huso Z del schema.'
     },
     relatedNotaSlug: 'cine-teatro-el-plata',
     photoId: 'elPlata'
@@ -591,7 +591,7 @@ export const AGENDA_ITEMS: AgendaItem[] = [
     highlightTag: 'Feria barrial · GCBA',
     source: {
       label: 'Espacio Público (GCBA)',
-      url: 'https://buenosaires.gob.ar/gcaba_historico/espaciopublicoehigieneurbana/ferias/ferias-de-interes-social/ferias-de-manualistas'
+      url: 'https://buenosaires.gob.ar/tramites/permiso-de-uso-precario-en-las-ferias-de-manualistas'
     }
   },
   {
@@ -637,7 +637,7 @@ export const AGENDA_ITEMS: AgendaItem[] = [
     highlightTag: 'Feriado · Feria GCBA',
     source: {
       label: 'Espacio Público (GCBA)',
-      url: 'https://buenosaires.gob.ar/gcaba_historico/espaciopublicoehigieneurbana/ferias/ferias-de-interes-social/ferias-de-manualistas'
+      url: 'https://buenosaires.gob.ar/tramites/permiso-de-uso-precario-en-las-ferias-de-manualistas'
     }
   },
   {
@@ -683,7 +683,7 @@ export const AGENDA_ITEMS: AgendaItem[] = [
     highlightTag: 'Feria barrial · GCBA',
     source: {
       label: 'Espacio Público (GCBA)',
-      url: 'https://buenosaires.gob.ar/gcaba_historico/espaciopublicoehigieneurbana/ferias/ferias-de-interes-social/ferias-de-manualistas'
+      url: 'https://buenosaires.gob.ar/tramites/permiso-de-uso-precario-en-las-ferias-de-manualistas'
     }
   },
   {
@@ -753,7 +753,7 @@ export const AGENDA_ITEMS: AgendaItem[] = [
     highlightTag: 'Feria barrial · GCBA',
     source: {
       label: 'Espacio Público (GCBA)',
-      url: 'https://buenosaires.gob.ar/gcaba_historico/espaciopublicoehigieneurbana/ferias/ferias-de-interes-social/ferias-de-manualistas'
+      url: 'https://buenosaires.gob.ar/tramites/permiso-de-uso-precario-en-las-ferias-de-manualistas'
     }
   },
   {
@@ -800,7 +800,7 @@ export const AGENDA_ITEMS: AgendaItem[] = [
     highlightTag: 'Último domingo del año',
     source: {
       label: 'Espacio Público (GCBA)',
-      url: 'https://buenosaires.gob.ar/gcaba_historico/espaciopublicoehigieneurbana/ferias/ferias-de-interes-social/ferias-de-manualistas'
+      url: 'https://buenosaires.gob.ar/tramites/permiso-de-uso-precario-en-las-ferias-de-manualistas'
     }
   },
   {
@@ -1176,6 +1176,105 @@ export const AGENDA_ITEMS: AgendaItem[] = [
       label: 'Passline',
       url: 'https://www.passline.com/eventos/fuerza-stereo-vantage'
     }
+  },
+  {
+    id: 'cesac-4-testeo-vih-salaberry-2026-12-01',
+    venueId: 'plaza-salaberry',
+    venueName: 'CeSAC N° 4 · Plaza Salaberry',
+    title: 'Test rápido gratuito de VIH y sífilis (Día Mundial del VIH)',
+    description:
+      'Jornada de prevención, consejería y test rápido gratuito de VIH y sífilis en el CeSAC N° 4 sobre Plaza Salaberry, dentro de la campaña porteña por el Día Mundial de la Respuesta al VIH. El test rápido brinda resultado orientativo en unos 15 minutos con atención gratuita y confidencial.',
+    category: 'Comunidad',
+    barrio: 'Mataderos',
+    ambito: 'Mataderos',
+    place: 'Pilar y Av. Juan B. Alberdi (Plaza Salaberry)',
+    mapsQuery: 'CeSAC 4, Pilar y Av. Juan B. Alberdi, Mataderos, CABA, Argentina',
+    startsAt: '2026-12-01T10:00:00-03:00',
+    endsAt: '2026-12-01T13:00:00-03:00',
+    timeLabel: 'Martes 1/12 · 10:00 a 13:00 hs',
+    priceLabel: 'Gratuito · Sin turno previo (atención abierta)',
+    isFree: true,
+    highlightTag: 'Salud pública · Plaza Salaberry',
+    source: {
+      label: 'Ministerio de Salud (GCBA)',
+      url: 'https://buenosaires.gob.ar/noticias/dia-mundial-del-vih-la-ciudad-impulsa-actividades-de-prevencion-y-testeo-en-hospitales-y'
+    }
+  },
+  {
+    id: 'nueva-chicago-colonia-verano-2026-12-21',
+    venueId: 'nueva-chicago-polideportivo',
+    venueName: 'Polideportivo Nueva Chicago',
+    title: 'Colonia de Verano 2026-2027 de Nueva Chicago',
+    description:
+      'Temporada de colonia recreativa y deportiva para chicas y chicos de 3 a 14 años en el Polideportivo de Nueva Chicago, con natación, fútbol, vóley, handball, hockey y básquet. Opciones de turno mañana (9 a 13 hs), tarde (13 a 17 hs) o jornada completa (9 a 17 hs). Inscripción presencial diaria de 13 a 20 hs con DNI y apto físico.',
+    category: 'Comunidad',
+    barrio: 'Mataderos',
+    ambito: 'Mataderos',
+    place: 'Av. Lisandro de la Torre 2288',
+    mapsQuery: 'Polideportivo Nueva Chicago, Av. Lisandro de la Torre 2288, Mataderos, CABA, Argentina',
+    startsAt: '2026-12-21T09:00:00-03:00',
+    endsAt: '2027-02-12T17:00:00-03:00',
+    isMultiDay: true,
+    dateBadge: '21 dic al 12 feb',
+    timeLabel: 'Mañana 9–13 hs · Tarde 13–17 hs · Completa 9–17 hs',
+    priceLabel: 'Arancelada · Temp. completa desde $515.000 (socios/deportistas)',
+    isFree: false,
+    highlightTag: 'Verano 2027 · 3 a 14 años',
+    source: {
+      label: 'Club Atlético Nueva Chicago',
+      url: 'https://nuevachicago.com.ar/novedades/inscripciones-abiertas-para-la-colonia-de-verano-2026-2027'
+    }
+  },
+  {
+    id: 'nueva-chicago-pileta-2026-12-22',
+    venueId: 'nueva-chicago-polideportivo',
+    venueName: 'Polideportivo Nueva Chicago',
+    title: 'Temporada de Pileta 2026-2027 en Nueva Chicago',
+    description:
+      'Apertura del natatorio del Polideportivo de Nueva Chicago para la temporada de verano, del 22 de diciembre al 28 de febrero de 2027, con horario diario de 10 a 20 hs en Av. Lisandro de la Torre 2288.',
+    category: 'Comunidad',
+    barrio: 'Mataderos',
+    ambito: 'Mataderos',
+    place: 'Av. Lisandro de la Torre 2288',
+    mapsQuery: 'Polideportivo Nueva Chicago, Av. Lisandro de la Torre 2288, Mataderos, CABA, Argentina',
+    startsAt: '2026-12-22T10:00:00-03:00',
+    endsAt: '2027-02-28T20:00:00-03:00',
+    isMultiDay: true,
+    dateBadge: '22 dic al 28 feb',
+    timeLabel: 'Apertura 10:00 hs · Cierre 20:00 hs',
+    priceLabel: 'Consultar aranceles e ingreso en el Polideportivo',
+    isFree: false,
+    highlightTag: 'Natatorio · Temporada de verano',
+    source: {
+      label: '@NuevaChicago en X (web oficial)',
+      url: 'https://x.com/NuevaChicago/status/2125602655510683868',
+      note: 'Fechas y horario confirmados por el aviso de @NuevaChicago embebido en nuevachicago.com.ar (30/11/2026); valores de ingreso para socios e invitados se consultan en el Polideportivo.'
+    }
+  },
+  {
+    id: 'colonias-ba-dorrego-2027-01-04',
+    venueId: 'polideportivo-dorrego',
+    venueName: 'Polideportivo Manuel Dorrego',
+    title: 'Colonias Deportivas de Verano 2027 · Sede Dorrego',
+    description:
+      'Colonia deportiva, recreativa y cultural gratuita del Gobierno de la Ciudad para chicas y chicos de 4 a 12 años residentes en CABA, con desayuno, almuerzo y merienda incluidos bajo supervisión de profesores, médicos, nutricionistas y guardavidas. Preinscripción online abierta desde el 2/11 hasta agotar cupos.',
+    category: 'Comunidad',
+    barrio: 'Mataderos',
+    ambito: 'Mataderos',
+    place: 'Monte 6637',
+    mapsQuery: 'Polideportivo Manuel Dorrego, Monte 6637, Mataderos, CABA, Argentina',
+    startsAt: '2027-01-04T09:00:00-03:00',
+    endsAt: '2027-01-29T16:00:00-03:00',
+    isMultiDay: true,
+    dateBadge: '4 al 29 ene 2027',
+    timeLabel: 'Lunes a viernes de 9:00 a 16:00 hs',
+    priceLabel: 'Gratuita · Preinscripción online GCBA (hasta agotar cupos)',
+    isFree: true,
+    highlightTag: 'Colonia GCBA · 4 a 12 años',
+    source: {
+      label: 'Deportes (GCBA)',
+      url: 'https://buenosaires.gob.ar/jefatura-de-gabinete/deportes/polideportivo-dorrego'
+    }
   }
 ];
 
@@ -1273,5 +1372,21 @@ export const AGENDA_SPOTS: AgendaSpotGroup[] = [
     barrioNote: 'Mataderos',
     ambito: 'Mataderos',
     match: (item) => item.venueId === 'plaza-salaberry'
+  },
+  {
+    id: 'polideportivo-dorrego',
+    label: 'Polideportivo Manuel Dorrego',
+    kicker: 'Monte 6637 · Mataderos',
+    barrioNote: 'Mataderos',
+    ambito: 'Mataderos',
+    match: (item) => item.venueId === 'polideportivo-dorrego'
+  },
+  {
+    id: 'nueva-chicago-polideportivo',
+    label: 'Polideportivo Nueva Chicago',
+    kicker: 'Av. Lisandro de la Torre 2288 · Mataderos',
+    barrioNote: 'Mataderos',
+    ambito: 'Mataderos',
+    match: (item) => item.venueId === 'nueva-chicago-polideportivo'
   }
 ];

@@ -101,12 +101,12 @@ export interface HeritageMilestone {
 }
 
 export const TICKER_ITEMS: string[] = [
-  'Mañana mar 1/12 por la tarde: taller gratuito de primeros auxilios para perros y gatos en Mataderos (inscripción online GCBA)',
+  'Martes 1/12 · Plaza Salaberry (10 a 13 hs): test rápido gratuito de VIH y sífilis en CeSAC 4 · Tarde: taller de primeros auxilios para mascotas (GCBA)',
   'Del 1 al 11/12 (17 a 19 hs): inscripción 2027 a la Escuela de Música gratuita de Mataderos (Av. Larrazábal 1556, chicos de 7 a 13 años)',
   'Diciembre en VANTAGE (Emilio Castro 7614, Barrio Naón): Rock en VANTAGE (7/12), Hugo Bistolfi ex Rata Blanca (19/12) y Fuerza Stereo (26/12)',
   'Domingos 6, 13 y 20/12 (cierre de temporada): Feria de Mataderos (11 a 19 hs) y Feria de Manualistas en Parque Alberdi (también feriado 8/12 y dom 27/12)',
   'Diciembre en El Bar del Glorias y Cultural de la República: tributos, cena show de Alfredo Silva (5/12) y teatro a la gorra',
-  'Muestras gratuitas en C.C. Macedonio Fernández (1, 9, 10 y 11/12) y atención veterinaria con turno miBA en Plaza Salaberry (28 al 30/12)'
+  'Verano en Mataderos: Colonia gratuita GCBA en Polideportivo Dorrego (enero 2027, inscripción abierta) y colonia y pileta en Nueva Chicago (desde el 21 y 22/12)'
 ];
 
 export const BUSINESSES: Business[] = [
@@ -572,7 +572,7 @@ export const EVENTS: NeighborhoodEvent[] = [
   {
     id: 'ev-1',
     title: 'Feria de Mataderos: últimos domingos de la temporada 2026',
-    dateLabel: 'Domingos 29/11 y 6, 13 y 20/12',
+    dateLabel: 'Domingos 6, 13 y 20/12',
     timeLabel: '11:00 a 18:00 / 19:00 hs',
     location: 'Av. Lisandro de la Torre y Av. de los Corrales',
     category: 'Feria',

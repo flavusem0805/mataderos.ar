@@ -2,7 +2,7 @@
 
 Catálogo operativo de fuentes de datos consultables de manera periódica para mantener y ampliar `/agenda` ([`AGENDA_ITEMS`](../src/lib/agenda-data.ts)) más allá de la portada general de `buenosaires.gob.ar`. Está organizado por tipo de fuente e incluye reglas geográficas y editoriales para no mezclar Mataderos con otros barrios de la Comuna 9.
 
-> Última revisión: **30 de noviembre de 2026**. Sumá nuevas fuentes o sedes acá mismo mediante PR cuando aparezcan espacios culturales, clubes o ferias verificables en el barrio.
+> Última revisión: **1 de diciembre de 2026**. Sumá nuevas fuentes o sedes acá mismo mediante PR cuando aparezcan espacios culturales, clubes o ferias verificables en el barrio.
 
 ---
 
@@ -55,8 +55,9 @@ Más allá de la home de `buenosaires.gob.ar`, estos endpoints concentran las gr
 | **CTBA · Cine Teatro El Plata** | https://complejoteatral.gob.ar/teatro/cine-teatro-el-plata/ | Obras teatrales en cartel, precios (platea / pullman), descuentos y links de boletería oficial. | Quincenal / cambio de mes |
 | **Boletín Oficial GCBA (Anexos CTBA)** | https://boletinoficial.buenosaires.gob.ar/ | Resoluciones anuales de programación del Complejo Teatral (p. ej. temporada anual y ciclo *Orquesta del Plata*). | Estacional / anual |
 | **Animales BA (Móviles veterinarios)** | https://buenosaires.gob.ar/atencion-veterinaria-y-castraciones-gratuitas | Cronograma mensual de operativos en **Plaza Salaberry (Mataderos)**: vacunación antirrábica sin turno y atención clínica / castración / ecografía con turno vía miBA. | Semanal / mensual |
-| **Espacio Público · Manualistas y Artesanos** | https://buenosaires.gob.ar/gcaba_historico/espaciopublicoehigieneurbana/ferias/ferias-de-interes-social/ferias-de-manualistas | Días y horarios vigentes de la **Feria de Manualistas de Parque Alberdi** (domingos y feriados de 10 a 20 h). | Estacional |
+| **Espacio Público · Manualistas y Artesanos** | https://buenosaires.gob.ar/tramites/permiso-de-uso-precario-en-las-ferias-de-manualistas | Días y horarios vigentes de la **Feria de Manualistas de Parque Alberdi** (domingos y feriados de 10 a 20 h). | Estacional |
 | **Espacio Público · FIAB (Ubicaciones)** | https://buenosaires.gob.ar/gcaba_historico/ubicaciones-y-horarios | Día, cuadra y horario de **FIAB 10 — Mataderos** (`Basualdo 800`, martes de 8 a 14 h). *Nota*: páginas viejas del GCBA de 2020 listan esquinas discontinuadas; usar siempre esta URL activa. | Mensual / cambios de feriados |
+| **Deportes GCBA · Polideportivo Dorrego** | https://buenosaires.gob.ar/jefatura-de-gabinete/deportes/polideportivo-dorrego | Colonias Deportivas de Verano (Monte 6637) y temporada de piletas en sede Mataderos (no confundir con Polideportivo Santojanni en Liniers ni Avellaneda en Parque Avellaneda). | Estacional (oct–feb) |
 | **Programa Cultural en Barrios (PCB)** | https://buenosaires.gob.ar/noticias/los-barrios-se-llenan-de-arte-y-cultura y https://buenosaires.gob.ar/gcaba_historico/cultura/promocioncultural/programacion-pcb | Muestras de fin de año, apertura de talleres e intervenciones de los centros culturales barriales (**C.C. Macedonio Fernández**). | Marzo, julio y nov–dic |
 | **Red de Bibliotecas Públicas GCBA** | https://buenosaires.gob.ar/gcaba_historico/node/bibliotecas-en-verano | Horarios regulares y de verano de la **Biblioteca Benito Lynch** (Pje. Yrupé 6714). | Estacional |
 | **Festivales BA / Noches de la Ciudad** | https://festivalesba.org/ y https://www.lanochedelostemplos.com/ | Sedes habilitadas en Mataderos durante *La Noche de los Museos* y *La Noche de los Templos*. | Anual (oct–nov) |
@@ -79,11 +80,12 @@ Para validar horarios finos, suspensiones por lluvia o funciones de último mome
 | **Vecchia República** | Av. Larrazábal 1251 · Tel. `11 3803-0972` | Bar cultural y archivo barrial; participa en Noche de los Museos, Semana del Patrimonio y ciclos de tango/milonga. |
 | **C.C. Macedonio Fernández** | Martiniano Leguizamón 1470 · IG `@ccmacedonio` · `ccmacedonio@gmail.com` · Tel. `4687-0063` | Centro cultural del PCB en Mataderos; talleres gratuitos de marzo a noviembre y muestras abiertas en dic. |
 | **Escuela de Música N° 6 (D.E. 13)** | Av. Larrazábal 1556 (edificio Escuela N° 3) · Tel. `4641-0679` | Educación musical gratuita GCBA (turno vespertino, 7 a 13 años); inscripción presencial anual en diciembre. |
+| **CeSAC N° 4 · Plaza Salaberry** | Pilar y Av. Juan B. Alberdi | Centro de salud barrial con jornadas de testeo rápido de VIH/sífilis, vacunación y prevención en Plaza Salaberry. |
 | **Foro de la Memoria de Mataderos** | `foromataderos@gmail.com` | Organiza recorridos por el Casco Histórico, aniversario del barrio (abril) y festejos del Día de la Tradición. |
 | **Museo Criollo de los Corrales** | Av. de los Corrales 6436 · Tel. `4687-1949` | Horario habitual lun a vie y domingos frente a la Feria; consultar por exposiciones temporarias y charlas. |
 | **Bibliotecas del barrio** | **Benito Lynch** (Pje. Yrupé 6714 · Tel. `4687-1977`) · **Popular José Enrique Rodó** (Andalgalá 2051 · Tel. `4686-5631`) | Ciclos de lectura, narración y actividades infantojuveniles durante el ciclo lectivo y verano. |
 | **Parroquias del barrio** | **San Vicente de Paúl** (Manuel Artigas 6150 · Tel. `11 5026-9638`) · **Ntra. Sra. de la Misericordia** (Av. Larrazábal 2394) | Conciertos corales, Noche de los Templos, patronales y ferias solidarias parroquiales. |
-| **Club Atlético Nueva Chicago** | Estadio República de Mataderos (`nuevachicago.com.ar` / Mundo Ascenso) | Incorporar partidos de local cuando inicie la temporada oficial y eventos comunitarios/murales en el estadio o la Feria. |
+| **Club Atlético Nueva Chicago** | Estadio (Justo Suárez 6900) y Polideportivo (Av. Lisandro de la Torre 2288) · `nuevachicago.com.ar` | Colonia de verano, temporada de pileta, fútbol profesional, futsal, ajedrez y disciplinas amateurs del club. |
 | **Consejo Consultivo Comuna 9** | `mesacoordinadoraccc9@gmail.com` | Asamblea mensual rotativa entre Mataderos, Liniers y Parque Avellaneda: incluirla en `/agenda` **solo los meses en que sesione en Mataderos** (ej. Club Cárdenas). |
 
 ---

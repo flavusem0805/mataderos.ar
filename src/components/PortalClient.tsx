@@ -756,7 +756,7 @@ function AgendaStrip({ agendaItems, serverNow }: { agendaItems: AgendaItem[]; se
         <div className="mb-6 flex flex-wrap items-end justify-between gap-4 border-b border-carbon/25 pb-5">
           <div className="min-w-0">
             <p className="font-mono text-base">
-              Noviembre y diciembre 2026 · {quickList.length} actividades con fuente
+              Diciembre 2026 y verano 2027 · {quickList.length} actividades con fuente
             </p>
             <h2
               id="agenda-titulo"

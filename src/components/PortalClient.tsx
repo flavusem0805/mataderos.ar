@@ -445,7 +445,6 @@ function Hero() {
           loop
           playsInline
           preload="metadata"
-          poster={HERO_POSTER}
           aria-hidden="true"
         />
       )}
@@ -527,10 +526,10 @@ function HeroLogoFlight() {
 
     const flight = (delay: number) => {
       const rect = brand.getBoundingClientRect();
+      const headerBottom = document.querySelector('header')?.getBoundingClientRect().bottom ?? rect.bottom;
+      const mobile = window.innerWidth < 768;
       node.style.left = `${rect.left}px`;
       node.style.top = `${rect.top}px`;
-      const mobile = window.innerWidth < 768;
-      const headerBottom = document.querySelector('header')?.getBoundingClientRect().bottom ?? rect.bottom;
       const focusY = headerBottom + Math.max(96, window.innerHeight - headerBottom) * (mobile ? 0.36 : 0.4);
       const cx = rect.left + rect.width / 2;
       const cy = rect.top + rect.height / 2;

@@ -37,6 +37,7 @@ import {
   type AgendaStatus
 } from '@/lib/agenda';
 import { ElPlataInstagramLink } from '@/components/ElPlataInstagramLink';
+import { AgendaThumb, resolveAgendaPhoto } from '@/components/agenda/AgendaThumb';
 
 interface ResolvedAgendaItem {
   item: AgendaItem;
@@ -203,6 +204,7 @@ const chipBase =
 
 function AgendaRow({ entry, onOpen }: { entry: ResolvedAgendaItem; onOpen: (id: string) => void }) {
   const { item, startTs, status } = entry;
+  const photo = resolveAgendaPhoto(item);
 
   return (
     <li>
@@ -210,10 +212,12 @@ function AgendaRow({ entry, onOpen }: { entry: ResolvedAgendaItem; onOpen: (id: 
         type="button"
         onClick={() => onOpen(item.id)}
         aria-haspopup="dialog"
-        className={`grid min-h-[72px] w-full grid-cols-[64px_1fr_auto] items-start gap-x-3 px-1 py-4 text-left hover:bg-pampa-deep/60 color-field sm:grid-cols-[84px_1fr_auto] sm:gap-x-5 sm:px-3 ${
+        className={`grid min-h-[72px] w-full grid-cols-[52px_60px_1fr_auto] items-start gap-x-3 px-1 py-4 text-left hover:bg-pampa-deep/60 color-field sm:grid-cols-[56px_76px_1fr_auto] sm:gap-x-4 sm:px-3 ${
           status === 'past' ? 'opacity-70' : ''
         }`}
       >
+        <AgendaThumb photo={photo} category={item.category} />
+
         <span className="pt-0.5 text-right sm:text-left">
           {item.isMultiDay ? (
             <span className="block font-mono text-xs font-semibold uppercase leading-tight text-ladrillo">

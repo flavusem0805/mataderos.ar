@@ -1346,6 +1346,7 @@ export const AGENDA_SPOTS: AgendaSpotGroup[] = [
     kicker: 'Andalgalá 1982 · Club Glorias Argentinas · Mataderos',
     barrioNote: 'Mataderos',
     ambito: 'Mataderos',
+    photoId: 'glorias',
     match: (item) => item.venueId === 'bar-del-glorias'
   },
   {
@@ -1379,6 +1380,7 @@ export const AGENDA_SPOTS: AgendaSpotGroup[] = [
     kicker: 'Martiniano Leguizamón 1470 · Mataderos',
     barrioNote: 'Mataderos',
     ambito: 'Mataderos',
+    photoId: 'macedonioLeguizamon',
     match: (item) => item.venueId === 'macedonio'
   },
   {
@@ -1387,6 +1389,7 @@ export const AGENDA_SPOTS: AgendaSpotGroup[] = [
     kicker: 'Av. Lisandro de la Torre y Av. Directorio · Mataderos',
     barrioNote: 'Mataderos',
     ambito: 'Mataderos',
+    photoId: 'parqueAlberdiObras',
     match: (item) => item.venueId === 'parque-alberdi'
   },
   {
@@ -1411,6 +1414,7 @@ export const AGENDA_SPOTS: AgendaSpotGroup[] = [
     kicker: 'Av. Lisandro de la Torre 2288 · Mataderos',
     barrioNote: 'Mataderos',
     ambito: 'Mataderos',
+    photoId: 'estadioChicago',
     match: (item) => item.venueId === 'nueva-chicago-polideportivo'
   }
 ];

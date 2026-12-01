@@ -32,6 +32,7 @@ import {
 } from '@/lib/agenda';
 import { ElPlataInstagramLink } from '@/components/ElPlataInstagramLink';
 import { MobileBottomBar } from '@/components/MobileBottomBar';
+import { AgendaThumb, resolveAgendaPhoto } from '@/components/agenda/AgendaThumb';
 
 export interface HomeNote {
   slug: string;
@@ -711,50 +712,6 @@ function NewsCarousel({ notes }: { notes: HomeNote[] }) {
         </div>
       </div>
     </section>
-  );
-}
-
-function resolveAgendaPhoto(item: AgendaItem): Foto | undefined {
-  const spot = AGENDA_SPOTS.find((s) => s.match(item));
-  const photoId = item.photoId ?? spot?.photoId;
-  return photoId ? FOTOS[photoId] : undefined;
-}
-
-function AgendaThumb({
-  photo,
-  category,
-  desktop = false
-}: {
-  photo?: Foto;
-  category: string;
-  desktop?: boolean;
-}) {
-  const sizeClass = desktop ? 'h-14 w-14' : 'h-[52px] w-[52px]';
-  if (!photo) {
-    return (
-      <span
-        aria-hidden="true"
-        className={`flex ${sizeClass} shrink-0 items-center justify-center border border-carbon/20 bg-chicago-dark font-display text-lg font-semibold uppercase text-pampa`}
-      >
-        {category.slice(0, 2)}
-      </span>
-    );
-  }
-  return (
-    <span
-      aria-hidden="true"
-      className={`relative block ${sizeClass} shrink-0 overflow-hidden border border-carbon/20 bg-carbon`}
-    >
-      <Image
-        src={photo.src}
-        alt=""
-        fill
-        sizes={desktop ? '56px' : '52px'}
-        quality={60}
-        className="object-cover"
-        style={{ objectPosition: photo.objectPosition ?? 'center' }}
-      />
-    </span>
   );
 }
 

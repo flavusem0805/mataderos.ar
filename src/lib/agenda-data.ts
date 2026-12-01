@@ -1151,9 +1151,10 @@ export const AGENDA_ITEMS: AgendaItem[] = [
     highlightTag: 'Patín artístico',
     source: {
       label: 'Instagram del club',
-      url: 'https://www.instagram.com/lamadrid.mataderos',
-      note: 'Única fuente: la publicación del club. No hay hora de fin ni precio en puerta. No se usa el flyer.'
-    }
+      url: 'https://www.instagram.com/p/DgV2k0vvpJM/',
+      note: 'Única fuente: el post del club. No hay hora de fin ni precio en puerta.'
+    },
+    photoId: 'lamadridFantasia'
   },
   {
     id: 'vantage-hugo-bistolfi-2026-12-19',

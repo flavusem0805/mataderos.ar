@@ -741,7 +741,7 @@ function AgendaStrip({ agendaItems, serverNow }: { agendaItems: AgendaItem[]; se
     if (scrollToSpotlight && ref) {
       ref.scrollIntoView({
         behavior: prefersReducedMotion() ? 'auto' : 'smooth',
-        block: 'nearest'
+        block: target === 'mobile' ? 'start' : 'nearest'
       });
     }
   };
@@ -884,7 +884,7 @@ function AgendaStrip({ agendaItems, serverNow }: { agendaItems: AgendaItem[]; se
                     {featuredStatus === 'upcoming' && <Countdown target={featuredStartTs} />}
                   </div>
 
-                  <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-carbon/85">
+                  <p className="mt-3 text-base leading-relaxed text-carbon/90">
                     {featuredItem.description}
                   </p>
 
@@ -895,7 +895,7 @@ function AgendaStrip({ agendaItems, serverNow }: { agendaItems: AgendaItem[]; se
                     </p>
                   )}
 
-                  <div className="mt-4 flex flex-wrap gap-2.5">
+                  <div className="mt-4 flex flex-wrap items-center gap-2.5">
                     <a
                       href={mapsHref(featuredItem.mapsQuery)}
                       target="_blank"
@@ -915,6 +915,15 @@ function AgendaStrip({ agendaItems, serverNow }: { agendaItems: AgendaItem[]; se
                         <ExternalLink className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
                         Fuente: {featuredItem.source.label}
                       </a>
+                    )}
+                    {featuredItem.relatedNotaSlug && (
+                      <Link
+                        href={`/notas/${featuredItem.relatedNotaSlug}`}
+                        className="inline-flex min-h-[44px] items-center gap-1.5 px-2 font-mono text-xs font-semibold text-chicago underline underline-offset-4 hover:text-chicago-dark"
+                      >
+                        Leer nota
+                        <ArrowRight className="h-3.5 w-3.5 shrink-0" strokeWidth={1.5} aria-hidden="true" />
+                      </Link>
                     )}
                     {featuredItem.venueId === 'el-plata' && <ElPlataInstagramLink />}
                   </div>
@@ -1116,7 +1125,7 @@ function AgendaStrip({ agendaItems, serverNow }: { agendaItems: AgendaItem[]; se
                         {featuredStatus === 'upcoming' && <Countdown target={featuredStartTs} />}
                       </div>
 
-                      <p className="mt-3.5 line-clamp-3 text-sm leading-relaxed text-carbon/85">
+                      <p className="mt-3.5 text-base leading-relaxed text-carbon/90">
                         {featuredItem.description}
                       </p>
 

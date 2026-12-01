@@ -713,10 +713,10 @@ function AgendaStrip({ agendaItems, serverNow }: { agendaItems: AgendaItem[]; se
     const active = agendaItems.filter((item) => agendaStatus(item, now) !== 'past');
     const source = active.length > 0 ? active : agendaItems;
     return [...source].sort((a, b) => {
-      const sa = agendaStatus(a, now);
-      const sb = agendaStatus(b, now);
-      if (sa === 'in-progress' && sb !== 'in-progress') return -1;
-      if (sa !== 'in-progress' && sb === 'in-progress') return 1;
+      const aLiveSpot = agendaStatus(a, now) === 'in-progress' && !a.isMultiDay;
+      const bLiveSpot = agendaStatus(b, now) === 'in-progress' && !b.isMultiDay;
+      if (aLiveSpot && !bLiveSpot) return -1;
+      if (!aLiveSpot && bLiveSpot) return 1;
       return agendaTimestamps(a).startTs - agendaTimestamps(b).startTs;
     });
   }, [agendaItems, now]);
@@ -792,7 +792,7 @@ function AgendaStrip({ agendaItems, serverNow }: { agendaItems: AgendaItem[]; se
               <article
                 ref={mobileSpotlightRef}
                 aria-live="polite"
-                className="border border-carbon bg-pampa-surface scroll-mt-24"
+                className="border border-carbon bg-pampa-surface scroll-mt-32"
               >
                 {featuredPhoto ? (
                   <figure className="border-b border-carbon/20">
@@ -940,6 +940,7 @@ function AgendaStrip({ agendaItems, serverNow }: { agendaItems: AgendaItem[]; se
                     const status = agendaStatus(item, now);
                     const dm = formatBaDayMonth(startTs);
                     const active = item.id === featuredItem.id;
+                    const isReview = item.highlightTag === 'A revisar';
 
                     return (
                       <li key={item.id}>
@@ -947,33 +948,58 @@ function AgendaStrip({ agendaItems, serverNow }: { agendaItems: AgendaItem[]; se
                           type="button"
                           aria-pressed={active}
                           onClick={() => selectEvent(item, 'mobile', true)}
-                          className={`grid w-full grid-cols-[72px_1fr] items-center gap-3 px-4 py-3 text-left transition-colors ${
+                          className={`grid w-full grid-cols-[58px_1fr] items-start gap-3.5 px-4 py-3.5 text-left transition-colors ${
                             active ? 'border-l-4 border-l-chicago bg-pampa' : 'hover:bg-pampa/60'
                           }`}
                         >
-                          <div>
+                          <div className="pt-0.5">
+                            <span className="block font-display text-[1.75rem] font-semibold uppercase leading-none text-carbon">
+                              {dm.day}
+                            </span>
+                            <span className="mt-0.5 block font-mono text-[11px] font-semibold uppercase tracking-wider text-carbon/75">
+                              {dm.weekdayShort} {dm.month}
+                            </span>
                             {status === 'in-progress' ? (
-                              <span className="inline-block bg-chicago px-2 py-0.5 font-mono text-[10px] font-semibold uppercase text-pampa">
+                              <span className="mt-1.5 inline-block bg-chicago px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase leading-none text-pampa">
                                 En curso
                               </span>
-                            ) : (
-                              <>
-                                <span className="block font-display text-xl font-semibold uppercase leading-none text-carbon">
-                                  {dm.day} {dm.month}
-                                </span>
-                                <span className="mt-0.5 block font-mono text-[11px] uppercase text-carbon/70">
-                                  {dm.weekdayShort} · {item.timeLabel}
-                                </span>
-                              </>
-                            )}
+                            ) : !item.isMultiDay ? (
+                              <span className="mt-1 block font-mono text-[11px] text-carbon/65">
+                                {formatBaTime(startTs)}
+                              </span>
+                            ) : null}
                           </div>
 
                           <div className="min-w-0">
-                            <p className="truncate font-mono text-[11px] uppercase text-chicago">
-                              {item.category} · <span className="text-carbon/75">{item.venueName}</span>
-                            </p>
-                            <p className="mt-0.5 line-clamp-1 font-serif text-base font-semibold text-carbon">
+                            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] uppercase tracking-wide">
+                              <span className="font-semibold text-chicago">{item.category}</span>
+                              {item.isFree ? (
+                                <span className="border border-chicago/50 px-1.5 py-0.5 text-[10px] font-semibold leading-none text-chicago">
+                                  Gratis
+                                </span>
+                              ) : (
+                                <span className="border border-carbon/30 px-1.5 py-0.5 text-[10px] leading-none text-carbon/75">
+                                  Con entrada
+                                </span>
+                              )}
+                              {item.isMultiDay && item.dateBadge && (
+                                <span className="text-carbon/70">{item.dateBadge}</span>
+                              )}
+                              {isReview && <span className="font-semibold text-ladrillo">· A revisar</span>}
+                            </div>
+
+                            <p className="mt-1 font-serif text-[1.05rem] font-semibold leading-snug text-carbon">
                               {item.title}
+                            </p>
+
+                            <p className="mt-1 font-mono text-xs leading-relaxed text-carbon/80">
+                              <span className="font-semibold text-carbon">{item.venueName}</span>
+                              {' · '}
+                              <span>{item.timeLabel}</span>
+                            </p>
+
+                            <p className="mt-0.5 font-mono text-[11px] text-carbon/65">
+                              {item.priceLabel}
                             </p>
                           </div>
                         </button>
@@ -1158,6 +1184,7 @@ function AgendaStrip({ agendaItems, serverNow }: { agendaItems: AgendaItem[]; se
                         const status = agendaStatus(item, now);
                         const dm = formatBaDayMonth(startTs);
                         const active = item.id === featuredItem.id;
+                        const isReview = item.highlightTag === 'A revisar';
 
                         return (
                           <li key={item.id}>
@@ -1165,44 +1192,52 @@ function AgendaStrip({ agendaItems, serverNow }: { agendaItems: AgendaItem[]; se
                               type="button"
                               aria-pressed={active}
                               onClick={() => selectEvent(item, 'desktop')}
-                              className={`grid w-full grid-cols-12 items-center gap-3 px-4 py-2.5 text-left transition-colors ${
-                                active
-                                  ? 'border-l-4 border-l-chicago bg-pampa'
-                                  : 'hover:bg-pampa/60'
+                              className={`grid w-full grid-cols-[72px_1fr] items-start gap-4 px-5 py-3 text-left transition-colors ${
+                                active ? 'border-l-4 border-l-chicago bg-pampa' : 'hover:bg-pampa/60'
                               }`}
                             >
-                              <div className="col-span-3 pr-1">
+                              <div className="pt-0.5">
+                                <span className="block font-display text-2xl font-semibold uppercase leading-none text-carbon">
+                                  {dm.day}
+                                </span>
+                                <span className="mt-0.5 block font-mono text-[11px] font-semibold uppercase tracking-wider text-carbon/75">
+                                  {dm.weekdayShort} {dm.month}
+                                </span>
                                 {status === 'in-progress' ? (
-                                  <span className="inline-block bg-chicago px-2 py-0.5 font-mono text-[11px] font-semibold uppercase leading-tight text-pampa">
+                                  <span className="mt-1.5 inline-block bg-chicago px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase leading-none text-pampa">
                                     En curso
                                   </span>
-                                ) : (
-                                  <div>
-                                    <span className="block font-display text-xl font-semibold uppercase leading-none text-carbon">
-                                      {dm.day} {dm.month}
-                                    </span>
-                                    <span className="mt-0.5 block font-mono text-[11px] uppercase text-carbon/70">
-                                      {dm.weekdayShort} · {item.timeLabel}
-                                    </span>
-                                  </div>
-                                )}
+                                ) : !item.isMultiDay ? (
+                                  <span className="mt-1 block font-mono text-[11px] text-carbon/65">
+                                    {formatBaTime(startTs)}
+                                  </span>
+                                ) : null}
                               </div>
 
-                              <div className="col-span-9 min-w-0">
+                              <div className="min-w-0">
                                 <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono text-[11px] uppercase tracking-wide">
                                   <span className="font-semibold text-chicago">{item.category}</span>
                                   <span className="text-carbon/35" aria-hidden="true">
                                     ·
                                   </span>
-                                  <span className="truncate text-carbon/75">{item.venueName}</span>
+                                  <span className="text-carbon/80">{item.venueName}</span>
+                                  {item.isMultiDay && item.dateBadge && (
+                                    <>
+                                      <span className="text-carbon/35" aria-hidden="true">
+                                        ·
+                                      </span>
+                                      <span className="text-carbon/75">{item.dateBadge}</span>
+                                    </>
+                                  )}
+                                  {isReview && <span className="font-semibold text-ladrillo">· A revisar</span>}
                                 </div>
-                                <p className="mt-0.5 line-clamp-1 font-serif text-base font-semibold leading-snug text-carbon">
+
+                                <p className="mt-0.5 line-clamp-2 font-serif text-base font-semibold leading-snug text-carbon">
                                   {item.title}
                                 </p>
-                                <p className="mt-0.5 truncate font-mono text-xs text-carbon/70">
-                                  {status === 'in-progress' && item.dateBadge
-                                    ? `${item.dateBadge} · ${item.priceLabel}`
-                                    : item.priceLabel}
+
+                                <p className="mt-0.5 font-mono text-xs text-carbon/70">
+                                  {item.timeLabel} · {item.priceLabel}
                                 </p>
                               </div>
                             </button>

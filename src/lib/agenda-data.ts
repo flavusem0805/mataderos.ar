@@ -1137,11 +1137,11 @@ export const AGENDA_ITEMS: AgendaItem[] = [
     venueName: 'Club Social y Deportivo Lamadrid',
     title: 'Fantasía sobre ruedas: Noche de películas',
     description:
-      'Show de patín artístico del Club Social y Deportivo Lamadrid de Mataderos. Nueva edición de Fantasía sobre ruedas: un recorrido por el mundo del cine, con música y movimiento. Sábado 19 de diciembre a las 20 hs. Entrada anticipada: $12.000.',
+      'Nueva edición de Fantasía sobre ruedas, el show de patín artístico del Club Social y Deportivo Lamadrid. Las patinadoras del club recorren el mundo del cine con música y movimiento. Una noche para ir en familia.',
     category: 'Cultura',
     barrio: 'Mataderos',
     ambito: 'Mataderos',
-    place: 'Club Social y Deportivo Lamadrid · Carhué 2049',
+    place: 'Carhué 2049',
     mapsQuery: 'Club Social y Deportivo Lamadrid, Carhué 2049, Mataderos, CABA, Argentina',
     startsAt: '2026-12-19T20:00:00-03:00',
     endsAt: '2026-12-19T20:00:00-03:00',

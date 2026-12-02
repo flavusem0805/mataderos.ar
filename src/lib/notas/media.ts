@@ -457,6 +457,79 @@ export const FOTOS = {
     sourceUrl: 'https://www.instagram.com/p/DgV2k0vvpJM/',
     changes: 'Copia del flyer publicado por el club en ese post.',
     objectPosition: 'center 42%'
+  },
+  polideportivoPiletas: {
+    src: '/notas/polideportivo-piletas-ciudad.jpg',
+    alt: 'Natatorio al aire libre de un polideportivo porteño rodeado de palmeras y pérgolas en verano, imagen temática de las colonias y piletas de la Ciudad.',
+    author: 'Gobierno de la Ciudad de Buenos Aires',
+    taken: 'diciembre de 2018',
+    license: 'CC BY 2.5 AR',
+    licenseUrl: 'https://creativecommons.org/licenses/by/2.5/ar/',
+    sourceUrl: 'https://buenosaires.gob.ar/gcaba_historico/noticias/como-son-las-12-piletas-de-los-polideportivos-portenos',
+    changes:
+      'Copia JPEG optimizada (960x720) desde https://static.buenosaires.gob.ar/sites/default/files/media/image/2018/12/10/2b9a7e6cb3f3a48f6db7f8174348d20e5cea4190.jpg',
+    objectPosition: '50% 45%'
+  },
+  animalesBaMovil: {
+    src: '/notas/animales-ba-movil.jpg',
+    alt: 'Veterinario del programa Animales BA atendiendo a un perro junto a la unidad móvil de atención gratuita en una plaza porteña, imagen temática.',
+    author: 'Gobierno de la Ciudad de Buenos Aires',
+    taken: 'octubre de 2026',
+    license: 'CC BY 2.5 AR',
+    licenseUrl: 'https://creativecommons.org/licenses/by/2.5/ar/',
+    sourceUrl: 'https://buenosaires.gob.ar/vicejefatura/animales-ba-perros-y-gatos',
+    changes:
+      'Redimensionada a 1400x933 en JPEG desde el archivo original 7008x4672 https://buenosaires.gob.ar/sites/default/files/2026-10/DSC03146.JPG',
+    objectPosition: '50% 35%'
+  },
+  escuelaMusica6: {
+    src: '/notas/escuela-musica-6.jpg',
+    alt: 'Primer plano de manos ejecutando una guitarra criolla, imagen publicada por la Ciudad para la presentación de la Escuela de Música N° 6.',
+    author: 'Gobierno de la Ciudad de Buenos Aires',
+    taken: 'octubre de 2026',
+    license: 'CC BY 2.5 AR',
+    licenseUrl: 'https://creativecommons.org/licenses/by/2.5/ar/',
+    sourceUrl:
+      'https://buenosaires.gob.ar/gcaba_historico/noticias/sala-de-ensayo-con-la-escuela-de-musica-ndeg-6-en-el-museo-saavedra',
+    changes:
+      'Copia JPEG optimizada (739x415) desde https://static.buenosaires.gob.ar/sites/default/files/2026-10/guitarra.jpg',
+    objectPosition: '55% 50%'
+  },
+  testeoVihCiudad: {
+    src: '/notas/testeo-vih-ciudad.jpg',
+    alt: 'Mesa con folletería informativa y test rápido de diagnóstico de VIH y sífilis en un operativo gratuito del Ministerio de Salud porteño, imagen temática.',
+    author: 'Gobierno de la Ciudad de Buenos Aires',
+    taken: 'noviembre de 2026',
+    license: 'CC BY 2.5 AR',
+    licenseUrl: 'https://creativecommons.org/licenses/by/2.5/ar/',
+    sourceUrl:
+      'https://buenosaires.gob.ar/noticias/dia-mundial-del-vih-la-ciudad-impulsa-actividades-de-prevencion-y-testeo-en-hospitales-y',
+    changes:
+      'Redimensionada a 1400x781 en JPEG desde el archivo original 2752x1536 https://buenosaires.gob.ar/sites/default/files/2026-11/PORTADA%20%2BVIH%20CIUDAD%201.jpg',
+    objectPosition: '45% 50%'
+  },
+  teatroTelon: {
+    src: '/notas/teatro-telon-escenario.jpg',
+    alt: 'Telón rojo de escenario iluminado antes de una función, imagen temática de sala teatral independiente.',
+    author: 'tommybuddy (Wikimedia Commons)',
+    taken: 'septiembre de 2015',
+    license: 'CC0 1.0',
+    licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Curtain-939464.jpg',
+    changes: 'Redimensionada a 1400x933 en JPEG desde el original 3504x2336 de Wikimedia Commons.',
+    objectPosition: '50% 60%'
+  },
+  escenarioMusicaVivo: {
+    src: '/notas/escenario-musica-vivo.jpg',
+    alt: 'Micrófono de escenario en primer plano frente a luces desenfocadas de sala, imagen temática de música en vivo.',
+    author: 'A S M Jobaer (Wikimedia Commons)',
+    taken: 'julio de 2026',
+    license: 'CC BY-SA 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+    sourceUrl:
+      'https://commons.wikimedia.org/wiki/File:Gooseneck_microphone_on_podium_with_stage_bokeh_lights_01.jpg',
+    changes: 'Redimensionada a 1400x933 en JPEG desde el original 6000x4000 de Wikimedia Commons.',
+    objectPosition: '50% 50%'
   }
 } as const satisfies Record<string, Foto>;
 

@@ -499,7 +499,8 @@ export const AGENDA_ITEMS: AgendaItem[] = [
       label: 'Ferias de la Ciudad (GCBA)',
       url: 'https://buenosaires.gob.ar/gcaba_historico/ubicaciones-y-horarios'
     },
-    relatedNotaSlug: 'la-fiab-en-mataderos'
+    relatedNotaSlug: 'la-fiab-en-mataderos',
+    photoId: 'fiabCiudad'
   },
   {
     id: 'arjona-bar-del-glorias-2026-12-03',
@@ -708,7 +709,8 @@ export const AGENDA_ITEMS: AgendaItem[] = [
       label: 'Ferias de la Ciudad (GCBA)',
       url: 'https://buenosaires.gob.ar/gcaba_historico/ubicaciones-y-horarios'
     },
-    relatedNotaSlug: 'la-fiab-en-mataderos'
+    relatedNotaSlug: 'la-fiab-en-mataderos',
+    photoId: 'fiabCiudad'
   },
   {
     id: 'dyango-bar-del-glorias-2026-12-17',
@@ -778,7 +780,8 @@ export const AGENDA_ITEMS: AgendaItem[] = [
       label: 'Ferias de la Ciudad (GCBA)',
       url: 'https://buenosaires.gob.ar/gcaba_historico/ubicaciones-y-horarios'
     },
-    relatedNotaSlug: 'la-fiab-en-mataderos'
+    relatedNotaSlug: 'la-fiab-en-mataderos',
+    photoId: 'fiabCiudad'
   },
   {
     id: 'manualistas-alberdi-2026-12-27',
@@ -850,7 +853,8 @@ export const AGENDA_ITEMS: AgendaItem[] = [
       label: 'Ferias de la Ciudad (GCBA)',
       url: 'https://buenosaires.gob.ar/gcaba_historico/ubicaciones-y-horarios'
     },
-    relatedNotaSlug: 'la-fiab-en-mataderos'
+    relatedNotaSlug: 'la-fiab-en-mataderos',
+    photoId: 'fiabCiudad'
   },
   {
     id: 'primeros-auxilios-mascotas-2026-12-01',
@@ -874,7 +878,8 @@ export const AGENDA_ITEMS: AgendaItem[] = [
       label: 'Formulario oficial GCBA',
       url: 'https://www.formulariosgcba.gob.ar/lVPmwqM1YvLv7QepbBZ5/canal/facebook',
       note: 'Convocatoria de la Comuna 9 con inscripción online en formulario oficial del GCBA. Dirección exacta y hora de inicio se informan al confirmar el cupo.'
-    }
+    },
+    photoId: 'animalesBaMovil'
   },
   {
     id: 'escuela-musica-6-inscripcion-2026-12-01',
@@ -899,7 +904,8 @@ export const AGENDA_ITEMS: AgendaItem[] = [
     source: {
       label: 'Escuelas de Música · GCBA',
       url: 'https://buenosaires.gob.ar/gcaba_historico/educacion/estudiantes/sistema-educativo/escuelas-de-musica/sedes'
-    }
+    },
+    photoId: 'escuelaMusica6'
   },
   {
     id: 'vantage-carina-plena-2026-12-04',
@@ -1222,7 +1228,8 @@ export const AGENDA_ITEMS: AgendaItem[] = [
     source: {
       label: 'Ministerio de Salud (GCBA)',
       url: 'https://buenosaires.gob.ar/noticias/dia-mundial-del-vih-la-ciudad-impulsa-actividades-de-prevencion-y-testeo-en-hospitales-y'
-    }
+    },
+    photoId: 'testeoVihCiudad'
   },
   {
     id: 'nueva-chicago-colonia-verano-2026-12-21',
@@ -1338,6 +1345,7 @@ export const AGENDA_SPOTS: AgendaSpotGroup[] = [
     kicker: 'Manuel Artigas 6150 · Mataderos',
     barrioNote: 'Mataderos',
     ambito: 'Mataderos',
+    photoId: 'nocheTemplosCiudad',
     match: (item) => item.venueId === 'san-vicente'
   },
   {
@@ -1355,6 +1363,7 @@ export const AGENDA_SPOTS: AgendaSpotGroup[] = [
     kicker: 'Av. Emilio Castro 7614 · Barrio Naón · Mataderos',
     barrioNote: 'Mataderos',
     ambito: 'Mataderos',
+    photoId: 'escenarioMusicaVivo',
     match: (item) => item.venueId === 'vantage'
   },
   {
@@ -1363,6 +1372,7 @@ export const AGENDA_SPOTS: AgendaSpotGroup[] = [
     kicker: 'Av. Larrazábal 1346 · Mataderos',
     barrioNote: 'Mataderos',
     ambito: 'Mataderos',
+    photoId: 'teatroTelon',
     match: (item) => item.venueId === 'cultural-republica'
   },
   {
@@ -1398,6 +1408,7 @@ export const AGENDA_SPOTS: AgendaSpotGroup[] = [
     kicker: 'Av. Juan B. Alberdi y Pilar · Mataderos',
     barrioNote: 'Mataderos',
     ambito: 'Mataderos',
+    photoId: 'animalesBaMovil',
     match: (item) => item.venueId === 'plaza-salaberry'
   },
   {
@@ -1406,6 +1417,7 @@ export const AGENDA_SPOTS: AgendaSpotGroup[] = [
     kicker: 'Monte 6637 · Mataderos',
     barrioNote: 'Mataderos',
     ambito: 'Mataderos',
+    photoId: 'polideportivoPiletas',
     match: (item) => item.venueId === 'polideportivo-dorrego'
   },
   {

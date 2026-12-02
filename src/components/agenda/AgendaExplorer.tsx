@@ -9,10 +9,12 @@ import {
   type CSSProperties,
   type ReactNode
 } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import {
   AlertCircle,
   ArrowUpRight,
+  CalendarDays,
   CalendarPlus,
   ChevronRight,
   ExternalLink,
@@ -29,6 +31,7 @@ import {
   BA_TZ,
   agendaStatus,
   agendaTimestamps,
+  baWeekendWindow,
   buildIcsContent,
   formatBaDay,
   formatBaDayMonth,
@@ -38,6 +41,7 @@ import {
 } from '@/lib/agenda';
 import { ElPlataInstagramLink } from '@/components/ElPlataInstagramLink';
 import { AgendaThumb, resolveAgendaPhoto } from '@/components/agenda/AgendaThumb';
+import { AgendaHero, AgendaHighlights, pickAgendaHighlights } from '@/components/agenda/AgendaShowcase';
 
 interface ResolvedAgendaItem {
   item: AgendaItem;
@@ -261,6 +265,7 @@ function EventDetail({ entry, onClose }: { entry: ResolvedAgendaItem; onClose: (
   const [canShare, setCanShare] = useState(false);
   const isSingleSource = Boolean(item.source?.note);
   const titleId = `agenda-detail-${item.id}`;
+  const photo = resolveAgendaPhoto(item);
 
   useEffect(() => {
     setCanShare(typeof navigator !== 'undefined' && typeof navigator.share === 'function');
@@ -311,6 +316,33 @@ function EventDetail({ entry, onClose }: { entry: ResolvedAgendaItem; onClose: (
       </div>
 
       <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-4">
+        {photo && (
+          <figure className="mb-4 overflow-hidden border border-carbon/20 bg-pampa-surface">
+            <div className="relative aspect-[21/9] w-full overflow-hidden bg-carbon">
+              <Image
+                src={photo.src}
+                alt={photo.alt}
+                fill
+                sizes="(max-width: 640px) 92vw, 598px"
+                quality={70}
+                className="object-cover"
+                style={{ objectPosition: photo.objectPosition ?? 'center' }}
+              />
+            </div>
+            <figcaption className="flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5 border-t border-carbon/15 px-3 py-1.5 font-mono text-[11px] text-carbon/75">
+              <span>Foto: {photo.author}</span>
+              <a
+                href={photo.licenseUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline underline-offset-2 hover:text-chicago"
+              >
+                {photo.license}
+              </a>
+            </figcaption>
+          </figure>
+        )}
+
         <dl className="space-y-3 font-mono text-sm text-carbon">
           <div className="flex items-start gap-3">
             <dt className="sr-only">Cuándo</dt>
@@ -423,6 +455,7 @@ export function AgendaExplorer({
   const [query, setQuery] = useState('');
   const [venueFilter, setVenueFilter] = useState<string>('all');
   const [categoryFilter, setCategoryFilter] = useState<string>('all');
+  const [weekendOnly, setWeekendOnly] = useState(false);
   const [freeOnly, setFreeOnly] = useState(false);
   const [showPast, setShowPast] = useState(false);
   const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('asc');
@@ -431,6 +464,7 @@ export function AgendaExplorer({
   const [toolbarH, setToolbarH] = useState(116);
 
   const toolbarRef = useRef<HTMLDivElement>(null);
+  const carteleraRef = useRef<HTMLElement>(null);
   const openedViaPush = useRef(false);
 
   useEffect(() => {
@@ -481,6 +515,13 @@ export function AgendaExplorer({
     setOpenId(null);
   }, []);
 
+  const scrollToCartelera = useCallback(() => {
+    const el = carteleraRef.current;
+    if (!el) return;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+  }, []);
+
   const resolvedAll = useMemo<ResolvedAgendaItem[]>(() => {
     return items.map((item) => {
       const { startTs, endTs } = agendaTimestamps(item);
@@ -488,16 +529,56 @@ export function AgendaExplorer({
     });
   }, [items, now]);
 
-  const activeCount = useMemo(
-    () => resolvedAll.filter((entry) => entry.status !== 'past').length,
+  const activeEntries = useMemo(
+    () => resolvedAll.filter((entry) => entry.status !== 'past'),
     [resolvedAll]
   );
+  const activeCount = activeEntries.length;
   const pastCount = resolvedAll.length - activeCount;
   const allEnded = activeCount === 0 && resolvedAll.length > 0;
 
+  const inProgressCount = useMemo(
+    () => activeEntries.filter((entry) => entry.status === 'in-progress').length,
+    [activeEntries]
+  );
+
+  const weekendWindow = useMemo(() => baWeekendWindow(now), [now]);
+
+  const weekendCount = useMemo(
+    () =>
+      activeEntries.filter(
+        (entry) => entry.startTs <= weekendWindow.endTs && entry.endTs >= weekendWindow.startTs
+      ).length,
+    [activeEntries, weekendWindow]
+  );
+
+  const freeCount = useMemo(
+    () => activeEntries.filter((entry) => entry.item.isFree).length,
+    [activeEntries]
+  );
+
+  const highlights = useMemo(() => pickAgendaHighlights(resolvedAll), [resolvedAll]);
+
+  const handleHeroFilterWeekend = useCallback(() => {
+    const next = !weekendOnly;
+    setWeekendOnly(next);
+    if (next) {
+      setShowPast(false);
+      scrollToCartelera();
+    }
+  }, [weekendOnly, scrollToCartelera]);
+
+  const handleHeroFilterFree = useCallback(() => {
+    const next = !freeOnly;
+    setFreeOnly(next);
+    if (next) {
+      scrollToCartelera();
+    }
+  }, [freeOnly, scrollToCartelera]);
+
   const visibleByTime = useMemo(
-    () => (showPast || allEnded ? resolvedAll : resolvedAll.filter((entry) => entry.status !== 'past')),
-    [resolvedAll, showPast, allEnded]
+    () => (showPast || allEnded ? resolvedAll : activeEntries),
+    [resolvedAll, activeEntries, showPast, allEnded]
   );
 
   const venueOptions = useMemo(
@@ -512,9 +593,11 @@ export function AgendaExplorer({
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return visibleByTime.filter(({ item }) => {
+    return visibleByTime.filter((entry) => {
+      const { item, startTs, endTs } = entry;
       if (venueFilter !== 'all' && item.venueName !== venueFilter) return false;
       if (categoryFilter !== 'all' && item.category !== categoryFilter) return false;
+      if (weekendOnly && (startTs > weekendWindow.endTs || endTs < weekendWindow.startTs)) return false;
       if (freeOnly && !item.isFree) return false;
       if (!q) return true;
       return (
@@ -528,7 +611,7 @@ export function AgendaExplorer({
         (item.source?.label.toLowerCase().includes(q) ?? false)
       );
     });
-  }, [visibleByTime, venueFilter, categoryFilter, freeOnly, query]);
+  }, [visibleByTime, venueFilter, categoryFilter, weekendOnly, weekendWindow, freeOnly, query]);
 
   /* "En curso" arriba; el resto agrupado por día calendario de Buenos Aires. */
   const groups = useMemo<DayGroup[]>(() => {
@@ -567,6 +650,7 @@ export function AgendaExplorer({
     query.trim().length > 0 ||
     venueFilter !== 'all' ||
     categoryFilter !== 'all' ||
+    weekendOnly ||
     freeOnly ||
     showPast ||
     sortOrder === 'desc';
@@ -575,6 +659,7 @@ export function AgendaExplorer({
     setQuery('');
     setVenueFilter('all');
     setCategoryFilter('all');
+    setWeekendOnly(false);
     setFreeOnly(false);
     setShowPast(false);
     setSortOrder('asc');
@@ -590,85 +675,139 @@ export function AgendaExplorer({
     }`;
 
   return (
-    <div style={{ '--agenda-top': `${SITE_HEADER_PX + toolbarH}px` } as CSSProperties}>
-      {/* Barra sticky: búsqueda + filtros + alcance */}
-      <div
-        ref={toolbarRef}
-        className="sticky top-[65px] z-30 -mx-[var(--gutter)] space-y-2 border-b border-carbon/20 bg-pampa-surface px-[var(--gutter)] pb-2.5 pt-2"
+    <>
+      <AgendaHero
+        lead={highlights.lead}
+        activeCount={activeCount}
+        weekendCount={weekendCount}
+        freeCount={freeCount}
+        inProgressCount={inProgressCount}
+        weekendOnly={weekendOnly}
+        freeOnly={freeOnly}
+        onOpenEvent={openEvent}
+        onExploreAll={scrollToCartelera}
+        onFilterWeekend={handleHeroFilterWeekend}
+        onFilterFree={handleHeroFilterFree}
+      />
+
+      {highlights.secondary.length > 0 && (
+        <AgendaHighlights entries={highlights.secondary} onOpenEvent={openEvent} />
+      )}
+
+      <section
+        id="cartelera"
+        ref={carteleraRef}
+        aria-labelledby="agenda-cartelera-titulo"
+        className="scroll-mt-[65px] bg-pampa-surface pb-10 pt-7 sm:pb-16 sm:pt-10"
       >
-        <div className="flex gap-2">
-          <div className="relative min-w-0 flex-1">
-            <label htmlFor="agenda-search" className="sr-only">
-              Buscar evento, lugar o barrio
-            </label>
-            <Search
-              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-carbon/55"
-              strokeWidth={1.75}
-              aria-hidden="true"
-            />
-            <input
-              id="agenda-search"
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Evento, lugar o barrio"
-              className="min-h-[48px] w-full rounded-[4px] border border-carbon/35 bg-pampa pl-10 pr-3 text-base text-carbon placeholder:text-carbon/45 focus:border-chicago focus:outline-none"
-            />
-          </div>
-          <button
-            type="button"
-            onClick={() => setSheetOpen(true)}
-            aria-haspopup="dialog"
-            data-testid="agenda-filtros-btn"
-            className="relative inline-flex min-h-[48px] shrink-0 items-center gap-2 rounded-[4px] border border-carbon px-3.5 text-sm font-semibold text-carbon hover:bg-carbon hover:text-pampa color-field"
-          >
-            <SlidersHorizontal className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-            Filtros
-            {sheetFilterCount > 0 && (
-              <span className="inline-flex h-5 min-w-[20px] items-center justify-center rounded-[4px] bg-chicago px-1 font-mono text-[11px] text-pampa">
-                {sheetFilterCount}
-              </span>
-            )}
-          </button>
-        </div>
-
-        <div
-          className="-mx-[var(--gutter)] flex gap-2 overflow-x-auto px-[var(--gutter)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-          role="group"
-          aria-label="Filtrar por categoría o entrada"
-        >
-          {['all', ...categoryOptions].map((cat) => {
-            const active = categoryFilter === cat;
-            return (
-              <button
-                key={cat}
-                type="button"
-                aria-pressed={active}
-                onClick={() => setCategoryFilter(cat)}
-                className={chipButton(active)}
+        <div className="editorial-container">
+          <div className="mb-4 flex flex-wrap items-end justify-between gap-2 border-b border-carbon/20 pb-4">
+            <div>
+              <p className="font-mono text-xs font-semibold uppercase tracking-wider text-chicago sm:text-sm">
+                Cartelera completa · Con fuente
+              </p>
+              <h2
+                id="agenda-cartelera-titulo"
+                className="mt-1 font-display text-[clamp(1.75rem,3.6vw,2.65rem)] font-semibold uppercase leading-[0.95] text-carbon"
               >
-                {cat === 'all' ? 'Todo' : cat}
-              </button>
-            );
-          })}
-          <span className="mx-0.5 my-2 w-px shrink-0 bg-carbon/25" aria-hidden="true" />
-          <button
-            type="button"
-            aria-pressed={freeOnly}
-            onClick={() => setFreeOnly((value) => !value)}
-            className={chipButton(freeOnly)}
-          >
-            Gratis
-          </button>
-        </div>
-      </div>
-
-      <div className="space-y-4 pt-4">
-        {allEnded && (
-          <div className="border border-carbon/25 bg-pampa p-4 font-mono text-sm text-carbon/85" role="status">
-            Mostrando el archivo de noviembre y diciembre de 2026 (las fechas programadas de este ciclo ya finalizaron).
+                {inProgressCount > 0 ? 'Hoy y próximos días' : 'Próximas fechas'}
+              </h2>
+            </div>
+            <p className="font-mono text-xs uppercase tracking-wider text-carbon/70">
+              {activeCount} {activeCount === 1 ? 'actividad vigente' : 'actividades vigentes'}
+            </p>
           </div>
-        )}
+
+          <div style={{ '--agenda-top': `${SITE_HEADER_PX + toolbarH}px` } as CSSProperties}>
+            {/* Barra sticky: búsqueda + filtros + alcance */}
+            <div
+              ref={toolbarRef}
+              className="sticky top-[65px] z-30 -mx-[var(--gutter)] space-y-2 border-b border-carbon/20 bg-pampa-surface px-[var(--gutter)] pb-2.5 pt-2"
+            >
+              <div className="flex gap-2">
+                <div className="relative min-w-0 flex-1">
+                  <label htmlFor="agenda-search" className="sr-only">
+                    Buscar evento, lugar o barrio
+                  </label>
+                  <Search
+                    className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-carbon/55"
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
+                  <input
+                    id="agenda-search"
+                    type="search"
+                    value={query}
+                    onChange={(e) => setQuery(e.target.value)}
+                    placeholder="Evento, lugar o barrio"
+                    className="min-h-[48px] w-full rounded-[4px] border border-carbon/35 bg-pampa pl-10 pr-3 text-base text-carbon placeholder:text-carbon/45 focus:border-chicago focus:outline-none"
+                  />
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setSheetOpen(true)}
+                  aria-haspopup="dialog"
+                  data-testid="agenda-filtros-btn"
+                  className="relative inline-flex min-h-[48px] shrink-0 items-center gap-2 rounded-[4px] border border-carbon px-3.5 text-sm font-semibold text-carbon hover:bg-carbon hover:text-pampa color-field"
+                >
+                  <SlidersHorizontal className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+                  Filtros
+                  {sheetFilterCount > 0 && (
+                    <span className="inline-flex h-5 min-w-[20px] items-center justify-center rounded-[4px] bg-chicago px-1 font-mono text-[11px] text-pampa">
+                      {sheetFilterCount}
+                    </span>
+                  )}
+                </button>
+              </div>
+
+              <div
+                className="-mx-[var(--gutter)] flex gap-2 overflow-x-auto px-[var(--gutter)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                role="group"
+                aria-label="Filtrar por categoría, fecha o entrada"
+              >
+                {['all', ...categoryOptions].map((cat) => {
+                  const active = categoryFilter === cat;
+                  return (
+                    <button
+                      key={cat}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => setCategoryFilter(cat)}
+                      className={chipButton(active)}
+                    >
+                      {cat === 'all' ? 'Todo' : cat}
+                    </button>
+                  );
+                })}
+                <span className="mx-0.5 my-2 w-px shrink-0 bg-carbon/25" aria-hidden="true" />
+                {weekendCount > 0 && (
+                  <button
+                    type="button"
+                    aria-pressed={weekendOnly}
+                    onClick={() => setWeekendOnly((value) => !value)}
+                    className={chipButton(weekendOnly)}
+                  >
+                    <CalendarDays className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                    Este finde
+                  </button>
+                )}
+                <button
+                  type="button"
+                  aria-pressed={freeOnly}
+                  onClick={() => setFreeOnly((value) => !value)}
+                  className={chipButton(freeOnly)}
+                >
+                  Gratis
+                </button>
+              </div>
+            </div>
+
+            <div className="space-y-4 pt-4">
+              {allEnded && (
+                <div className="border border-carbon/25 bg-pampa p-4 font-mono text-sm text-carbon/85" role="status">
+                  Mostrando el archivo de noviembre y diciembre de 2026 (las fechas programadas de este ciclo ya finalizaron).
+                </div>
+              )}
 
         <div className="flex items-center justify-between gap-3 font-mono text-sm text-carbon/75" aria-live="polite">
           <span>
@@ -738,7 +877,10 @@ export function AgendaExplorer({
             })}
           </div>
         )}
-      </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* Detalle del evento */}
       {openEntry && <EventDetail entry={openEntry} onClose={closeEvent} />}
@@ -849,6 +991,6 @@ export function AgendaExplorer({
           </div>
         </Overlay>
       )}
-    </div>
+    </>
   );
 }

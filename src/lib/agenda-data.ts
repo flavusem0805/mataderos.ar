@@ -49,6 +49,8 @@ export interface AgendaItem {
   relatedNotaSlug?: string;
   /** Foto verificada local (solo si corresponde fielmente al lugar). */
   photoId?: FotoId;
+  /** Destacado editorial para la portada de /agenda. */
+  featured?: boolean;
 }
 
 /**
@@ -282,7 +284,8 @@ export const AGENDA_ITEMS: AgendaItem[] = [
       url: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/feria-de-mataderos'
     },
     relatedNotaSlug: 'ultimos-domingos-de-la-feria-de-mataderos',
-    photoId: 'baile'
+    photoId: 'baile',
+    featured: true
   },
   {
     id: 'macedonio-2026-12-09',
@@ -379,7 +382,8 @@ export const AGENDA_ITEMS: AgendaItem[] = [
       url: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/feria-de-mataderos'
     },
     relatedNotaSlug: 'ultimos-domingos-de-la-feria-de-mataderos',
-    photoId: 'baile'
+    photoId: 'baile',
+    featured: true
   },
   {
     id: 'feria-mataderos-2026-12-20',
@@ -404,7 +408,8 @@ export const AGENDA_ITEMS: AgendaItem[] = [
       url: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/feria-de-mataderos'
     },
     relatedNotaSlug: 'ultimos-domingos-de-la-feria-de-mataderos',
-    photoId: 'baile'
+    photoId: 'baile',
+    featured: true
   },
   // Nuevas fechas verificadas en Mataderos (noviembre–diciembre 2026). El orden cronológico lo resuelven TopRail, AgendaStrip y AgendaExplorer según startsAt.
   {
@@ -547,7 +552,8 @@ export const AGENDA_ITEMS: AgendaItem[] = [
       label: 'Alternativa Teatral',
       url: 'https://www.alternativateatral.com/obra97759-antes-de-entrar-dejen-salir'
     },
-    relatedNotaSlug: 'teatro-en-mataderos-este-mes'
+    relatedNotaSlug: 'teatro-en-mataderos-este-mes',
+    featured: true
   },
   {
     id: 'alfredo-silva-glorias-2026-12-05',
@@ -570,7 +576,8 @@ export const AGENDA_ITEMS: AgendaItem[] = [
     source: {
       label: 'Vive Click',
       url: 'https://vive.click/alfredo-silva-se-prepara-para-conquistar-la-costa-atlantica-con-una-nueva-propuesta-de-humor-y-revelo-los-detalles-de-su-espectaculo/'
-    }
+    },
+    featured: true
   },
   {
     id: 'manualistas-alberdi-2026-12-06',
@@ -1159,7 +1166,8 @@ export const AGENDA_ITEMS: AgendaItem[] = [
       label: 'Instagram del club',
       url: 'https://www.instagram.com/p/DgV2k0vvpJM/'
     },
-    photoId: 'lamadridFantasia'
+    photoId: 'lamadridFantasia',
+    featured: true
   },
   {
     id: 'vantage-hugo-bistolfi-2026-12-19',
@@ -1182,7 +1190,8 @@ export const AGENDA_ITEMS: AgendaItem[] = [
     source: {
       label: 'Passline',
       url: 'https://www.passline.com/eventos/hugo-bistolfi-vantage'
-    }
+    },
+    featured: true
   },
   {
     id: 'vantage-fuerza-stereo-2026-12-26',
@@ -1305,7 +1314,8 @@ export const AGENDA_ITEMS: AgendaItem[] = [
     source: {
       label: 'Deportes (GCBA)',
       url: 'https://buenosaires.gob.ar/jefatura-de-gabinete/deportes/polideportivo-dorrego'
-    }
+    },
+    featured: true
   }
 ];
 

@@ -217,6 +217,35 @@ body {
   scroll-snap-align: start;
 }
 
+.agenda-hero-ambient {
+  animation: agenda-ambient 20s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes agenda-ambient {
+  from {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.06) translate3d(0, -1%, 0);
+  }
+}
+
+.agenda-card-reveal {
+  animation: agenda-card-in 480ms cubic-bezier(0.16, 1, 0.3, 1) var(--stagger, 0ms) both;
+}
+
+@keyframes agenda-card-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -235,9 +264,16 @@ body {
     min-height: 70vh;
   }
 
-  .hero-title {
+  .hero-title,
+  .agenda-card-reveal {
     opacity: 1 !important;
     animation: none !important;
+    transform: none !important;
+  }
+
+  .agenda-hero-ambient {
+    animation: none !important;
+    transform: none !important;
   }
 
   .snap-row {

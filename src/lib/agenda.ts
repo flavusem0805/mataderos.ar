@@ -152,6 +152,41 @@ export function agendaStatus(item: DatedAgendaWindow, now: number): AgendaStatus
   return 'past';
 }
 
+/**
+ * Ventana del fin de semana actual o próximo (viernes 00:00 a domingo 23:59:59)
+ * en hora de Buenos Aires (ART, UTC-3).
+ */
+export function baWeekendWindow(now: number): { startTs: number; endTs: number } {
+  const shifted = new Date(now - BA_SHIFT_MS);
+  const weekday = shifted.getUTCDay(); // 0 dom, 1 lun ... 5 vie, 6 sab
+  const year = shifted.getUTCFullYear();
+  const month = shifted.getUTCMonth();
+  const day = shifted.getUTCDate();
+
+  let startDelta: number;
+  let endDelta: number;
+  if (weekday === 0) {
+    // Domingo: hoy hasta fin de domingo
+    startDelta = 0;
+    endDelta = 0;
+  } else if (weekday === 5 || weekday === 6) {
+    // Viernes o sábado: desde hoy hasta el domingo
+    startDelta = 0;
+    endDelta = 7 - weekday;
+  } else {
+    // Lunes a jueves: próximo viernes a domingo
+    startDelta = 5 - weekday;
+    endDelta = 7 - weekday;
+  }
+
+  const startWall = Date.UTC(year, month, day + startDelta, 0, 0, 0, 0);
+  const endWall = Date.UTC(year, month, day + endDelta, 23, 59, 59, 999);
+  return {
+    startTs: startWall + BA_SHIFT_MS,
+    endTs: endWall + BA_SHIFT_MS
+  };
+}
+
 function escapeIcsText(value: string): string {
   return value
     .replace(/\\/g, '\\\\')

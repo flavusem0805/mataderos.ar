@@ -366,17 +366,6 @@ export function NotasPortada({
           </div>
         </div>
       </section>
-
-      <div className="editorial-container">
-        <p className="font-mono text-base">
-          <Link
-            href="/notas/creditos"
-            className="inline-flex min-h-[48px] items-center text-carbon/80 underline decoration-carbon/30 underline-offset-4"
-          >
-            Fotos y licencias
-          </Link>
-        </p>
-      </div>
     </>
   );
 }

@@ -1841,6 +1841,13 @@ function SiteFooter() {
             </FooterColumn>
             <FooterColumn title="Contacto" panelId="footer-contacto">
               <div className="flex flex-col">
+                <Link
+                  href="/redaccion"
+                  className="inline-flex min-h-[48px] items-center gap-2 hover:underline hover:underline-offset-4"
+                >
+                  Enviar dato o evento
+                  <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+                </Link>
                 <a
                   href={whatsappUrl('Hola, te escribo desde Mataderos.ar')}
                   target="_blank"

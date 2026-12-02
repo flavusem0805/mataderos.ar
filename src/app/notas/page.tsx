@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { NotaFrame } from '@/components/notas/NotaFrame';
+import { RedaccionAbiertaBand } from '@/components/RedaccionAbiertaBand';
 import {
   NotasPortada,
   type FiltroItem,
@@ -132,6 +134,17 @@ export default function NotasIndexPage() {
     <NotaFrame>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(json) }} />
       <NotasPortada notas={cards} guias={guias} filtros={FILTROS} />
+      <RedaccionAbiertaBand id="enviar-dato" variant="notas" />
+      <div className="editorial-container bg-pampa">
+        <p className="font-mono text-base">
+          <Link
+            href="/notas/creditos"
+            className="inline-flex min-h-[48px] items-center text-carbon/80 underline decoration-carbon/30 underline-offset-4"
+          >
+            Fotos y licencias
+          </Link>
+        </p>
+      </div>
     </NotaFrame>
   );
 }

@@ -713,9 +713,17 @@ export function AgendaExplorer({
                 {inProgressCount > 0 ? 'Hoy y próximos días' : 'Próximas fechas'}
               </h2>
             </div>
-            <p className="font-mono text-xs uppercase tracking-wider text-carbon/70">
-              {activeCount} {activeCount === 1 ? 'actividad vigente' : 'actividades vigentes'}
-            </p>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-xs uppercase tracking-wider text-carbon/70">
+              <span>
+                {activeCount} {activeCount === 1 ? 'actividad vigente' : 'actividades vigentes'}
+              </span>
+              <a
+                href="#enviar-evento"
+                className="inline-flex min-h-[44px] items-center font-semibold text-chicago underline underline-offset-4 hover:text-chicago-dark"
+              >
+                ¿Falta un evento? Envialo
+              </a>
+            </div>
           </div>
 
           <div style={{ '--agenda-top': `${SITE_HEADER_PX + toolbarH}px` } as CSSProperties}>

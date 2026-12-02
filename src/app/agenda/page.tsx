@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { NotaFrame } from '@/components/notas/NotaFrame';
 import { AgendaExplorer } from '@/components/agenda/AgendaExplorer';
+import { RedaccionAbiertaBand } from '@/components/RedaccionAbiertaBand';
 import { portalUrl } from '@/lib/contact';
 import { fetchAgendaItems } from '@/lib/supabase';
 
@@ -43,6 +44,7 @@ export default async function AgendaPage() {
   return (
     <NotaFrame>
       <AgendaExplorer items={items} serverNow={serverNow} />
+      <RedaccionAbiertaBand id="enviar-evento" variant="agenda" />
     </NotaFrame>
   );
 }

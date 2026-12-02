@@ -4,6 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { NotaFrame, RichText } from '@/components/notas/NotaFrame';
+import { RedaccionAbiertaBand } from '@/components/RedaccionAbiertaBand';
 
 const ElPlataInstagram = dynamic(() =>
   import('@/components/notas/ElPlataInstagram').then((mod) => mod.ElPlataInstagram)
@@ -331,6 +332,8 @@ export default async function NotaPage({ params }: NotaPageProps) {
             ))}
           </ul>
         </section>
+
+        <RedaccionAbiertaBand variant="notas" compact contextTitle={nota.title} />
       </article>
     </NotaFrame>
   );

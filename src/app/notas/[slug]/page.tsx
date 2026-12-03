@@ -207,6 +207,52 @@ export default async function NotaPage({ params }: NotaPageProps) {
 
         <div className="mt-8 max-w-[68ch] text-lg leading-relaxed sm:text-xl">
           {nota.blocks.map((block, index) => {
+            if (block.kind === 'flyers' && block.flyers?.length) {
+              return (
+                <section key={index} aria-label="Flyers de artistas invitados" className="my-8">
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    {block.flyers.map((flyer) => (
+                      <figure key={flyer.src} className="overflow-hidden border border-carbon/20 bg-pampa-surface">
+                        <div className="relative aspect-[3/4] w-full bg-chicago-dark">
+                          <Image
+                            src={flyer.src}
+                            alt={flyer.alt}
+                            fill
+                            sizes="(max-width: 640px) 100vw, 340px"
+                            className="object-cover"
+                          />
+                        </div>
+                        <figcaption className="border-t border-carbon/15 px-3 py-2 font-mono text-xs text-carbon/85">
+                          <span className="block font-semibold text-chicago">{flyer.title}</span>
+                          <span className="text-carbon/70">{flyer.kicker}</span>
+                        </figcaption>
+                      </figure>
+                    ))}
+                  </div>
+                  <p className="mt-3 border-l-2 border-chicago bg-pampa-surface px-3.5 py-2.5 font-mono text-xs leading-relaxed text-carbon/85">
+                    {block.text}{' '}
+                    <a
+                      href={block.flyers[0].sourceUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-semibold text-chicago underline underline-offset-4"
+                    >
+                      Publicación original
+                    </a>
+                    {' · '}
+                    <a
+                      href={block.flyers[0].pageUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-semibold text-chicago underline underline-offset-4"
+                    >
+                      Facebook oficial de la Feria de Mataderos
+                    </a>
+                    .
+                  </p>
+                </section>
+              );
+            }
             if (block.kind === 'figure' && block.image) {
               const foto = FOTOS[block.image];
               return (

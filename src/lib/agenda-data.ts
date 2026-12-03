@@ -1,3 +1,4 @@
+import { FERIA_2026_12_06_FLYERS, type AgendaFlyer } from './flyers';
 import type { FotoId } from './notas/media';
 
 export type EventBarrio = 'Mataderos' | 'Liniers' | 'Parque Avellaneda';
@@ -44,11 +45,18 @@ export interface AgendaItem {
   isFree: boolean;
   /** Etiqueta corta destacada en la ficha. */
   highlightTag: string;
+  /** Enlace directo opcional (ej. formulario de inscripción o reinscripción). */
+  actionLink?: {
+    label: string;
+    url: string;
+  };
   source?: AgendaSource;
   /** Slug de nota relacionada en /notas/[slug]. */
   relatedNotaSlug?: string;
   /** Foto verificada local (solo si corresponde fielmente al lugar). */
   photoId?: FotoId;
+  /** Colección opcional de flyers editados con la grilla del evento. */
+  flyers?: AgendaFlyer[];
   /** Destacado editorial para la portada de /agenda. */
   featured?: boolean;
 }
@@ -265,9 +273,9 @@ export const AGENDA_ITEMS: AgendaItem[] = [
     id: 'feria-mataderos-2026-12-06',
     venueId: 'feria',
     venueName: 'Feria de Mataderos',
-    title: 'Feria de Artesanías y Tradiciones Populares',
+    title: 'Feria de Mataderos · Artistas invitados del domingo 6/12',
     description:
-      'Primer domingo de diciembre frente a La Recova y El Resero: artesanías, comidas regionales, escenario folklórico y corrida de sortija. Entrada libre; se suspende por lluvia.',
+      'Primer domingo de diciembre frente a La Recova y El Resero (11 a 19 hs) con artesanías, comidas regionales y talleres gratuitos de danzas folklóricas, guitarra, telar y sikus. Artistas invitados: Las Nuevas Voces, Luz Pedrosa, Orquesta El Tambo, Luciano Trulenque, Sangre Salamanquera, Compañía Danzares Buenos Aires y Semillas Pampeanas. Colectivos: 55, 63, 80, 92, 97, 103, 117, 126, 145, 155, 180 y 185. Entrada libre; se suspende por lluvia. Agradecemos a la Feria de Mataderos por la difusión de la grilla en su Facebook oficial.',
     category: 'Feria',
     barrio: 'Mataderos',
     ambito: 'Mataderos',
@@ -275,16 +283,21 @@ export const AGENDA_ITEMS: AgendaItem[] = [
     mapsQuery: 'Feria de Mataderos, Av. Lisandro de la Torre y Av. de los Corrales, CABA, Argentina',
     startsAt: '2026-12-06T11:00:00-03:00',
     endsAt: '2026-12-06T19:00:00-03:00',
-    timeLabel: '11:00 a 18:00 / 19:00 hs',
+    timeLabel: '11:00 a 19:00 hs',
     priceLabel: 'Entrada libre · Se suspende por lluvia',
     isFree: true,
-    highlightTag: 'Temporada 2026',
-    source: {
-      label: 'Turismo BA',
-      url: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/feria-de-mataderos'
+    highlightTag: 'Destacado del finde · 7 artistas invitados',
+    actionLink: {
+      label: 'Facebook oficial · Feria de Mataderos',
+      url: 'https://www.facebook.com/share/1EydZpX7Vh/'
     },
-    relatedNotaSlug: 'ultimos-domingos-de-la-feria-de-mataderos',
+    source: {
+      label: 'Grilla 6/12 en Facebook · Feria de Mataderos',
+      url: 'https://www.facebook.com/share/p/1EC9uVezaC/'
+    },
+    relatedNotaSlug: 'feria-de-mataderos-domingo-6-diciembre-2026',
     photoId: 'baile',
+    flyers: FERIA_2026_12_06_FLYERS,
     featured: true
   },
   {
@@ -894,7 +907,7 @@ export const AGENDA_ITEMS: AgendaItem[] = [
     venueName: 'Escuela de Música N° 6 (D.E. 13)',
     title: 'Inscripción 2027 a la Escuela de Música gratuita de Mataderos',
     description:
-      'Inscripción presencial al ciclo lectivo 2027 para chicos y chicas de 7 a 12/13 años en la Escuela de Música de Gestión Estatal de Mataderos (funciona en el edificio de la Escuela N° 3, turno vespertino a contraturno). Se enseñan instrumentos (piano, guitarra, violín, vientos, bandoneón, percusión), canto coral, orquesta y danzas folklóricas. Consultas previas al 4641-0679.',
+      'Inscripción presencial al ciclo lectivo 2027 para chicos y chicas de 7 años (cumplidos al 30/6/2027) a 13 años en la Escuela de Música de Gestión Estatal de Mataderos (funciona en el edificio de la Escuela N° 3, turno vespertino a contraturno). Se enseñan instrumentos (piano, guitarra, violín, vientos, bandoneón, percusión), canto coral, orquesta y danzas folklóricas. Para alumnos regulares 2026, la reinscripción 2027 se realiza mediante el formulario online publicado por la escuela. Consultas: 4641-0679.',
     category: 'Cultura',
     barrio: 'Mataderos',
     ambito: 'Mataderos',
@@ -905,12 +918,16 @@ export const AGENDA_ITEMS: AgendaItem[] = [
     isMultiDay: true,
     dateBadge: '1 al 11 dic',
     timeLabel: 'Lunes a viernes de 17:00 a 19:00 hs (del 1 al 11/12)',
-    priceLabel: 'Gratuita · Inscripción presencial (GCBA)',
+    priceLabel: 'Gratuita · Presencial (nuevos) / Online (regulares)',
     isFree: true,
     highlightTag: 'Educación musical · 7 a 13 años',
+    actionLink: {
+      label: 'Formulario reinscripción 2027 (regulares)',
+      url: 'https://forms.gle/mp4JKp66nQie2fNz6'
+    },
     source: {
-      label: 'Escuelas de Música · GCBA',
-      url: 'https://buenosaires.gob.ar/gcaba_historico/educacion/estudiantes/sistema-educativo/escuelas-de-musica/sedes'
+      label: 'Blog oficial · Escuela de Música N° 6',
+      url: 'https://escuelademusica6de13.blogspot.com/2026/12/inscripcion-2027-alumnos-regulares-2026.html?m=1'
     },
     photoId: 'escuelaMusica6'
   },

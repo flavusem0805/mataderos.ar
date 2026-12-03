@@ -741,9 +741,21 @@ function AgendaStrip({ agendaItems, serverNow }: { agendaItems: AgendaItem[]; se
 
   if (quickList.length === 0) return null;
 
+  const weekendSpotlight =
+    quickList.find(
+      (item) =>
+        item.featured &&
+        item.category === 'Feria' &&
+        agendaTimestamps(item).startTs - now <= 4 * 24 * 60 * 60 * 1000
+    ) ??
+    quickList.find(
+      (item) => item.featured && agendaTimestamps(item).startTs - now <= 4 * 24 * 60 * 60 * 1000
+    ) ??
+    quickList[0];
+
   const featuredItem =
     (selectedItemId ? quickList.find((item) => item.id === selectedItemId) : undefined) ??
-    quickList[0];
+    weekendSpotlight;
   const featuredStatus = agendaStatus(featuredItem, now);
   const featuredStartTs = agendaTimestamps(featuredItem).startTs;
   const featuredPhoto = resolveAgendaPhoto(featuredItem);
@@ -921,6 +933,17 @@ function AgendaStrip({ agendaItems, serverNow }: { agendaItems: AgendaItem[]; se
                       Cómo llegar
                       <ArrowUpRight className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
                     </a>
+                    {featuredItem.actionLink && (
+                      <a
+                        href={featuredItem.actionLink.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-[4px] border border-chicago bg-chicago/10 px-3.5 text-sm font-semibold text-chicago hover:bg-chicago hover:text-pampa color-field"
+                      >
+                        <ExternalLink className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
+                        {featuredItem.actionLink.label}
+                      </a>
+                    )}
                     {featuredItem.source && (
                       <a
                         href={featuredItem.source.url}
@@ -1167,6 +1190,17 @@ function AgendaStrip({ agendaItems, serverNow }: { agendaItems: AgendaItem[]; se
                       Cómo llegar
                       <ArrowUpRight className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
                     </a>
+                    {featuredItem.actionLink && (
+                      <a
+                        href={featuredItem.actionLink.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[4px] border border-chicago bg-chicago/10 px-3.5 text-sm font-semibold text-chicago hover:bg-chicago hover:text-pampa color-field"
+                      >
+                        <ExternalLink className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
+                        {featuredItem.actionLink.label}
+                      </a>
+                    )}
                     {featuredItem.source && (
                       <a
                         href={featuredItem.source.url}
@@ -1365,6 +1399,17 @@ function AgendaStrip({ agendaItems, serverNow }: { agendaItems: AgendaItem[]; se
                       Cómo llegar
                       <ArrowUpRight className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
                     </a>
+                    {item.actionLink && (
+                      <a
+                        href={item.actionLink.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[4px] border border-chicago bg-chicago/10 px-4 text-sm font-semibold text-chicago hover:bg-chicago hover:text-pampa color-field"
+                      >
+                        <ExternalLink className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
+                        {item.actionLink.label}
+                      </a>
+                    )}
                     {item.source && (
                       <a
                         href={item.source.url}

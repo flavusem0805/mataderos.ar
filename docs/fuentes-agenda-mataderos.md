@@ -2,7 +2,7 @@
 
 Catálogo operativo de fuentes de datos consultables de manera periódica para mantener y ampliar `/agenda` ([`AGENDA_ITEMS`](../src/lib/agenda-data.ts)) más allá de la portada general de `buenosaires.gob.ar`. Está organizado por tipo de fuente e incluye reglas geográficas y editoriales para no mezclar Mataderos con otros barrios de la Comuna 9.
 
-> Última revisión: **1 de diciembre de 2026**. Sumá nuevas fuentes o sedes acá mismo mediante PR cuando aparezcan espacios culturales, clubes o ferias verificables en el barrio.
+> Última revisión: **3 de diciembre de 2026**. Sumá nuevas fuentes o sedes acá mismo mediante PR cuando aparezcan espacios culturales, clubes o ferias verificables en el barrio.
 
 ---
 
@@ -72,14 +72,14 @@ Para validar horarios finos, suspensiones por lluvia o funciones de último mome
 | Espacio / Institución | Dirección / Canal | Notas operativas |
 | --- | --- | --- |
 | **Cine Teatro El Plata** | Av. Juan B. Alberdi 5765 · IG `@cineteatroelplata` | Ver nota técnica en [`el-plata-instagram.ts`](../src/lib/el-plata-instagram.ts): Instagram redirige a login en scraping automatizado; chequear manualmente o cruzar con CTBA/Linda BA. |
-| **Feria de Mataderos** | Av. Lisandro de la Torre y Av. de los Corrales · IG `@feriademataderos` · `feriademataderos_mc@buenosaires.gob.ar` | Publica la grilla artística de cada domingo y avisos de suspensión por lluvia el mismo fin de semana. |
+| **Feria de Mataderos** | Av. Lisandro de la Torre y Av. de los Corrales · IG `@feriademataderos` · FB [facebook.com/feriademataderos](https://www.facebook.com/feriademataderos) ([share](https://www.facebook.com/share/1EydZpX7Vh/)) · `feriademataderos_mc@buenosaires.gob.ar` | Publica la grilla artística de cada domingo, flyers y avisos de suspensión por lluvia el mismo fin de semana. *Nota técnica:* Facebook redirige a login en lectura automatizada; revisar manualmente con sesión iniciada. |
 | **Centro Comercial Alberdi** | Av. Juan B. Alberdi (sede) · IG `@centrocomercialalberdi` | Impulsa *Sale Mataderos*, *La Oferta Imposible*, Semana de la Tradición y movidas comerciales navideñas en Alberdi, De los Corrales y Directorio. |
 | **El Bar del Glorias (Club Glorias Argentinas)** | Andalgalá 1982 | Bar notable con cenas show de humor, tributos y bailes. Cruzar vía Pogo, Passline y prensa del espectáculo. |
 | **VANTAGE Resto Bar** | Av. Emilio Castro 7614 (Barrio Naón, vereda par = Mataderos) | Escenario de música en vivo (rock, tributos, fiestas y muestras de canto) con programación semanal vía Passline (*La Boheme Live* y *27 Records Shows*) y Pogo. |
 | **Cultural de la República** | Av. Larrazábal 1346 · IG `@culturaldelarepublicateatro` · Tel. `11 3188-4661` | Sala independiente de 80 butacas; agenda principalmente en Alternativa Teatral e Instagram. |
 | **Vecchia República** | Av. Larrazábal 1251 · Tel. `11 3803-0972` | Bar cultural y archivo barrial; participa en Noche de los Museos, Semana del Patrimonio y ciclos de tango/milonga. |
 | **C.C. Macedonio Fernández** | Martiniano Leguizamón 1470 · IG `@ccmacedonio` · `ccmacedonio@gmail.com` · Tel. `4687-0063` | Centro cultural del PCB en Mataderos; talleres gratuitos de marzo a noviembre y muestras abiertas en dic. |
-| **Escuela de Música N° 6 (D.E. 13)** | Av. Larrazábal 1556 (edificio Escuela N° 3) · Tel. `4641-0679` | Educación musical gratuita GCBA (turno vespertino, 7 a 13 años); inscripción presencial anual en diciembre. |
+| **Escuela de Música N° 6 (D.E. 13)** | Av. Larrazábal 1556 (edificio Escuela N° 3) · [escuelademusica6de13.blogspot.com](https://escuelademusica6de13.blogspot.com/) · Tel. `4641-0679` | Educación musical gratuita GCBA (turno vespertino, 7 a 13 años); inscripción presencial para ingresantes en diciembre y reinscripción online por formulario en el blog oficial para alumnos regulares. |
 | **CeSAC N° 4 · Plaza Salaberry** | Pilar y Av. Juan B. Alberdi | Centro de salud barrial con jornadas de testeo rápido de VIH/sífilis, vacunación y prevención en Plaza Salaberry. |
 | **Foro de la Memoria de Mataderos** | `foromataderos@gmail.com` | Organiza recorridos por el Casco Histórico, aniversario del barrio (abril) y festejos del Día de la Tradición. |
 | **Museo Criollo de los Corrales** | Av. de los Corrales 6436 · Tel. `4687-1949` | Horario habitual lun a vie y domingos frente a la Feria; consultar por exposiciones temporarias y charlas. |

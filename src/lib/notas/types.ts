@@ -1,3 +1,4 @@
+import type { AgendaFlyer } from '../flyers';
 import type { Foto, FotoId } from './media';
 
 export type NotaTipo = 'pilar' | 'satelite' | 'actualidad';
@@ -14,10 +15,12 @@ export interface DatoUtil {
 }
 
 export interface Bloque {
-  kind: 'h2' | 'h3' | 'p' | 'figure';
+  kind: 'h2' | 'h3' | 'p' | 'figure' | 'flyers';
   text: string;
   /** Solo en kind figure: foto ya cargada en FOTOS. */
   image?: FotoId;
+  /** Solo en kind flyers: colección de flyers adaptados. */
+  flyers?: AgendaFlyer[];
 }
 
 export interface Nota {

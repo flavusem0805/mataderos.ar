@@ -1,6 +1,101 @@
+import { FERIA_2026_12_06_FLYERS } from '../../flyers';
 import type { Nota } from '../types';
 
 export const ACTUALIDAD: Nota[] = [
+  {
+    slug: 'feria-de-mataderos-domingo-6-diciembre-2026',
+    type: 'actualidad',
+    pillarSlug: 'feria-de-mataderos',
+    title: 'Feria de Mataderos este domingo 6/12: artistas invitados, talleres y cómo llegar',
+    description:
+      'Programación del domingo 6 de diciembre de 2026 en la Feria de Mataderos (11 a 19 hs): Las Nuevas Voces, Luz Pedrosa, Orquesta El Tambo, Luciano Trulenque, Sangre Salamanquera, Compañía Danzares Buenos Aires y Semillas Pampeanas, con talleres gratuitos y paseo de artesanías.',
+    dek: 'El primer domingo de diciembre llega con siete propuestas artísticas confirmadas en el escenario de Lisandro de la Torre y Av. de los Corrales, talleres gratuitos, comidas regionales y entrada libre.',
+    category: 'Feria',
+    publishedAt: '2026-12-03',
+    image: 'baile',
+    datos: {
+      title: 'Domingo 6/12 en la Feria de Mataderos',
+      rows: [
+        {
+          label: 'Horario y lugar',
+          value: 'Domingo 6 de diciembre, de 11 a 19 hs · Av. Lisandro de la Torre y Av. de los Corrales (se suspende por lluvia)'
+        },
+        {
+          label: 'Artistas invitados',
+          value:
+            'Las Nuevas Voces · Luz Pedrosa · Orquesta El Tambo · Luciano Trulenque · Sangre Salamanquera · Compañía Danzares Buenos Aires · Semillas Pampeanas'
+        },
+        {
+          label: 'Talleres gratuitos',
+          value: 'Danzas folklóricas, guitarra, telar y sikus, junto al paseo de artesanías y comidas regionales'
+        },
+        {
+          label: 'Colectivos',
+          value: 'Líneas 55, 63, 80, 92, 97, 103, 117, 126, 145, 155, 180 y 185'
+        },
+        {
+          label: 'Acceso en auto',
+          value: 'Por Av. Independencia / Av. Alberdi hasta Lisandro de la Torre y Tandil, o Au. 25 de Mayo bajada Escalada hasta Av. Eva Perón y Lisandro de la Torre hasta Garzón'
+        }
+      ]
+    },
+    fuentes: [
+      {
+        title: 'Grilla del domingo 6 de diciembre — Feria de Mataderos',
+        url: 'https://www.facebook.com/share/p/1EC9uVezaC/',
+        publisher: 'Facebook oficial de la Feria de Mataderos'
+      },
+      {
+        title: 'Página oficial en Facebook — Feria de Mataderos',
+        url: 'https://www.facebook.com/share/1EydZpX7Vh/',
+        publisher: 'Feria de Mataderos (40 años · 1986–2026)'
+      },
+      {
+        title: 'Feria de Mataderos',
+        url: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/feria-de-mataderos',
+        publisher: 'Turismo de la Ciudad de Buenos Aires'
+      }
+    ],
+    blocks: [
+      {
+        kind: 'p',
+        text: 'Este domingo 6 de diciembre, de 11 a 19 horas, vuelve a armarse la [Feria de Mataderos](/notas/feria-de-mataderos) en Av. Lisandro de la Torre y Av. de los Corrales, frente a la antigua administración y la plazoleta de El Resero. Será una de las tres últimas jornadas de la temporada 2026 —junto con el 13 y el cierre del 20 de diciembre, repasadas en [los últimos domingos de la Feria](/notas/ultimos-domingos-de-la-feria-de-mataderos)—, con entrada libre y suspensión en caso de lluvia.'
+      },
+      {
+        kind: 'h2',
+        text: 'Los artistas invitados del domingo 6 de diciembre'
+      },
+      {
+        kind: 'p',
+        text: 'Según la programación difundida por la propia organización en su [página oficial de Facebook](https://www.facebook.com/share/1EydZpX7Vh/), la grilla artística del domingo reúne siete nombres en el escenario popular: Las Nuevas Voces, Luz Pedrosa, Orquesta El Tambo, Luciano Trulenque, Sangre Salamanquera, Compañía Danzares Buenos Aires y Semillas Pampeanas.'
+      },
+      {
+        kind: 'flyers',
+        text: 'Flyers editados en consonancia con la paleta editorial de Mataderos.ar a partir de las piezas oficiales difundidas por la Feria de Mataderos. Agradecemos especialmente a la Feria por compartir semanalmente su programación y material visual en Facebook:',
+        flyers: FERIA_2026_12_06_FLYERS
+      },
+      {
+        kind: 'h2',
+        text: 'Talleres gratuitos, artesanías y comidas regionales'
+      },
+      {
+        kind: 'p',
+        text: 'Además de la música y las danzas folklóricas en vivo, el paseo reúne cientos de puestos de artesanías y productos regionales de todo el país, patio gastronómico con empanadas, locro y carne al asador —detallado en [qué comer en la Feria de Mataderos](/notas/que-comer-en-la-feria-de-mataderos)— y los talleres gratuitos de danzas folklóricas, guitarra, telar y sikus que forman parte de la propuesta abierta de los 40 años de la Feria (1986–2026).'
+      },
+      {
+        kind: 'h2',
+        text: 'Cómo llegar en colectivo o en auto'
+      },
+      {
+        kind: 'p',
+        text: 'La organización recuerda las líneas de colectivo que acercan hasta el casco histórico del barrio: 55, 63, 80, 92, 97, 103, 117, 126, 145, 155, 180 y 185. Quienes vayan en auto desde el centro pueden tomar Av. 9 de Julio hacia el sur, seguir por Av. Independencia —que al cruzar Av. La Plata pasa a llamarse Av. Juan B. Alberdi— y continuar hasta Av. Lisandro de la Torre y Tandil; otra alternativa es ir por Av. Rivadavia hasta Av. La Plata, subir a la Autopista 25 de Mayo, bajar en Escalada, seguir hasta Av. Eva Perón y avanzar hasta Av. Lisandro de la Torre y Garzón.'
+      },
+      {
+        kind: 'p',
+        text: 'Toda la cita ya está destacada en la [agenda del barrio](/agenda) para guardarla en el calendario (.ics) o abrir la ubicación directa en el mapa. Agradecemos una vez más a la [Feria de Mataderos en Facebook](https://www.facebook.com/share/p/1EC9uVezaC/) por la difusión de la grilla completa del fin de semana.'
+      }
+    ]
+  },
   {
     slug: 'que-hacer-este-finde-en-mataderos-noviembre-2026',
     type: 'actualidad',

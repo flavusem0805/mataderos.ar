@@ -372,6 +372,46 @@ function EventDetail({ entry, onClose }: { entry: ResolvedAgendaItem; onClose: (
           {item.highlightTag}
         </p>
 
+        {item.flyers && item.flyers.length > 0 && (
+          <div className="mt-4 border-t border-carbon/15 pt-4">
+            <p className="font-mono text-xs font-semibold uppercase tracking-wider text-chicago">
+              Flyers del fin de semana ({item.flyers.length})
+            </p>
+            <div className="mt-2.5 grid grid-cols-2 gap-2.5">
+              {item.flyers.map((flyer) => (
+                <figure key={flyer.src} className="overflow-hidden border border-carbon/20 bg-pampa-surface">
+                  <div className="relative aspect-[3/4] w-full bg-chicago-dark">
+                    <Image
+                      src={flyer.src}
+                      alt={flyer.alt}
+                      fill
+                      sizes="(max-width: 640px) 44vw, 270px"
+                      quality={75}
+                      className="object-cover"
+                    />
+                  </div>
+                  <figcaption className="border-t border-carbon/15 px-2 py-1.5 font-mono text-[11px] leading-tight text-carbon/85">
+                    <span className="block truncate font-semibold text-chicago">{flyer.title}</span>
+                    <span className="block truncate text-carbon/65">{flyer.kicker}</span>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+            <p className="mt-2.5 font-mono text-[11px] leading-relaxed text-carbon/75">
+              Flyers adaptados a la paleta de Mataderos.ar a partir del material difundido por la{' '}
+              <a
+                href={item.flyers[0].pageUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-chicago underline underline-offset-2"
+              >
+                Feria de Mataderos en Facebook
+              </a>
+              . ¡Gracias por compartir la programación!
+            </p>
+          </div>
+        )}
+
         {item.source?.note && (
           <p className="mt-3 flex items-start gap-2 border-l-2 border-ladrillo bg-pampa-surface px-3 py-2 font-mono text-xs leading-relaxed text-carbon/85">
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-ladrillo" strokeWidth={1.75} aria-hidden="true" />
@@ -380,6 +420,17 @@ function EventDetail({ entry, onClose }: { entry: ResolvedAgendaItem; onClose: (
         )}
 
         <div className="mt-4 flex flex-col items-start gap-1 border-t border-carbon/15 pt-3 font-mono text-sm">
+          {item.actionLink && (
+            <a
+              href={item.actionLink.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[48px] items-center gap-2 font-semibold text-chicago underline underline-offset-4 hover:text-chicago-dark"
+            >
+              <ExternalLink className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
+              {item.actionLink.label}
+            </a>
+          )}
           {item.source && (
             <a
               href={item.source.url}

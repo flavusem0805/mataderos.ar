@@ -55,6 +55,15 @@ export interface AgendaItem {
   relatedNotaSlug?: string;
   /** Foto verificada local (solo si corresponde fielmente al lugar). */
   photoId?: FotoId;
+  /** Imagen personalizada opcional para tarjetas de agenda (ej. mosaico de artistas). */
+  coverImage?: {
+    src: string;
+    alt: string;
+    author: string;
+    license: string;
+    licenseUrl: string;
+    objectPosition?: string;
+  };
   /** Colección opcional de flyers editados con la grilla del evento. */
   flyers?: AgendaFlyer[];
   /** Destacado editorial para la portada de /agenda. */
@@ -297,6 +306,14 @@ export const AGENDA_ITEMS: AgendaItem[] = [
     },
     relatedNotaSlug: 'feria-de-mataderos-domingo-6-diciembre-2026',
     photoId: 'baile',
+    coverImage: {
+      src: '/flyers/feria-2026-12-06/mosaico-artistas-6-dic.jpg',
+      alt: 'Mosaico con los 7 artistas invitados y talleres gratuitos de la Feria de Mataderos para el domingo 6 de diciembre.',
+      author: 'Feria de Mataderos (Facebook oficial)',
+      license: 'Difusión oficial · Feria de Mataderos',
+      licenseUrl: 'https://www.facebook.com/share/p/1EC9uVezaC/',
+      objectPosition: '50% 50%'
+    },
     flyers: FERIA_2026_12_06_FLYERS,
     featured: true
   },

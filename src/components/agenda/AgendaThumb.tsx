@@ -3,6 +3,19 @@ import { AGENDA_SPOTS, type AgendaItem } from '@/lib/agenda-data';
 import { FOTOS, type Foto } from '@/lib/notas/media';
 
 export function resolveAgendaPhoto(item: AgendaItem): Foto | undefined {
+  if (item.coverImage) {
+    return {
+      src: item.coverImage.src,
+      alt: item.coverImage.alt,
+      author: item.coverImage.author,
+      taken: 'diciembre de 2026',
+      license: item.coverImage.license,
+      licenseUrl: item.coverImage.licenseUrl,
+      sourceUrl: item.coverImage.licenseUrl,
+      changes: 'Mosaico adaptado a la paleta editorial de Mataderos.ar.',
+      objectPosition: item.coverImage.objectPosition ?? '50% 50%'
+    };
+  }
   const spot = AGENDA_SPOTS.find((s) => s.match(item));
   const photoId = item.photoId ?? spot?.photoId;
   return photoId ? FOTOS[photoId] : undefined;

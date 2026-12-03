@@ -47,14 +47,18 @@ export function pickAgendaHighlights(resolvedAll: ShowcaseAgendaEntry[]): {
 
   const featuredPool = pool.filter((entry) => entry.item.featured);
 
-  // Para el protagonista del Hero preferimos un evento `featured` con foto icónica del barrio
-  // (por ej. Feria de Mataderos si está dentro de los próximos 10 días), o el primer `featured`.
+  const upcomingFeria = featuredPool.find(
+    (entry) =>
+      entry.item.category === 'Feria' &&
+      entry.startTs - pool[0].startTs <= 10 * 24 * 60 * 60 * 1000
+  );
+
+  // Dejamos la Feria destacada para el primer lugar de "Destacados por venir"
+  // y elegimos otro evento destacado para la tarjeta protagonista del Hero sin repetir sede.
   const lead =
-    featuredPool.find(
-      (entry) =>
-        entry.item.category === 'Feria' &&
-        entry.startTs - pool[0].startTs <= 10 * 24 * 60 * 60 * 1000
-    ) ??
+    (upcomingFeria
+      ? featuredPool.find((entry) => entry.item.venueId !== upcomingFeria.item.venueId)
+      : undefined) ??
     featuredPool[0] ??
     pool.find((entry) => !entry.item.isMultiDay) ??
     pool[0];
@@ -74,6 +78,7 @@ export function pickAgendaHighlights(resolvedAll: ShowcaseAgendaEntry[]): {
     }
   };
 
+  if (upcomingFeria) tryAdd([upcomingFeria], true);
   tryAdd(featuredPool, true);
   tryAdd(
     pool.filter((entry) => !entry.item.isMultiDay),

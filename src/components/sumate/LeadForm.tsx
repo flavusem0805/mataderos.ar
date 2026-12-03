@@ -3,18 +3,22 @@
 import { type FormEvent, useEffect, useId, useRef, useState } from 'react';
 import Link from 'next/link';
 import { AlertCircle, ArrowUpRight, Check } from 'lucide-react';
-import { SUMATE_LEAD_FORM_COPY } from '@/content/sumate';
+import {
+  SUMATE_LEAD_FORM_COPY,
+  SUMATE_PROFILE_ORDER,
+  SUMATE_PROFILES,
+  SUMATE_SPONSORS,
+  type SumateProfileKey
+} from '@/content/sumate';
 import { PORTAL_WHATSAPP_DISPLAY, whatsappUrl } from '@/lib/contact';
 import { validateSumateLead } from '@/lib/slugs';
-import { isSumatePlanId, SUMATE_PLANS, type SumatePlanId } from '@/lib/sumate-plans';
 import { trackSumateEvent } from '@/lib/sumate-analytics';
 
 interface LeadFormProps {
-  initialPlan?: SumatePlanId;
+  variant?: 'community' | 'sponsor';
+  initialProfile?: SumateProfileKey;
   heading?: string;
   subtitle?: string;
-  addressPlaceholder?: string;
-  categoryPlaceholder?: string;
 }
 
 interface SubmitOutcome {
@@ -22,20 +26,53 @@ interface SubmitOutcome {
   mode: 'db' | 'whatsapp_only';
 }
 
+const PROFILE_FORM_META: Record<
+  SumateProfileKey,
+  {
+    nameLabel: string;
+    namePlaceholder: string;
+    categoryPlaceholder: string;
+    locationLabel: string;
+    locationPlaceholder: string;
+  }
+> = {
+  emprendedor: {
+    nameLabel: 'Nombre de tu emprendimiento o proyecto',
+    namePlaceholder: 'Ej: Taller Naón o Cerámica del Barrio',
+    categoryPlaceholder: 'Ej: Pastelería, cerámica, indumentaria, plomería, clases',
+    locationLabel: 'Zona de Mataderos o entrega',
+    locationPlaceholder: 'Ej: Barrio Naón / Entregas en Comuna 9'
+  },
+  feriante: {
+    nameLabel: 'Nombre de tu puesto o marca',
+    namePlaceholder: 'Ej: Talabartería Los Corrales',
+    categoryPlaceholder: 'Ej: Cuero, artesanías, dulces regionales, mates, bijou',
+    locationLabel: 'Feria y sector',
+    locationPlaceholder: 'Ej: Feria de Mataderos · Pasillo central o La Recova'
+  },
+  comercio: {
+    nameLabel: 'Nombre del comercio',
+    namePlaceholder: 'Ej: Ferretería El Gaucho o Almacén Alberdi',
+    categoryPlaceholder: 'Ej: Veterinaria, cafetería, ferretería, librería',
+    locationLabel: 'Dirección y corredor',
+    locationPlaceholder: 'Ej: Av. Alberdi 6200 o Emilio Castro 7150'
+  }
+};
+
 export function LeadForm({
-  initialPlan,
+  variant = 'community',
+  initialProfile = 'emprendedor',
   heading = SUMATE_LEAD_FORM_COPY.title,
-  subtitle = SUMATE_LEAD_FORM_COPY.subtitle,
-  addressPlaceholder = 'Ej: Av. Alberdi 6200 o «Solo feria»',
-  categoryPlaceholder = 'Ej: Veterinaria, cafetería, ferretería, artesanías'
+  subtitle = SUMATE_LEAD_FORM_COPY.subtitle
 }: LeadFormProps) {
   const formId = useId();
+  const [profileType, setProfileType] = useState<SumateProfileKey>(initialProfile);
   const [businessName, setBusinessName] = useState('');
   const [category, setCategory] = useState('');
   const [addressOrFeria, setAddressOrFeria] = useState('');
   const [whatsapp, setWhatsapp] = useState('');
   const [goal, setGoal] = useState('');
-  const [planInteres, setPlanInteres] = useState<string>(initialPlan ?? '');
+  const [sponsorFormat, setSponsorFormat] = useState(SUMATE_SPONSORS.formats[0]?.title ?? '');
   const [acceptedTerms, setAcceptedTerms] = useState(false);
   const [websiteHoneypot, setWebsiteHoneypot] = useState('');
 
@@ -46,29 +83,43 @@ export function LeadForm({
   const startedRef = useRef(false);
 
   useEffect(() => {
-    const onSelectPlan = (event: Event) => {
-      const custom = event as CustomEvent<{ planId?: string }>;
-      if (isSumatePlanId(custom.detail?.planId)) {
-        setPlanInteres(custom.detail.planId);
+    setProfileType(initialProfile);
+  }, [initialProfile]);
+
+  useEffect(() => {
+    const onSelectProfile = (event: Event) => {
+      const custom = event as CustomEvent<{ profileKey?: SumateProfileKey }>;
+      const next = custom.detail?.profileKey;
+      if (next === 'emprendedor' || next === 'feriante' || next === 'comercio') {
+        setProfileType(next);
         setOutcome(null);
       }
     };
-    window.addEventListener('mataderos:select-plan', onSelectPlan);
-    return () => window.removeEventListener('mataderos:select-plan', onSelectPlan);
+    window.addEventListener('mataderos:select-profile', onSelectProfile);
+    return () => window.removeEventListener('mataderos:select-profile', onSelectProfile);
   }, []);
+
+  const isSponsor = variant === 'sponsor';
+  const meta = PROFILE_FORM_META[profileType];
 
   const markStarted = () => {
     if (startedRef.current) return;
     startedRef.current = true;
-    trackSumateEvent('sumate_form_start', { plan_interes: planInteres || undefined });
+    trackSumateEvent('sumate_form_start', {
+      plan_interes: isSponsor ? 'sponsor' : profileType
+    });
   };
 
   const fallbackWhatsappHref = whatsappUrl(
-    `Hola, quiero sumar mi comercio a Mataderos.ar.${
-      businessName.trim() ? ` Negocio: ${businessName.trim()}.` : ''
-    }${category.trim() ? ` Rubro: ${category.trim()}.` : ''}${
-      addressOrFeria.trim() ? ` Dirección: ${addressOrFeria.trim()}.` : ''
-    }`
+    isSponsor
+      ? `Hola, quiero consultar por pauta / sponsor en Mataderos.ar.${
+          businessName.trim() ? ` Marca/institución: ${businessName.trim()}.` : ''
+        }${sponsorFormat ? ` Formato de interés: ${sponsorFormat}.` : ''}`
+      : `Hola, quiero sumarme a la Primera Ronda de Mataderos.ar (${SUMATE_PROFILES[profileType].tabLabel}).${
+          businessName.trim() ? ` Proyecto: ${businessName.trim()}.` : ''
+        }${category.trim() ? ` Rubro: ${category.trim()}.` : ''}${
+          addressOrFeria.trim() ? ` Zona: ${addressOrFeria.trim()}.` : ''
+        }`
   );
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
@@ -76,12 +127,13 @@ export function LeadForm({
     setFormError(null);
 
     const check = validateSumateLead({
+      profileType: isSponsor ? undefined : profileType,
       businessName,
       category,
       addressOrFeria,
       whatsapp,
-      goal: goal || undefined,
-      planInteres: planInteres || undefined,
+      goal: isSponsor ? sponsorFormat : goal || undefined,
+      planInteres: isSponsor ? 'sponsor' : 'primera_ronda',
       acceptedTerms
     });
 
@@ -128,7 +180,9 @@ export function LeadForm({
         mode: data.mode === 'db' ? 'db' : 'whatsapp_only',
         whatsappHref: resolvedWaHref
       });
-      trackSumateEvent('sumate_form_submit', { plan_interes: planInteres || undefined });
+      trackSumateEvent('sumate_form_submit', {
+        plan_interes: isSponsor ? 'sponsor' : profileType
+      });
     } catch {
       setFormError('No pudimos conectar con el servidor en este momento.');
       trackSumateEvent('sumate_form_error', { reason: 'network_error' });
@@ -146,8 +200,8 @@ export function LeadForm({
       <div className="editorial-container">
         <div className="grid gap-8 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <p className="font-mono text-sm uppercase tracking-wider text-chicago">
-              {SUMATE_LEAD_FORM_COPY.eyebrow}
+            <p className="font-mono text-xs uppercase tracking-wider text-chicago sm:text-sm">
+              {isSponsor ? 'Consulta comercial' : SUMATE_LEAD_FORM_COPY.eyebrow}
             </p>
             <h2
               id={`${formId}-heading`}
@@ -155,14 +209,14 @@ export function LeadForm({
             >
               {heading}
             </h2>
-            <p className="mt-4 text-lg leading-relaxed text-carbon/85">{subtitle}</p>
+            <p className="mt-3.5 text-base leading-relaxed text-carbon/85 sm:text-lg">{subtitle}</p>
 
             <div className="mt-6 border border-carbon/20 bg-pampa p-5">
               <p className="font-mono text-xs uppercase tracking-wider text-chicago">
-                ¿Preferís escribir directo?
+                ¿Preferís mandar un audio o mensaje directo?
               </p>
               <p className="mt-2 text-base text-carbon/85">
-                Nuestro WhatsApp comercial ({PORTAL_WHATSAPP_DISPLAY}) responde en el día.
+                Nuestro WhatsApp del barrio ({PORTAL_WHATSAPP_DISPLAY}) responde en el día.
               </p>
               <a
                 href={fallbackWhatsappHref}
@@ -171,10 +225,10 @@ export function LeadForm({
                 onClick={() =>
                   trackSumateEvent('sumate_whatsapp_click', {
                     location: 'form',
-                    plan: planInteres || undefined
+                    plan: isSponsor ? 'sponsor' : profileType
                   })
                 }
-                className="mt-4 inline-flex min-h-[48px] items-center gap-2 rounded-[4px] border border-carbon bg-pampa-surface px-5 text-base font-semibold text-carbon hover:bg-carbon hover:text-pampa focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-chicago color-field"
+                className="mt-4 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[4px] border border-carbon bg-pampa-surface px-5 text-base font-semibold text-carbon hover:bg-carbon hover:text-pampa focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-chicago sm:w-auto color-field"
               >
                 <span>Abrir WhatsApp ahora</span>
                 <ArrowUpRight className="h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
@@ -182,20 +236,20 @@ export function LeadForm({
             </div>
           </div>
 
-          <div className="border border-carbon bg-pampa p-6 sm:p-8 lg:col-span-7">
+          <div className="border border-carbon bg-pampa p-5 sm:p-8 lg:col-span-7">
             {outcome ? (
               <div role="status" aria-live="polite" className="space-y-4">
                 <div className="inline-flex items-center gap-2 font-mono text-sm font-semibold uppercase text-chicago">
                   <Check className="h-5 w-5" strokeWidth={2} aria-hidden="true" />
-                  <span>Consulta registrada</span>
+                  <span>Solicitud lista</span>
                 </div>
                 <p className="font-serif text-2xl font-semibold text-carbon">
                   {SUMATE_LEAD_FORM_COPY.successPrefix}
                 </p>
                 <p className="text-base leading-relaxed text-carbon/85">
                   {outcome.mode === 'db'
-                    ? 'Guardamos tus datos para contactarte hoy. También podés abrir WhatsApp con el resumen precargado para acelerar la coordinación.'
-                    : 'Armamos el resumen con tus 4 datos. Tocá el botón para enviarlo por WhatsApp en un segundo.'}
+                    ? 'Guardamos tus datos para armar tu espacio en la Primera Ronda. Tocá el botón para mandarnos un hola por WhatsApp con el resumen precargado y enviarnos fotos si ya tenés.'
+                    : 'Armamos el resumen con tus datos. Tocá el botón para enviarlo por WhatsApp en un segundo.'}
                 </p>
                 <div className="flex flex-wrap gap-3 pt-2">
                   <a
@@ -205,10 +259,10 @@ export function LeadForm({
                     onClick={() =>
                       trackSumateEvent('sumate_whatsapp_click', {
                         location: 'form',
-                        plan: planInteres || undefined
+                        plan: isSponsor ? 'sponsor' : profileType
                       })
                     }
-                    className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[4px] bg-chicago px-6 text-base font-semibold text-pampa hover:bg-chicago-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-carbon color-field"
+                    className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[4px] bg-chicago px-6 text-base font-semibold text-pampa hover:bg-chicago-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-carbon sm:w-auto color-field"
                   >
                     <span>Enviar ahora por WhatsApp</span>
                     <ArrowUpRight className="h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
@@ -216,7 +270,7 @@ export function LeadForm({
                   <button
                     type="button"
                     onClick={() => setOutcome(null)}
-                    className="inline-flex min-h-[48px] items-center justify-center rounded-[4px] border border-carbon/35 bg-pampa-surface px-5 text-base font-semibold text-carbon hover:border-carbon focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-chicago"
+                    className="inline-flex min-h-[48px] w-full items-center justify-center rounded-[4px] border border-carbon/35 bg-pampa-surface px-5 text-base font-semibold text-carbon hover:border-carbon focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-chicago sm:w-auto"
                   >
                     Enviar otra consulta
                   </button>
@@ -224,7 +278,6 @@ export function LeadForm({
               </div>
             ) : (
               <form onSubmit={handleSubmit} noValidate className="space-y-5">
-                {/* Honeypot anti-spam oculto para lectores de pantalla y usuarios reales */}
                 <div className="hidden" aria-hidden="true">
                   <label htmlFor={`${formId}-website`}>Sitio web</label>
                   <input
@@ -238,28 +291,39 @@ export function LeadForm({
                   />
                 </div>
 
-                <div>
-                  <label
-                    htmlFor={`${formId}-plan`}
-                    className="block font-mono text-xs uppercase tracking-wider text-carbon/80"
-                  >
-                    Plan de interés (opcional)
-                  </label>
-                  <select
-                    id={`${formId}-plan`}
-                    value={planInteres}
-                    onFocus={markStarted}
-                    onChange={(event) => setPlanInteres(event.target.value)}
-                    className="mt-1.5 min-h-[48px] w-full rounded-[4px] border border-carbon/40 bg-pampa-surface px-4 text-base text-carbon focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-chicago"
-                  >
-                    <option value="">Todavía no elegí · Quiero asesoramiento</option>
-                    {SUMATE_PLANS.map((plan) => (
-                      <option key={plan.id} value={plan.id}>
-                        {plan.name} ({plan.priceLabel} · {plan.priceNote})
-                      </option>
-                    ))}
-                  </select>
-                </div>
+                {!isSponsor && (
+                  <div>
+                    <p className="font-mono text-xs uppercase tracking-wider text-carbon/80">
+                      ¿Cuál es tu lugar en el barrio?
+                    </p>
+                    <div
+                      role="radiogroup"
+                      aria-label="Tipo de participación en Mataderos"
+                      className="mt-2 grid grid-cols-3 gap-2"
+                    >
+                      {SUMATE_PROFILE_ORDER.map((key) => {
+                        const active = profileType === key;
+                        return (
+                          <button
+                            key={key}
+                            type="button"
+                            role="radio"
+                            aria-checked={active}
+                            onFocus={markStarted}
+                            onClick={() => setProfileType(key)}
+                            className={`min-h-[48px] border px-2 text-center font-mono text-xs font-semibold uppercase tracking-tight sm:px-3 sm:text-sm color-field ${
+                              active
+                                ? 'border-chicago bg-chicago text-pampa'
+                                : 'border-carbon/35 bg-pampa-surface text-carbon hover:border-carbon'
+                            }`}
+                          >
+                            {SUMATE_PROFILES[key].mobileTabLabel}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
 
                 <div className="grid gap-5 sm:grid-cols-2">
                   <div>
@@ -267,14 +331,18 @@ export function LeadForm({
                       htmlFor={`${formId}-name`}
                       className="block text-base font-semibold text-carbon"
                     >
-                      Nombre del negocio
+                      {isSponsor ? 'Marca, institución o comercio' : meta.nameLabel}
                     </label>
                     <input
                       id={`${formId}-name`}
                       type="text"
                       required
                       value={businessName}
-                      placeholder="Ej: Ferretería El Gaucho"
+                      placeholder={
+                        isSponsor
+                          ? 'Ej: Inmobiliaria Alberdi o Colegio del Barrio'
+                          : meta.namePlaceholder
+                      }
                       aria-invalid={Boolean(fieldErrors.businessName)}
                       aria-describedby={fieldErrors.businessName ? `${formId}-name-err` : undefined}
                       onFocus={markStarted}
@@ -297,14 +365,18 @@ export function LeadForm({
                       htmlFor={`${formId}-category`}
                       className="block text-base font-semibold text-carbon"
                     >
-                      Rubro
+                      Rubro o actividad
                     </label>
                     <input
                       id={`${formId}-category`}
                       type="text"
                       required
                       value={category}
-                      placeholder={categoryPlaceholder}
+                      placeholder={
+                        isSponsor
+                          ? 'Ej: Inmobiliaria, banco, clínica, colegio, gastronomía'
+                          : meta.categoryPlaceholder
+                      }
                       aria-invalid={Boolean(fieldErrors.category)}
                       aria-describedby={fieldErrors.category ? `${formId}-category-err` : undefined}
                       onFocus={markStarted}
@@ -329,14 +401,18 @@ export function LeadForm({
                       htmlFor={`${formId}-address`}
                       className="block text-base font-semibold text-carbon"
                     >
-                      Dirección (o «Solo feria»)
+                      {isSponsor ? 'Corredor o cobertura de interés' : meta.locationLabel}
                     </label>
                     <input
                       id={`${formId}-address`}
                       type="text"
                       required
                       value={addressOrFeria}
-                      placeholder={addressPlaceholder}
+                      placeholder={
+                        isSponsor
+                          ? 'Ej: Av. Alberdi / Emilio Castro / Todo Mataderos'
+                          : meta.locationPlaceholder
+                      }
                       aria-invalid={Boolean(fieldErrors.addressOrFeria)}
                       aria-describedby={
                         fieldErrors.addressOrFeria ? `${formId}-address-err` : undefined
@@ -379,7 +455,7 @@ export function LeadForm({
                       className="mt-1.5 min-h-[48px] w-full rounded-[4px] border border-carbon/40 bg-pampa-surface px-4 text-base text-carbon placeholder:text-carbon/45 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-chicago"
                     />
                     <p id={`${formId}-wa-help`} className="mt-1 text-xs text-carbon/70">
-                      Te escribimos hoy a este número para coordinar 15 minutos.
+                      Te escribimos hoy a este número sin compromiso.
                     </p>
                     {fieldErrors.whatsapp && (
                       <p
@@ -398,22 +474,43 @@ export function LeadForm({
                     htmlFor={`${formId}-goal`}
                     className="block text-base font-semibold text-carbon"
                   >
-                    ¿Qué querés resolver? (opcional)
+                    {isSponsor
+                      ? '¿Qué formato te interesa conversar?'
+                      : '¿Qué te gustaría activar primero? (opcional)'}
                   </label>
-                  <select
-                    id={`${formId}-goal`}
-                    value={goal}
-                    onFocus={markStarted}
-                    onChange={(event) => setGoal(event.target.value)}
-                    className="mt-1.5 min-h-[48px] w-full rounded-[4px] border border-carbon/40 bg-pampa-surface px-4 text-base text-carbon focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-chicago"
-                  >
-                    <option value="">Elegí una opción si querés</option>
-                    {SUMATE_LEAD_FORM_COPY.goals.map((option) => (
-                      <option key={option} value={option}>
-                        {option}
+                  {isSponsor ? (
+                    <select
+                      id={`${formId}-goal`}
+                      value={sponsorFormat}
+                      onFocus={markStarted}
+                      onChange={(event) => setSponsorFormat(event.target.value)}
+                      className="mt-1.5 min-h-[48px] w-full rounded-[4px] border border-carbon/40 bg-pampa-surface px-4 text-base text-carbon focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-chicago"
+                    >
+                      {SUMATE_SPONSORS.formats.map((format) => (
+                        <option key={format.title} value={format.title}>
+                          {format.title}
+                        </option>
+                      ))}
+                      <option value="Propuesta combinada / a medida">
+                        Propuesta combinada / a medida
                       </option>
-                    ))}
-                  </select>
+                    </select>
+                  ) : (
+                    <select
+                      id={`${formId}-goal`}
+                      value={goal}
+                      onFocus={markStarted}
+                      onChange={(event) => setGoal(event.target.value)}
+                      className="mt-1.5 min-h-[48px] w-full rounded-[4px] border border-carbon/40 bg-pampa-surface px-4 text-base text-carbon focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-chicago"
+                    >
+                      <option value="">Elegí una opción si querés</option>
+                      {SUMATE_LEAD_FORM_COPY.firstActivations.map((option) => (
+                        <option key={option} value={option}>
+                          {option}
+                        </option>
+                      ))}
+                    </select>
+                  )}
                 </div>
 
                 <div>

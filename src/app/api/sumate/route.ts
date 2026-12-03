@@ -138,23 +138,34 @@ export async function POST(request: Request) {
     const dbEnabled = (process.env.SUMATE_DB_ENABLED ?? process.env.NEXT_PUBLIC_SUMATE_DB_ENABLED) === 'true';
     const writeCtx = dbEnabled ? getSupabaseWriteContext() : null;
     const inferredMode =
-      normalized.planInteres === 'feria' || /feria/i.test(normalized.addressOrFeria)
+      normalized.profileType === 'emprendedor' ||
+      normalized.profileType === 'feriante' ||
+      normalized.planInteres === 'feria' ||
+      /feria/i.test(normalized.addressOrFeria)
         ? 'emprendedor'
         : 'comercio';
+    const inferredLocationType =
+      normalized.profileType === 'feriante'
+        ? 'feria_puesto'
+        : normalized.profileType === 'emprendedor'
+          ? 'solo_redes'
+          : inferredMode === 'emprendedor'
+            ? 'feria_puesto'
+            : null;
     const leadSlug = normalizeComercioSlug(normalized.businessName) || 'consulta';
 
     if (writeCtx) {
       const baseRow = {
         mode: inferredMode,
-        desired_plan: normalized.planInteres ?? 'consultar',
+        desired_plan: normalized.planInteres ?? 'primera_ronda',
         display_name: normalized.businessName,
         slug: leadSlug,
         category: normalized.category,
         zone_or_feria: normalized.addressOrFeria,
-        location_type: inferredMode === 'emprendedor' ? 'feria_puesto' : null,
+        location_type: inferredLocationType,
         address_or_puesto: normalized.addressOrFeria,
-        hours_summary: 'A coordinar en charla de 15 min',
-        tagline: normalized.goal ?? 'Consulta comercial desde /sumate',
+        hours_summary: 'A coordinar por WhatsApp',
+        tagline: normalized.goal ?? 'Solicitud Primera Ronda desde /sumate',
         whatsapp: normalized.whatsapp,
         instagram: null,
         has_pdf_catalog: false,

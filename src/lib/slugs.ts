@@ -371,7 +371,10 @@ export function formatWhatsappSummary(payload: SumateSubmissionPayload): string 
   return lines.join('\n');
 }
 
+export type SumateLeadProfile = 'emprendedor' | 'feriante' | 'comercio';
+
 export interface SumateLeadPayload {
+  profileType?: SumateLeadProfile;
   businessName: string;
   category: string;
   addressOrFeria: string;
@@ -383,36 +386,56 @@ export interface SumateLeadPayload {
 }
 
 const LEAD_PLAN_LABELS: Record<string, string> = {
+  primera_ronda: 'Primera Ronda (Gratis · Identidad viva)',
   ficha: 'Ficha del barrio ($0)',
   encontrado: 'Encontrado (acceso anticipado)',
   presencia: 'Presencia (acceso anticipado)',
   feria: 'Feria (acceso anticipado)',
-  sponsor: 'Sponsor (media kit)'
+  sponsor: 'Sponsor / Pauta local'
 };
+
+const LEAD_PROFILE_LABELS: Record<SumateLeadProfile, string> = {
+  emprendedor: 'Emprendedor / oficio del barrio',
+  feriante: 'Feriante / artesano (Feria de Mataderos / La Recova)',
+  comercio: 'Comercio / servicio a la calle'
+};
+
+export function normalizeLeadProfile(value: unknown): SumateLeadProfile | undefined {
+  if (value === 'emprendedor' || value === 'feriante' || value === 'comercio') {
+    return value;
+  }
+  return undefined;
+}
 
 export function validateSumateLead(
   payload: Partial<SumateLeadPayload>
 ): { valid: boolean; errors: string[]; fieldErrors: Record<string, string>; normalized?: SumateLeadPayload } {
   const errors: string[] = [];
   const fieldErrors: Record<string, string> = {};
+  const profileType = normalizeLeadProfile(payload.profileType);
 
   const businessName = String(payload.businessName ?? '').trim().slice(0, 80);
   if (businessName.length < 2) {
-    const msg = 'Ingresá el nombre de tu negocio o proyecto (mínimo 2 caracteres).';
+    const msg = 'Ingresá el nombre de tu comercio, puesto o emprendimiento (mínimo 2 caracteres).';
     errors.push(msg);
     fieldErrors.businessName = msg;
   }
 
   const category = String(payload.category ?? '').trim().slice(0, 60);
   if (category.length < 2) {
-    const msg = 'Indicá tu rubro (por ejemplo: veterinaria, cafetería, ferretería o artesanías).';
+    const msg = 'Indicá tu rubro (por ejemplo: pastelería, talabartería, ferretería o veterinaria).';
     errors.push(msg);
     fieldErrors.category = msg;
   }
 
   const addressOrFeria = String(payload.addressOrFeria ?? '').trim().slice(0, 120);
   if (addressOrFeria.length < 3) {
-    const msg = 'Indicá la dirección del local o escribí «Solo feria».';
+    const msg =
+      profileType === 'feriante'
+        ? 'Indicá en qué feria o sector estás.'
+        : profileType === 'emprendedor'
+          ? 'Indicá tu zona del barrio o área de entrega.'
+          : 'Indicá la dirección del local o zona de Mataderos.';
     errors.push(msg);
     fieldErrors.addressOrFeria = msg;
   }
@@ -442,6 +465,7 @@ export function validateSumateLead(
     errors: [],
     fieldErrors: {},
     normalized: {
+      profileType,
       businessName,
       category,
       addressOrFeria,
@@ -454,19 +478,27 @@ export function validateSumateLead(
 }
 
 export function formatLeadWhatsappSummary(payload: SumateLeadPayload): string {
-  const lines = [
-    'Hola, quiero sumar mi negocio a Mataderos.ar:',
-    `- Negocio: ${payload.businessName}`,
+  const header =
+    payload.planInteres === 'sponsor'
+      ? 'Hola, quiero consultar por pauta / sponsor en Mataderos.ar:'
+      : 'Hola, quiero sumarme a la Primera Ronda de Mataderos.ar:';
+
+  const lines = [header];
+  if (payload.profileType) {
+    lines.push(`- Perfil: ${LEAD_PROFILE_LABELS[payload.profileType]}`);
+  }
+  lines.push(
+    `- Nombre: ${payload.businessName}`,
     `- Rubro: ${payload.category}`,
-    `- Dirección / modalidad: ${payload.addressOrFeria}`,
+    `- Zona / lugar: ${payload.addressOrFeria}`,
     `- WhatsApp: +${payload.whatsapp}`
-  ];
+  );
 
   if (payload.planInteres) {
-    lines.push(`- Plan de interés: ${LEAD_PLAN_LABELS[payload.planInteres] ?? payload.planInteres}`);
+    lines.push(`- Modalidad: ${LEAD_PLAN_LABELS[payload.planInteres] ?? payload.planInteres}`);
   }
   if (payload.goal) {
-    lines.push(`- Qué quiero resolver: ${payload.goal}`);
+    lines.push(`- Qué quiero activar primero: ${payload.goal}`);
   }
 
   return lines.join('\n');

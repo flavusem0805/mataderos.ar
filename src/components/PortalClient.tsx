@@ -2030,36 +2030,60 @@ function SumateBand() {
       className="relative z-10 border-t border-carbon/15 bg-pampa text-carbon"
     >
       <div className="editorial-container py-10 sm:py-14">
-        <div className="flex flex-col gap-5 border border-carbon bg-pampa-surface p-5 sm:p-6 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
-          <div className="min-w-0 max-w-xl">
+        <div className="border border-carbon bg-pampa-surface p-5 sm:p-7 lg:flex lg:items-center lg:justify-between lg:gap-10">
+          <div className="min-w-0 max-w-2xl">
             <p className="font-mono text-xs uppercase tracking-wide text-chicago sm:text-sm">
-              Ficha gratis · Sin contrato
+              Primera Ronda · Gratis · Comunidad del barrio
             </p>
             <h2
               id="sumar-comercio-titulo"
-              className="mt-1.5 font-display text-[clamp(1.75rem,3.2vw,2.5rem)] font-semibold uppercase leading-[0.95]"
+              className="mt-1.5 font-display text-[clamp(1.75rem,3.4vw,2.7rem)] font-semibold uppercase leading-[0.94]"
             >
-              ¿Tenés un comercio en Mataderos? Sumate
+              Emprendedores, feriantes y comercios: sumate gratis
             </h2>
             <p className="mt-2.5 text-base leading-relaxed text-carbon/90 sm:text-lg">
-              La ficha con dirección, horarios y WhatsApp es gratuita para siempre. Si querés aparecer primero en la guía, en Google y en WhatsApp, elegí un plan y nosotros lo armamos por vos.
+              No es solo una ficha estática: armá tu identidad digital en Mataderos.ar para mostrar tu catálogo, ofertas y lanzamientos, comunicar eventos en la Agenda y contar tu historia en Notas.
             </p>
+
+            <div className="mt-4 flex flex-wrap gap-2">
+              <Link
+                href="/sumate?perfil=emprendedores"
+                className="inline-flex min-h-[44px] items-center border border-carbon/30 bg-pampa px-3.5 font-mono text-xs font-semibold uppercase tracking-wide text-carbon hover:border-chicago hover:text-chicago"
+              >
+                Soy emprendedor
+              </Link>
+              <Link
+                href="/sumate?perfil=feriantes"
+                className="inline-flex min-h-[44px] items-center border border-carbon/30 bg-pampa px-3.5 font-mono text-xs font-semibold uppercase tracking-wide text-carbon hover:border-chicago hover:text-chicago"
+              >
+                Soy feriante
+              </Link>
+              <Link
+                href="/sumate?perfil=comercios"
+                className="inline-flex min-h-[44px] items-center border border-carbon/30 bg-pampa px-3.5 font-mono text-xs font-semibold uppercase tracking-wide text-carbon hover:border-chicago hover:text-chicago"
+              >
+                Tengo un comercio
+              </Link>
+            </div>
           </div>
-          <div className="flex shrink-0 flex-wrap items-center gap-3">
+
+          <div className="mt-5 flex shrink-0 flex-wrap items-center gap-3 lg:mt-0">
             <Link
-              href="/sumate/comercios"
-              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[4px] bg-chicago px-5 font-semibold text-pampa color-field hover:bg-chicago-dark"
+              href="/sumate"
+              className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[4px] bg-chicago px-6 font-semibold text-pampa color-field hover:bg-chicago-dark sm:w-auto"
             >
-              Ver planes y sumarme
+              Quiero sumarme gratis
               <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
             </Link>
             <a
-              href={whatsappUrl('Hola, tengo un comercio en Mataderos y quiero sumar mi local a Mataderos.ar.')}
+              href={whatsappUrl(
+                'Hola, quiero sumarme a la Primera Ronda de Mataderos.ar.'
+              )}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[4px] border border-carbon/35 bg-pampa px-5 font-semibold text-carbon color-field hover:border-chicago hover:text-chicago"
+              className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[4px] border border-carbon/35 bg-pampa px-5 font-semibold text-carbon color-field hover:border-chicago hover:text-chicago sm:w-auto"
             >
-              Consultar por WhatsApp
+              Escribir por WhatsApp
               <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
             </a>
           </div>

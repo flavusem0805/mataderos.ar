@@ -127,7 +127,7 @@ export default async function EmprendedorDetailPage({ params }: PageProps) {
                   {item.isFounder && (
                     <>
                       <span>·</span>
-                      <span>Fundador</span>
+                      <span>Primera Ronda</span>
                     </>
                   )}
                 </div>

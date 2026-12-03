@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import localFont from 'next/font/local';
 import { Fraunces, IBM_Plex_Mono, Source_Sans_3 } from 'next/font/google';
+import Script from 'next/script';
 import { PORTAL_URL } from '@/lib/contact';
 import './globals.css';
 
@@ -79,7 +80,15 @@ export default function RootLayout({
       lang="es-AR"
       className={`${display.variable} ${serif.variable} ${sans.variable} ${mono.variable}`}
     >
-      <body className="min-h-screen bg-pampa font-sans text-carbon antialiased">{children}</body>
+      <body className="min-h-screen bg-pampa font-sans text-carbon antialiased">
+        {children}
+        <Script
+          defer
+          src="https://cloud.umami.is/script.js"
+          data-website-id="4fcd38cc-d8b6-4512-b966-922abdc257f5"
+          strategy="afterInteractive"
+        />
+      </body>
     </html>
   );
 }

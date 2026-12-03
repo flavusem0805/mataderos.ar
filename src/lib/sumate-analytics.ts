@@ -26,12 +26,15 @@ declare global {
   interface Window {
     gtag?: (command: 'event', eventName: string, params?: Record<string, unknown>) => void;
     dataLayer?: Array<Record<string, unknown>>;
+    umami?: {
+      track: (eventName: string, eventData?: Record<string, unknown>) => void;
+    };
   }
 }
 
 /**
  * Envía eventos de conversión sin PII ni dependencias externas.
- * Compatible con GA4 (`gtag`), Tag Manager (`dataLayer`) y listeners locales (`mataderos:analytics`).
+ * Compatible con Umami (`umami.track`), GA4 (`gtag`), Tag Manager (`dataLayer`) y listeners locales (`mataderos:analytics`).
  */
 export function trackSumateEvent<K extends SumateAnalyticsEventName>(
   name: K,
@@ -49,6 +52,12 @@ export function trackSumateEvent<K extends SumateAnalyticsEventName>(
   }
 
   try {
+    if (typeof window.umami?.track === 'function') {
+      window.umami.track(
+        name,
+        Object.keys(cleanParams).length > 0 ? cleanParams : undefined
+      );
+    }
     if (typeof window.gtag === 'function') {
       window.gtag('event', name, cleanParams);
     } else if (Array.isArray(window.dataLayer)) {

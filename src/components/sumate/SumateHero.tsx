@@ -1,8 +1,9 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, MapPin, Phone } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Calendar, FileText, MapPin, Newspaper, Phone } from 'lucide-react';
 import { FOTOS, type Foto } from '@/lib/notas/media';
 import { trackSumateEvent } from '@/lib/sumate-analytics';
 
@@ -19,43 +20,70 @@ interface VisualPreset {
   placeTag: string;
   cardKicker: string;
   cardTitle: string;
-  cardPills: string[];
+  cardLayers: Array<{ label: string; icon: 'vitrina' | 'catalogo' | 'agenda' | 'nota' }>;
 }
 
 const VISUAL_PRESETS: Record<SumateHeroVisualVariant, VisualPreset> = {
   main: {
-    mainPhoto: FOTOS.elPlata,
-    insetPhoto: FOTOS.corrales,
-    placeTag: 'Av. Juan B. Alberdi · La Recova',
-    cardKicker: 'Simulación ilustrativa · Guía barrial',
-    cardTitle: 'Horarios claros, catálogo y botón directo a tu WhatsApp',
-    cardPills: ['Abierto ahora', 'Cómo llegar', 'WhatsApp en 1 toque']
+    mainPhoto: FOTOS.elCedron,
+    insetPhoto: FOTOS.feriaMazza,
+    placeTag: 'Alberdi · La Recova · Barrio Naón',
+    cardKicker: 'Identidad digital viva · Gratis Año 1',
+    cardTitle: 'Vitrina, catálogo y ofertas, eventos en la Agenda e historias en Notas',
+    cardLayers: [
+      { label: 'Vitrina', icon: 'vitrina' },
+      { label: 'Ofertas', icon: 'catalogo' },
+      { label: 'Agenda', icon: 'agenda' },
+      { label: 'Notas', icon: 'nota' }
+    ]
   },
   comercios: {
-    mainPhoto: FOTOS.elPlata,
-    insetPhoto: FOTOS.frente,
-    placeTag: 'Corredor Av. Alberdi · Comuna 9',
-    cardKicker: 'Simulación ilustrativa · Locales y servicios',
-    cardTitle: 'Cuando buscan tu rubro cerca de casa, apareces listo para atender',
-    cardPills: ['Fotos reales', 'Google ordenado', 'Página propia']
+    mainPhoto: FOTOS.elCedron,
+    insetPhoto: FOTOS.laEsperanzaMataderos,
+    placeTag: 'Av. Alberdi · Emilio Castro · Eva Perón',
+    cardKicker: 'Comercios del barrio · Primera Ronda',
+    cardTitle: 'Horarios claros, promos semanales y eventos de tu local en la cartelera',
+    cardLayers: [
+      { label: 'Abierto ahora', icon: 'vitrina' },
+      { label: 'Ofertas', icon: 'catalogo' },
+      { label: 'Eventos', icon: 'agenda' },
+      { label: 'Crónica', icon: 'nota' }
+    ]
   },
   emprendedores: {
-    mainPhoto: FOTOS.corrales,
-    insetPhoto: FOTOS.baile,
-    placeTag: 'Av. de los Corrales · Feria de Mataderos',
-    cardKicker: 'Simulación ilustrativa · Puestos y oficios',
-    cardTitle: 'Del domingo en el predio a pedidos por WhatsApp toda la semana',
-    cardPills: ['QR en el puesto', 'Catálogo PDF', 'Contacto directo']
+    mainPhoto: FOTOS.feriaMazza,
+    insetPhoto: FOTOS.formacionProfesionalTaller,
+    placeTag: 'Feria de Mataderos · Oficios y talleres',
+    cardKicker: 'Emprendedores y feriantes · Primera Ronda',
+    cardTitle: 'QR para el puesto, catálogo para WhatsApp y entrevistas de oficio',
+    cardLayers: [
+      { label: 'Tu página', icon: 'vitrina' },
+      { label: 'QR + PDF', icon: 'catalogo' },
+      { label: 'Fechas', icon: 'agenda' },
+      { label: 'Entrevista', icon: 'nota' }
+    ]
   },
   sponsors: {
-    mainPhoto: FOTOS.torre,
-    insetPhoto: FOTOS.resero,
-    placeTag: 'Patrimonio e identidad · Mataderos',
-    cardKicker: 'Audiencia barrial · Comuna 9',
-    cardTitle: 'Presencia editorial limpia donde el barrio se informa y decide',
-    cardPills: ['Portada', 'Agenda semanal', 'Notas patrocinadas']
+    mainPhoto: FOTOS.elPlataSala,
+    insetPhoto: FOTOS.torre,
+    placeTag: 'Momento de decisión · Comuna 9',
+    cardKicker: 'Pauta editorial limpia',
+    cardTitle: 'Un solo anunciante en el parte semanal de los jueves y planes por corredor',
+    cardLayers: [
+      { label: 'Jueves WA', icon: 'vitrina' },
+      { label: 'Corredores', icon: 'catalogo' },
+      { label: 'Domingo', icon: 'agenda' },
+      { label: 'Nota', icon: 'nota' }
+    ]
   }
 };
+
+function LayerIcon({ kind }: { kind: 'vitrina' | 'catalogo' | 'agenda' | 'nota' }) {
+  if (kind === 'catalogo') return <FileText className="h-3.5 w-3.5 shrink-0" strokeWidth={1.85} aria-hidden="true" />;
+  if (kind === 'agenda') return <Calendar className="h-3.5 w-3.5 shrink-0" strokeWidth={1.85} aria-hidden="true" />;
+  if (kind === 'nota') return <Newspaper className="h-3.5 w-3.5 shrink-0" strokeWidth={1.85} aria-hidden="true" />;
+  return <Phone className="h-3.5 w-3.5 shrink-0" strokeWidth={1.85} aria-hidden="true" />;
+}
 
 interface SumateHeroProps {
   breadcrumbs: SumateBreadcrumbItem[];
@@ -68,6 +96,7 @@ interface SumateHeroProps {
   primaryPlanId?: string;
   secondaryCtaLabel?: string;
   secondaryCtaHref?: string;
+  secondaryIsExternal?: boolean;
   trustLine?: string;
   visualVariant?: SumateHeroVisualVariant;
 }
@@ -79,14 +108,27 @@ export function SumateHero({
   subtitle,
   primaryCtaLabel,
   primaryCtaHref,
-  primaryIsExternal = true,
+  primaryIsExternal = false,
   primaryPlanId,
   secondaryCtaLabel,
   secondaryCtaHref,
+  secondaryIsExternal = false,
   trustLine,
   visualVariant = 'main'
 }: SumateHeroProps) {
   const preset = VISUAL_PRESETS[visualVariant];
+  const [activeLayerIdx, setActiveLayerIdx] = useState(0);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (window.innerWidth < 768) return; // Abordaje liviano en mobile: sin intervalos en segundo plano
+
+    const id = window.setInterval(() => {
+      setActiveLayerIdx((prev) => (prev + 1) % preset.cardLayers.length);
+    }, 2600);
+    return () => window.clearInterval(id);
+  }, [preset.cardLayers.length]);
 
   const handlePrimaryClick = () => {
     trackSumateEvent('sumate_cta_click', { location: 'hero', plan: primaryPlanId });
@@ -96,15 +138,18 @@ export function SumateHero({
   };
 
   const handleSecondaryClick = () => {
-    trackSumateEvent('sumate_cta_click', { location: 'hero' });
+    trackSumateEvent('sumate_cta_click', { location: 'hero', plan: primaryPlanId });
+    if (secondaryIsExternal && secondaryCtaHref?.includes('wa.me')) {
+      trackSumateEvent('sumate_whatsapp_click', { location: 'hero', plan: primaryPlanId });
+    }
   };
 
   return (
-    <section className="grain-surface border-b border-carbon/15 bg-pampa py-6 sm:py-10 lg:py-14">
+    <section className="grain-surface border-b border-carbon/15 bg-pampa py-5 sm:py-9 lg:py-12">
       <div className="editorial-container relative z-10">
         <nav
           aria-label="Miga de pan"
-          className="flex flex-wrap items-center font-mono text-sm text-chicago sm:text-base"
+          className="flex flex-wrap items-center font-mono text-xs text-chicago sm:text-sm"
         >
           {breadcrumbs.map((crumb, index) => (
             <span key={crumb.label} className="inline-flex items-center">
@@ -116,7 +161,7 @@ export function SumateHero({
               {crumb.href ? (
                 <Link
                   href={crumb.href}
-                  className="inline-flex min-h-[48px] items-center underline underline-offset-4 hover:text-chicago-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-chicago"
+                  className="inline-flex min-h-[44px] items-center underline underline-offset-4 hover:text-chicago-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-chicago"
                 >
                   {crumb.label}
                 </Link>
@@ -127,23 +172,23 @@ export function SumateHero({
           ))}
         </nav>
 
-        <div className="mt-2 grid gap-8 lg:mt-4 lg:grid-cols-12 lg:items-center lg:gap-10">
-          {/* Columna editorial + CTAs primero para garantizar visibilidad inmediata en mobile 390 px */}
+        <div className="mt-1 grid gap-6 lg:mt-3 lg:grid-cols-12 lg:items-center lg:gap-10">
+          {/* Columna editorial + CTAs primero para prioridad inmediata en mobile */}
           <div className="lg:col-span-7">
             <p className="sumate-enter inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-chicago sm:text-sm">
               <span className="sumate-live-dot h-2 w-2 bg-chicago" aria-hidden="true" />
               <span>{eyebrow}</span>
             </p>
 
-            <h1 className="sumate-enter-d1 mt-2 max-w-[17ch] font-display text-[clamp(2.35rem,7.5vw,5rem)] font-semibold uppercase leading-[0.9] text-carbon">
+            <h1 className="sumate-enter-d1 mt-2 max-w-[16ch] font-display text-[clamp(2.3rem,7.2vw,4.9rem)] font-semibold uppercase leading-[0.9] text-carbon">
               {title}
             </h1>
 
-            <p className="sumate-enter-d2 mt-3.5 max-w-[56ch] font-serif text-lg leading-snug text-carbon/90 sm:mt-5 sm:text-2xl sm:leading-relaxed">
+            <p className="sumate-enter-d2 mt-3 max-w-[54ch] font-serif text-lg leading-snug text-carbon/90 sm:mt-4 sm:text-2xl sm:leading-relaxed">
               {subtitle}
             </p>
 
-            <div className="sumate-enter-d2 mt-5 flex flex-wrap items-center gap-3 sm:mt-7 sm:gap-4">
+            <div className="sumate-enter-d2 mt-5 flex flex-wrap items-center gap-3 sm:mt-6 sm:gap-4">
               {primaryIsExternal ? (
                 <a
                   href={primaryCtaHref}
@@ -167,28 +212,41 @@ export function SumateHero({
               )}
 
               {secondaryCtaLabel && secondaryCtaHref && (
-                <a
-                  href={secondaryCtaHref}
-                  onClick={handleSecondaryClick}
-                  className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[4px] border border-carbon bg-pampa-surface px-6 text-base font-semibold text-carbon hover:bg-carbon hover:text-pampa focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-chicago sm:w-auto color-field"
-                >
-                  <span>{secondaryCtaLabel}</span>
-                  <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
-                </a>
+                secondaryIsExternal || secondaryCtaHref.startsWith('http') ? (
+                  <a
+                    href={secondaryCtaHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={handleSecondaryClick}
+                    className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[4px] border border-carbon bg-pampa-surface px-6 text-base font-semibold text-carbon hover:bg-carbon hover:text-pampa focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-chicago sm:w-auto color-field"
+                  >
+                    <span>{secondaryCtaLabel}</span>
+                    <ArrowUpRight className="h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                  </a>
+                ) : (
+                  <a
+                    href={secondaryCtaHref}
+                    onClick={handleSecondaryClick}
+                    className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[4px] border border-carbon bg-pampa-surface px-6 text-base font-semibold text-carbon hover:bg-carbon hover:text-pampa focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-chicago sm:w-auto color-field"
+                  >
+                    <span>{secondaryCtaLabel}</span>
+                    <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                  </a>
+                )
               )}
             </div>
 
             {trustLine && (
-              <p className="sumate-enter-d2 mt-4 font-mono text-xs text-carbon/75 sm:text-sm">
+              <p className="sumate-enter-d2 mt-3.5 font-mono text-xs text-carbon/75 sm:text-sm">
                 {trustLine}
               </p>
             )}
           </div>
 
-          {/* Composición fotográfica del barrio + tarjeta flotante */}
+          {/* Visual del barrio: versión compacta en mobile, postal editorial con capas en tablet/desktop */}
           <div className="lg:col-span-5">
             <figure className="relative">
-              <div className="sumate-photo-zoom relative aspect-[16/10] w-full border-2 border-carbon bg-carbon sm:aspect-[4/3]">
+              <div className="sumate-photo-zoom relative aspect-[16/9] w-full border-2 border-carbon bg-carbon md:aspect-[4/3]">
                 <Image
                   src={preset.mainPhoto.src}
                   alt={preset.mainPhoto.alt}
@@ -199,7 +257,7 @@ export function SumateHero({
                   style={{ objectPosition: preset.mainPhoto.objectPosition ?? 'center' }}
                 />
                 <div
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-carbon/65 via-carbon/10 to-transparent"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-carbon/70 via-carbon/10 to-transparent"
                   aria-hidden="true"
                 />
                 <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 border border-pampa/40 bg-carbon/85 px-2.5 py-1 font-mono text-[11px] uppercase tracking-wider text-pampa">
@@ -208,8 +266,8 @@ export function SumateHero({
                 </span>
               </div>
 
-              {/* Segunda postal superpuesta en desktop para dar profundidad editorial */}
-              <div className="sumate-photo-zoom hidden border-2 border-carbon bg-carbon shadow-sm sm:absolute sm:-right-3 sm:-top-5 sm:block sm:h-28 sm:w-40">
+              {/* Segunda postal superpuesta solo en md+ para mantener mobile limpio */}
+              <div className="sumate-photo-zoom hidden border-2 border-carbon bg-carbon shadow-sm md:absolute md:-right-3 md:-top-5 md:block md:h-28 md:w-40">
                 <Image
                   src={preset.insetPhoto.src}
                   alt={preset.insetPhoto.alt}
@@ -221,30 +279,33 @@ export function SumateHero({
                 />
               </div>
 
-              {/* Tarjeta flotante animada que sintetiza visualmente la propuesta sin muro de texto */}
-              <div className="sumate-float-card relative -mt-8 ml-3 mr-3 border border-carbon bg-pampa-surface p-4 sm:-mt-12 sm:ml-5 sm:mr-5">
+              {/* Tarjeta flotante interactiva (en mobile se apoya debajo sin solapar la foto en exceso) */}
+              <div className="sumate-float-card relative border-x-2 border-b-2 border-carbon bg-pampa-surface p-3.5 md:-mt-10 md:ml-5 md:mr-5 md:border-2 md:p-4">
                 <p className="font-mono text-[11px] uppercase tracking-wider text-chicago">
                   {preset.cardKicker}
                 </p>
                 <p className="mt-1 font-serif text-base font-semibold leading-snug text-carbon sm:text-lg">
                   {preset.cardTitle}
                 </p>
-                <div className="mt-3 flex flex-wrap gap-1.5">
-                  {preset.cardPills.map((pill, idx) => (
-                    <span
-                      key={pill}
-                      className={`inline-flex items-center gap-1 rounded-[4px] px-2.5 py-1 font-mono text-[11px] uppercase tracking-wide ${
-                        idx === 0
-                          ? 'bg-chicago font-semibold text-pampa'
-                          : 'border border-carbon/25 bg-pampa text-carbon/85'
-                      }`}
-                    >
-                      {idx === 2 && (
-                        <Phone className="h-3 w-3 shrink-0" strokeWidth={2} aria-hidden="true" />
-                      )}
-                      <span>{pill}</span>
-                    </span>
-                  ))}
+                <div className="mt-2.5 grid grid-cols-2 gap-1.5 sm:grid-cols-4">
+                  {preset.cardLayers.map((layer, idx) => {
+                    const active = idx === activeLayerIdx;
+                    return (
+                      <button
+                        key={layer.label}
+                        type="button"
+                        onClick={() => setActiveLayerIdx(idx)}
+                        className={`inline-flex min-h-[36px] items-center justify-center gap-1 border px-2 py-1 font-mono text-[11px] uppercase tracking-wide color-field ${
+                          active
+                            ? 'border-chicago bg-chicago font-semibold text-pampa'
+                            : 'border-carbon/25 bg-pampa text-carbon/85 hover:border-carbon'
+                        }`}
+                      >
+                        <LayerIcon kind={layer.icon} />
+                        <span className="truncate">{layer.label}</span>
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
 

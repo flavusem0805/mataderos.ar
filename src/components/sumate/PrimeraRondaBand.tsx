@@ -1,32 +1,32 @@
 'use client';
 
 import Image from 'next/image';
-import { ArrowUpRight, FileText, MapPin, Phone, Search } from 'lucide-react';
-import { SUMATE_FOUNDERS } from '@/content/sumate';
+import { ArrowUpRight, Calendar, Camera, Check, Newspaper, QrCode } from 'lucide-react';
+import { SUMATE_PRIMERA_RONDA } from '@/content/sumate';
 import { FOTOS } from '@/lib/notas/media';
 import { trackSumateEvent } from '@/lib/sumate-analytics';
 import { RevealOnScroll } from '@/components/sumate/RevealOnScroll';
 
-const METRIC_ICONS = [Phone, Phone, MapPin, Search, FileText] as const;
+const COMMITMENT_ICONS = [Check, Camera, Calendar, Newspaper, QrCode] as const;
 
-export function FoundersBand() {
+export function PrimeraRondaBand() {
   const handleClick = () => {
-    trackSumateEvent('sumate_cta_click', { location: 'founders', plan: 'encontrado' });
-    trackSumateEvent('sumate_whatsapp_click', { location: 'founders', plan: 'encontrado' });
+    trackSumateEvent('sumate_cta_click', { location: 'founders', plan: 'primera_ronda' });
+    trackSumateEvent('sumate_whatsapp_click', { location: 'founders', plan: 'primera_ronda' });
   };
 
   return (
     <section
-      id="fundadores"
-      aria-labelledby="fundadores-heading"
-      className="section-pad border-b border-carbon/15 bg-pampa"
+      id="primera-ronda"
+      aria-labelledby="primera-ronda-heading"
+      className="section-pad border-b border-carbon/15 bg-pampa-surface"
     >
       <div className="editorial-container">
         <RevealOnScroll>
-          <div className="overflow-hidden border-2 border-carbon bg-pampa-surface">
+          <div className="overflow-hidden border-2 border-carbon bg-pampa">
             <div className="grid lg:grid-cols-12">
-              {/* Postal emblemática del ex Mercado Nacional de Hacienda */}
-              <div className="sumate-photo-zoom relative min-h-[240px] border-b border-carbon bg-carbon lg:col-span-5 lg:min-h-full lg:border-b-0 lg:border-r">
+              {/* Postal emblemática de la Torre del ex Mercado Nacional de Hacienda */}
+              <div className="sumate-photo-zoom relative min-h-[210px] border-b border-carbon bg-carbon lg:col-span-5 lg:min-h-full lg:border-b-0 lg:border-r">
                 <Image
                   src={FOTOS.torre.src}
                   alt={FOTOS.torre.alt}
@@ -41,7 +41,7 @@ export function FoundersBand() {
                 />
                 <div className="absolute inset-x-4 bottom-4 text-pampa">
                   <span className="inline-block bg-chicago px-2.5 py-1 font-mono text-xs font-semibold uppercase tracking-wider">
-                    Primera cohorte · 20 cupos
+                    Primera Ronda · Año 1 comunidad
                   </span>
                   <p className="mt-2 font-mono text-[11px] text-pampa/80">
                     Torre del ex Mercado Nacional de Hacienda · Foto: {FOTOS.torre.author} ({FOTOS.torre.license})
@@ -49,53 +49,53 @@ export function FoundersBand() {
                 </div>
               </div>
 
-              <div className="p-6 sm:p-8 lg:col-span-7 lg:p-10">
-                <p className="font-mono text-sm uppercase tracking-wider text-chicago">
-                  {SUMATE_FOUNDERS.eyebrow}
+              <div className="p-5 sm:p-8 lg:col-span-7 lg:p-10">
+                <p className="font-mono text-xs uppercase tracking-wider text-chicago sm:text-sm">
+                  {SUMATE_PRIMERA_RONDA.eyebrow}
                 </p>
                 <h2
-                  id="fundadores-heading"
-                  className="mt-2 font-display text-[clamp(2rem,4.8vw,3.4rem)] font-semibold uppercase leading-[0.94] text-carbon"
+                  id="primera-ronda-heading"
+                  className="mt-2 font-display text-[clamp(2rem,4.8vw,3.35rem)] font-semibold uppercase leading-[0.94] text-carbon"
                 >
-                  {SUMATE_FOUNDERS.title}
+                  {SUMATE_PRIMERA_RONDA.title}
                 </h2>
-                <p className="mt-4 max-w-[58ch] text-lg leading-relaxed text-carbon/90">
-                  {SUMATE_FOUNDERS.body}
+                <p className="mt-3.5 max-w-[58ch] text-base leading-relaxed text-carbon/90 sm:text-lg">
+                  {SUMATE_PRIMERA_RONDA.body}
                 </p>
 
                 <div className="mt-6">
                   <p className="font-mono text-xs font-semibold uppercase tracking-wider text-chicago">
-                    {SUMATE_FOUNDERS.metricsLabel}
+                    {SUMATE_PRIMERA_RONDA.commitmentsLabel}
                   </p>
                   <ul className="mt-3 grid gap-2.5 sm:grid-cols-2">
-                    {SUMATE_FOUNDERS.metrics.map((metric, idx) => {
-                      const Icon = METRIC_ICONS[idx % METRIC_ICONS.length];
+                    {SUMATE_PRIMERA_RONDA.commitments.map((item, idx) => {
+                      const Icon = COMMITMENT_ICONS[idx % COMMITMENT_ICONS.length];
                       return (
                         <li
-                          key={metric}
-                          className="flex items-center gap-2.5 border border-carbon/20 bg-pampa px-3.5 py-2.5 text-sm font-medium text-carbon"
+                          key={item}
+                          className="flex items-start gap-2.5 border border-carbon/20 bg-pampa-surface px-3.5 py-3 text-sm font-medium text-carbon"
                         >
                           <Icon
-                            className="h-4 w-4 shrink-0 text-chicago"
+                            className="mt-0.5 h-4 w-4 shrink-0 text-chicago"
                             strokeWidth={1.85}
                             aria-hidden="true"
                           />
-                          <span>{metric}</span>
+                          <span>{item}</span>
                         </li>
                       );
                     })}
                   </ul>
                 </div>
 
-                <div className="mt-7">
+                <div className="mt-7 flex flex-wrap items-center gap-3">
                   <a
-                    href={SUMATE_FOUNDERS.ctaHref}
+                    href={SUMATE_PRIMERA_RONDA.ctaHref}
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={handleClick}
                     className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[4px] bg-chicago px-6 text-base font-semibold text-pampa hover:bg-chicago-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-carbon sm:w-auto color-field"
                   >
-                    <span>{SUMATE_FOUNDERS.ctaLabel}</span>
+                    <span>{SUMATE_PRIMERA_RONDA.ctaLabel}</span>
                     <ArrowUpRight className="h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
                   </a>
                 </div>

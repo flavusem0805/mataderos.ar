@@ -1,7 +1,7 @@
 @keyframes sumateFadeUp {
   from {
     opacity: 0;
-    transform: translate3d(0, 16px, 0);
+    transform: translate3d(0, 14px, 0);
   }
   to {
     opacity: 1;
@@ -12,11 +12,22 @@
 @keyframes sumateFloatIn {
   from {
     opacity: 0;
-    transform: translate3d(0, 12px, 0) scale(0.985);
+    transform: translate3d(0, 10px, 0) scale(0.985);
   }
   to {
     opacity: 1;
     transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes sumateTabPanelIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
   }
 }
 
@@ -28,28 +39,58 @@
   }
   50% {
     opacity: 0.45;
-    transform: scale(0.88);
+    transform: scale(0.86);
+  }
+}
+
+@keyframes sumateCorridorMarquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
   }
 }
 
 .sumate-enter {
-  animation: sumateFadeUp 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: sumateFadeUp 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .sumate-enter-d1 {
-  animation: sumateFadeUp 560ms cubic-bezier(0.22, 1, 0.36, 1) 90ms both;
+  animation: sumateFadeUp 520ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
 }
 
 .sumate-enter-d2 {
-  animation: sumateFadeUp 560ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both;
+  animation: sumateFadeUp 520ms cubic-bezier(0.22, 1, 0.36, 1) 160ms both;
 }
 
 .sumate-float-card {
-  animation: sumateFloatIn 640ms cubic-bezier(0.22, 1, 0.36, 1) 240ms both;
+  animation: sumateFloatIn 600ms cubic-bezier(0.22, 1, 0.36, 1) 200ms both;
+}
+
+.sumate-tab-panel {
+  animation: sumateTabPanelIn 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .sumate-live-dot {
   animation: sumateSquarePulse 2.4s ease-in-out infinite;
+}
+
+.sumate-marquee {
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.sumate-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: sumateCorridorMarquee 28s linear infinite;
+  will-change: transform;
+}
+
+.sumate-marquee:hover .sumate-marquee-track,
+.sumate-marquee:focus-within .sumate-marquee-track {
+  animation-play-state: paused;
 }
 
 .sumate-reveal {
@@ -59,15 +100,15 @@
 
 .sumate-reveal[data-reveal='pending'] {
   opacity: 0;
-  transform: translate3d(0, 20px, 0);
+  transform: translate3d(0, 18px, 0);
 }
 
 .sumate-reveal[data-reveal='shown'] {
   opacity: 1;
   transform: translate3d(0, 0, 0);
   transition:
-    opacity 560ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
-    transform 560ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+    opacity 520ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform 520ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
 }
 
 .sumate-photo-zoom {
@@ -75,22 +116,40 @@
 }
 
 .sumate-photo-zoom img {
-  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.sumate-photo-zoom:hover img {
-  transform: scale(1.045);
+  transition: transform 640ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .sumate-card-lift {
   transition:
-    transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 280ms ease,
-    background-color 280ms ease;
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 260ms ease,
+    background-color 260ms ease;
 }
 
-.sumate-card-lift:hover {
-  transform: translate3d(0, -3px, 0);
+/* En desktop habilitamos zoom sutil y elevación; en mobile/táctil se mantiene liviano */
+@media (hover: hover) and (pointer: fine) {
+  .sumate-photo-zoom:hover img {
+    transform: scale(1.04);
+  }
+
+  .sumate-card-lift:hover {
+    transform: translate3d(0, -3px, 0);
+  }
+}
+
+/* Versión liviana en mobile: sin transformaciones pesadas ni marquee continuo */
+@media (max-width: 767px) {
+  .sumate-enter,
+  .sumate-enter-d1,
+  .sumate-enter-d2,
+  .sumate-float-card {
+    animation-duration: 340ms;
+  }
+
+  .sumate-reveal[data-reveal='pending'] {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -98,8 +157,23 @@
   .sumate-enter-d1,
   .sumate-enter-d2,
   .sumate-float-card,
+  .sumate-tab-panel,
   .sumate-live-dot {
     animation: none !important;
+  }
+
+  .sumate-marquee {
+    overflow-x: auto;
+    touch-action: pan-x pan-y;
+  }
+
+  .sumate-marquee-track {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .sumate-marquee-dup {
+    display: none;
   }
 
   .sumate-reveal,

@@ -187,6 +187,57 @@ export function baWeekendWindow(now: number): { startTs: number; endTs: number }
   };
 }
 
+export type WeekendDayPhase = 'friday' | 'saturday' | 'sunday';
+
+export interface WeekendModeState {
+  active: boolean;
+  phase: WeekendDayPhase | null;
+  forced: 'finde' | 'semana' | null;
+}
+
+/**
+ * Determina si rige el Modo Fin de Semana en hora de Buenos Aires (ART, UTC-3):
+ * viernes desde las 15:00 hs hasta domingo 23:59:59 hs.
+ * Admite override por query string (`?modo=finde`, `viernes`, `sabado`, `domingo`, `semana`).
+ */
+export function getBaWeekendMode(now: number, override?: string | null): WeekendModeState {
+  const shifted = new Date(now - BA_SHIFT_MS);
+  const weekday = shifted.getUTCDay(); // 0 dom, 1 lun ... 5 vie, 6 sab
+  const hour = shifted.getUTCHours();
+
+  const naturalPhase: WeekendDayPhase | null =
+    weekday === 0
+      ? 'sunday'
+      : weekday === 6
+        ? 'saturday'
+        : weekday === 5 && hour >= 15
+          ? 'friday'
+          : null;
+
+  const clean = override?.trim().toLowerCase();
+  if (clean === 'semana' || clean === 'normal' || clean === 'off') {
+    return { active: false, phase: null, forced: 'semana' };
+  }
+  if (clean === 'viernes') {
+    return { active: true, phase: 'friday', forced: 'finde' };
+  }
+  if (clean === 'sabado' || clean === 'sábado') {
+    return { active: true, phase: 'saturday', forced: 'finde' };
+  }
+  if (clean === 'domingo') {
+    return { active: true, phase: 'sunday', forced: 'finde' };
+  }
+  if (clean === 'finde' || clean === 'fiesta' || clean === 'on') {
+    return { active: true, phase: naturalPhase ?? 'sunday', forced: 'finde' };
+  }
+
+  return {
+    active: naturalPhase !== null,
+    phase: naturalPhase,
+    forced: null
+  };
+}
+
 function escapeIcsText(value: string): string {
   return value
     .replace(/\\/g, '\\\\')

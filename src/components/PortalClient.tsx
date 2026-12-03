@@ -8,6 +8,7 @@ import {
   AlertCircle,
   ArrowRight,
   ArrowUpRight,
+  CalendarDays,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
@@ -15,6 +16,7 @@ import {
   Menu,
   Minus,
   Plus,
+  Sparkles,
   X
 } from 'lucide-react';
 import { ARCHIVE_NOTES, VIVI_TILES } from '@/lib/data';
@@ -24,15 +26,24 @@ import { mailtoUrl, PORTAL_EMAIL, whatsappUrl } from '@/lib/contact';
 import {
   agendaStatus,
   agendaTimestamps,
+  baWeekendWindow,
   formatBaDate,
   formatBaDayMonth,
   formatBaShortDate,
   formatBaTime,
-  splitRemaining
+  getBaWeekendMode,
+  splitRemaining,
+  type WeekendModeState
 } from '@/lib/agenda';
 import { ElPlataInstagramLink } from '@/components/ElPlataInstagramLink';
 import { MobileBottomBar } from '@/components/MobileBottomBar';
 import { AgendaThumb, resolveAgendaPhoto } from '@/components/agenda/AgendaThumb';
+import {
+  WeekendBunting,
+  WeekendConfettiCanvas,
+  WeekendMarquee,
+  WeekendReveal
+} from '@/components/WeekendFiesta';
 
 export interface HomeNote {
   slug: string;
@@ -186,7 +197,15 @@ function Countdown({ target }: { target: number }) {
   );
 }
 
-function TopRail({ agendaItems, serverNow }: { agendaItems: AgendaItem[]; serverNow: number }) {
+function TopRail({
+  agendaItems,
+  serverNow,
+  weekendActive = false
+}: {
+  agendaItems: AgendaItem[];
+  serverNow: number;
+  weekendActive?: boolean;
+}) {
   const [held, setHeld] = useState(false);
   const [now, setNow] = useState<number>(serverNow);
 
@@ -241,7 +260,7 @@ function TopRail({ agendaItems, serverNow }: { agendaItems: AgendaItem[]; server
         >
           {item.label}
           <span className="ml-4" aria-hidden="true">
-            ·
+            {weekendActive ? '✦' : '·'}
           </span>
         </Link>
       ))}
@@ -249,9 +268,13 @@ function TopRail({ agendaItems, serverNow }: { agendaItems: AgendaItem[]; server
   );
 
   return (
-    <div className="border-b border-pampa/20 bg-carbon text-pampa">
+    <div
+      className={`bg-carbon text-pampa ${
+        weekendActive ? 'border-b-2 border-ladrillo' : 'border-b border-pampa/20'
+      }`}
+    >
       <div
-        className={`rail-ticker w-full ${held ? 'is-held' : ''}`}
+        className={`rail-ticker w-full ${weekendActive ? 'rail-ticker-fast' : ''} ${held ? 'is-held' : ''}`}
         role="region"
         aria-label="Próximos encuentros"
         onPointerDown={() => setHeld(true)}
@@ -285,7 +308,15 @@ function BrandLockup() {
   );
 }
 
-function SiteHeader({ agendaItems, serverNow }: { agendaItems: AgendaItem[]; serverNow: number }) {
+function SiteHeader({
+  agendaItems,
+  serverNow,
+  weekendActive = false
+}: {
+  agendaItems: AgendaItem[];
+  serverNow: number;
+  weekendActive?: boolean;
+}) {
   const [open, setOpen] = useState(false);
   const menuId = useId();
 
@@ -298,17 +329,25 @@ function SiteHeader({ agendaItems, serverNow }: { agendaItems: AgendaItem[]; ser
     return () => window.removeEventListener('keydown', onKey);
   }, [open]);
 
-  const links = [
-    { href: '/notas', label: 'Notas' },
-    { href: '#noticias', label: 'Portada' },
-    { href: '#agenda', label: 'Agenda' },
-    { href: '#vivi', label: 'Viví' },
-    { href: '#historia', label: 'Historia' }
-  ];
+  const links = weekendActive
+    ? [
+        { href: '#agenda', label: 'Agenda', weekendTag: true },
+        { href: '/notas', label: 'Notas', weekendTag: false },
+        { href: '#noticias', label: 'Portada', weekendTag: false },
+        { href: '#vivi', label: 'Viví', weekendTag: false },
+        { href: '#historia', label: 'Historia', weekendTag: false }
+      ]
+    : [
+        { href: '/notas', label: 'Notas', weekendTag: false },
+        { href: '#noticias', label: 'Portada', weekendTag: false },
+        { href: '#agenda', label: 'Agenda', weekendTag: false },
+        { href: '#vivi', label: 'Viví', weekendTag: false },
+        { href: '#historia', label: 'Historia', weekendTag: false }
+      ];
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 w-full max-w-full" data-surface="dark">
-      <TopRail agendaItems={agendaItems} serverNow={serverNow} />
+      <TopRail agendaItems={agendaItems} serverNow={serverNow} weekendActive={weekendActive} />
       <div className="border-b border-pampa/20 bg-chicago text-pampa">
         <div className="editorial-container flex min-h-[64px] items-center justify-between gap-3">
           <a href="#inicio" data-brand className={BRAND_CLASS}>
@@ -320,9 +359,14 @@ function SiteHeader({ agendaItems, serverNow }: { agendaItems: AgendaItem[]; ser
               <a
                 key={link.href}
                 href={link.href}
-                className="inline-flex min-h-[48px] items-center text-base font-medium hover:underline hover:underline-offset-4"
+                className="inline-flex min-h-[48px] items-center gap-2 text-base font-medium hover:underline hover:underline-offset-4"
               >
-                {link.label}
+                <span>{link.label}</span>
+                {link.weekendTag && (
+                  <span className="bg-ladrillo-dark px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-pampa">
+                    Finde
+                  </span>
+                )}
               </a>
             ))}
             <Link
@@ -367,7 +411,14 @@ function SiteHeader({ agendaItems, serverNow }: { agendaItems: AgendaItem[]; ser
                   onClick={() => setOpen(false)}
                   className="flex min-h-[48px] items-center justify-between text-base font-medium"
                 >
-                  {link.label}
+                  <span className="inline-flex items-center gap-2">
+                    {link.label}
+                    {link.weekendTag && (
+                      <span className="bg-ladrillo-dark px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-pampa">
+                        Finde
+                      </span>
+                    )}
+                  </span>
                   <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
                 </a>
               ))}
@@ -390,7 +441,23 @@ function SiteHeader({ agendaItems, serverNow }: { agendaItems: AgendaItem[]; ser
 const HERO_POSTER = '/hero/hero-poster.jpg';
 const HERO_LOGO_KEY = 'mataderos.heroLogo';
 
-function Hero() {
+const WEEKEND_HERO_TITLES: Record<'friday' | 'saturday' | 'sunday', string> = {
+  friday: 'Arranca el finde en Mataderos',
+  saturday: 'Sábado de peña, teatro y barrio',
+  sunday: 'Hoy se baila en la feria'
+};
+
+function Hero({
+  weekend,
+  weekendCount,
+  weekendSpotlight,
+  onCelebrate
+}: {
+  weekend: WeekendModeState;
+  weekendCount: number;
+  weekendSpotlight: AgendaItem | null;
+  onCelebrate: () => void;
+}) {
   const [videoSrc, setVideoSrc] = useState<string | null>(null);
 
   useEffect(() => {
@@ -426,8 +493,24 @@ function Hero() {
     else window.addEventListener('load', arm, { once: true });
   }, []);
 
+  const isWeekend = weekend.active;
+  const heroTitle = isWeekend
+    ? WEEKEND_HERO_TITLES[weekend.phase ?? 'sunday']
+    : 'El domingo se baila en la feria';
+  const heroSubtitle = isWeekend
+    ? weekendCount > 0
+      ? `${weekendCount} planes verificados hasta el domingo: feria, teatro independiente, música en vivo y cultura del barrio.`
+      : 'Feria, peña, teatro independiente, música en vivo y actividades verificadas del barrio.'
+    : 'Noticias, comercios, emprendedores, agenda y memoria del barrio.';
+
+  const spotlightStartTs = weekendSpotlight ? agendaTimestamps(weekendSpotlight).startTs : null;
+
   return (
-    <section id="inicio" className="hero-pin relative overflow-hidden bg-carbon">
+    <section
+      id="inicio"
+      data-mode={isWeekend ? 'finde' : 'semana'}
+      className="hero-pin relative overflow-hidden bg-carbon"
+    >
       <Image
         src={HERO_POSTER}
         alt="Pareja bailando en la Feria de Mataderos, con el público y el edificio de piedra de La Recova."
@@ -453,34 +536,127 @@ function Hero() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
-          background:
-            'linear-gradient(180deg, rgb(28 28 28 / 0.28) 0%, rgb(28 28 28 / 0.02) 36%, rgb(28 28 28 / 0.08) 58%, rgb(28 28 28 / 0.78) 100%)'
+          background: isWeekend
+            ? 'linear-gradient(180deg, rgb(28 28 28 / 0.36) 0%, rgb(28 28 28 / 0.06) 36%, rgb(28 28 28 / 0.16) 56%, rgb(28 28 28 / 0.86) 100%)'
+            : 'linear-gradient(180deg, rgb(28 28 28 / 0.28) 0%, rgb(28 28 28 / 0.02) 36%, rgb(28 28 28 / 0.08) 58%, rgb(28 28 28 / 0.78) 100%)'
         }}
       />
 
+      {isWeekend && (
+        <>
+          <div
+            aria-hidden="true"
+            className="weekend-hero-glow pointer-events-none absolute inset-0"
+            style={{
+              background:
+                'radial-gradient(ellipse 68% 55% at 18% 92%, rgb(181 80 45 / 0.42) 0%, rgb(30 86 49 / 0.22) 48%, transparent 78%)'
+            }}
+          />
+          <WeekendBunting />
+        </>
+      )}
+
       <div className="relative z-20 flex h-full flex-col justify-end px-[var(--gutter)] pb-5 pt-28 sm:pb-10">
-        <div className="hero-title max-w-[14rem] text-pampa sm:max-w-xl">
-          <p className="font-mono text-base">Mataderos · Comuna 9 · CABA</p>
-          <h1 className="mt-2 font-display text-[2.35rem] font-semibold uppercase leading-[0.9] tracking-tight sm:text-[clamp(3.25rem,6vw,5.75rem)]">
-            El domingo se baila en la feria
-          </h1>
-          <p className="mt-3 max-w-[28ch] font-serif text-lg italic leading-snug sm:max-w-none sm:text-2xl">
-            Noticias, comercios, emprendedores, agenda y memoria del barrio.
-          </p>
-          <div className="mt-4 flex flex-wrap gap-2">
-            <a
-              href="#agenda"
-              className="inline-flex min-h-[48px] items-center border border-pampa px-4 text-base font-semibold text-pampa hover:bg-pampa hover:text-carbon color-field"
-            >
-              Agenda de la semana
-            </a>
-            <Link
-              href="/sumate"
-              className="inline-flex min-h-[48px] items-center bg-pampa px-4 text-base font-semibold text-carbon hover:bg-pampa-surface color-field"
-            >
-              Sumate
-            </Link>
+        <div className="flex w-full flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+          <div className={`hero-title text-pampa ${isWeekend ? 'max-w-[20rem] sm:max-w-2xl' : 'max-w-[14rem] sm:max-w-xl'}`}>
+            {isWeekend ? (
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={onCelebrate}
+                  title="Tocar para lanzar papel picado"
+                  className="weekend-badge-shimmer inline-flex min-h-[44px] items-center gap-2 border border-pampa/45 bg-ladrillo-dark px-3.5 py-1.5 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-pampa transition-transform duration-200 hover:-translate-y-0.5 active:scale-95 sm:text-sm"
+                >
+                  <Sparkles className="h-3.5 w-3.5 shrink-0" strokeWidth={2} aria-hidden="true" />
+                  <span>Modo Finde · Mataderos</span>
+                </button>
+              </div>
+            ) : (
+              <p className="font-mono text-base">Mataderos · Comuna 9 · CABA</p>
+            )}
+
+            <h1 className="mt-2 font-display text-[2.35rem] font-semibold uppercase leading-[0.9] tracking-tight sm:text-[clamp(3.25rem,6vw,5.75rem)]">
+              {heroTitle}
+            </h1>
+
+            <p className="mt-3 max-w-[34ch] font-serif text-lg italic leading-snug sm:max-w-[46ch] sm:text-2xl">
+              {heroSubtitle}
+            </p>
+
+            <div className="mt-4 flex flex-wrap gap-2.5">
+              {isWeekend ? (
+                <>
+                  <a
+                    href="#agenda"
+                    className="inline-flex min-h-[48px] items-center gap-2 bg-pampa px-5 text-base font-semibold text-carbon transition-transform duration-200 hover:-translate-y-0.5 hover:bg-pampa-surface color-field"
+                  >
+                    <CalendarDays className="h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                    <span>Ver qué hay este finde</span>
+                  </a>
+                  <Link
+                    href="/agenda"
+                    className="inline-flex min-h-[48px] items-center gap-2 border border-pampa/55 bg-chicago/90 px-4 text-base font-semibold text-pampa transition-transform duration-200 hover:-translate-y-0.5 hover:bg-chicago color-field"
+                  >
+                    <span>Cartelera completa</span>
+                    <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                  </Link>
+                </>
+              ) : (
+                <>
+                  <a
+                    href="#agenda"
+                    className="inline-flex min-h-[48px] items-center border border-pampa px-4 text-base font-semibold text-pampa hover:bg-pampa hover:text-carbon color-field"
+                  >
+                    Agenda de la semana
+                  </a>
+                  <Link
+                    href="/sumate"
+                    className="inline-flex min-h-[48px] items-center bg-pampa px-4 text-base font-semibold text-carbon hover:bg-pampa-surface color-field"
+                  >
+                    Sumate
+                  </Link>
+                </>
+              )}
+            </div>
           </div>
+
+          {isWeekend && weekendSpotlight && spotlightStartTs && (
+            <div className="weekend-float-in hidden lg:block lg:max-w-sm lg:shrink-0">
+              <Link
+                href={`/agenda#${weekendSpotlight.id}`}
+                className="weekend-card-bob group block border border-pampa/40 bg-carbon/85 p-4 text-pampa backdrop-blur-[4px] transition-colors duration-200 hover:border-pampa"
+              >
+                <div className="flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-wider text-pampa/85">
+                  <span className="inline-flex items-center gap-2 font-semibold text-pampa">
+                    <span
+                      className="weekend-pulse-dot inline-block h-2 w-2 rounded-full bg-ladrillo"
+                      aria-hidden="true"
+                    />
+                    Destacado del finde
+                  </span>
+                  {weekendSpotlight.isFree && (
+                    <span className="bg-chicago px-2 py-0.5 text-[10px] font-semibold text-pampa">
+                      Gratis
+                    </span>
+                  )}
+                </div>
+                <p className="mt-2 font-display text-2xl font-semibold uppercase leading-[0.98] text-pampa">
+                  {weekendSpotlight.title}
+                </p>
+                <p className="mt-1.5 font-mono text-xs text-pampa/80">
+                  {weekendSpotlight.venueName} · {formatBaShortDate(spotlightStartTs)} · {weekendSpotlight.timeLabel}
+                </p>
+                <span className="mt-3 inline-flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-wide text-pampa">
+                  <span>Ver ficha en agenda</span>
+                  <ArrowRight
+                    className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1"
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
+                </span>
+              </Link>
+            </div>
+          )}
         </div>
       </div>
     </section>
@@ -602,12 +778,18 @@ function HeroLogoFlight() {
   );
 }
 
-function NewsCarousel({ notes }: { notes: HomeNote[] }) {
+function NewsCarousel({ notes, weekendMode = false }: { notes: HomeNote[]; weekendMode?: boolean }) {
   const scroller = useRef<HTMLDivElement>(null);
   if (notes.length === 0) return null;
 
   return (
-    <section id="noticias" aria-labelledby="noticias-titulo" className="relative z-10 border-t-8 border-chicago bg-pampa text-carbon">
+    <section
+      id="noticias"
+      aria-labelledby="noticias-titulo"
+      className={`relative z-10 bg-pampa text-carbon ${
+        weekendMode ? 'border-t border-carbon/20' : 'border-t-8 border-chicago'
+      }`}
+    >
       <div className="editorial-container pb-10 pt-10 sm:pb-16 sm:pt-16">
         <div className="mb-6 flex flex-wrap items-end justify-between gap-3 border-b border-carbon/20 pb-5">
           <div className="min-w-0">
@@ -715,10 +897,21 @@ function NewsCarousel({ notes }: { notes: HomeNote[] }) {
   );
 }
 
-function AgendaStrip({ agendaItems, serverNow }: { agendaItems: AgendaItem[]; serverNow: number }) {
+function AgendaStrip({
+  agendaItems,
+  serverNow,
+  weekendMode = false,
+  weekendWindow
+}: {
+  agendaItems: AgendaItem[];
+  serverNow: number;
+  weekendMode?: boolean;
+  weekendWindow?: { startTs: number; endTs: number };
+}) {
   const [now, setNow] = useState<number>(serverNow);
   const [selectedItemId, setSelectedItemId] = useState<string | null>(null);
   const [expanded, setExpanded] = useState(false);
+  const [scope, setScope] = useState<'weekend' | 'all'>(weekendMode ? 'weekend' : 'all');
 
   const mobileSpotlightRef = useRef<HTMLElement>(null);
   const desktopSpotlightRef = useRef<HTMLElement>(null);
@@ -727,7 +920,16 @@ function AgendaStrip({ agendaItems, serverNow }: { agendaItems: AgendaItem[]; se
     setNow(Date.now());
   }, []);
 
-  const quickList = useMemo(() => {
+  useEffect(() => {
+    setScope(weekendMode ? 'weekend' : 'all');
+  }, [weekendMode]);
+
+  const effectiveWindow = useMemo(
+    () => weekendWindow ?? baWeekendWindow(now),
+    [weekendWindow, now]
+  );
+
+  const allQuickList = useMemo(() => {
     const active = agendaItems.filter((item) => agendaStatus(item, now) !== 'past');
     const source = active.length > 0 ? active : agendaItems;
     return [...source].sort((a, b) => {
@@ -738,6 +940,28 @@ function AgendaStrip({ agendaItems, serverNow }: { agendaItems: AgendaItem[]; se
       return agendaTimestamps(a).startTs - agendaTimestamps(b).startTs;
     });
   }, [agendaItems, now]);
+
+  const weekendOnlyList = useMemo(() => {
+    return allQuickList
+      .filter((item) => {
+        const { startTs, endTs } = agendaTimestamps(item);
+        return startTs <= effectiveWindow.endTs && endTs >= effectiveWindow.startTs;
+      })
+      .sort((a, b) => {
+        const aSingle = !a.isMultiDay;
+        const bSingle = !b.isMultiDay;
+        if (aSingle && !bSingle) return -1;
+        if (!aSingle && bSingle) return 1;
+        if (a.featured && !b.featured) return -1;
+        if (!a.featured && b.featured) return 1;
+        return agendaTimestamps(a).startTs - agendaTimestamps(b).startTs;
+      });
+  }, [allQuickList, effectiveWindow]);
+
+  const quickList =
+    weekendMode && scope === 'weekend' && weekendOnlyList.length > 0
+      ? weekendOnlyList
+      : allQuickList;
 
   if (quickList.length === 0) return null;
 
@@ -778,45 +1002,100 @@ function AgendaStrip({ agendaItems, serverNow }: { agendaItems: AgendaItem[]; se
     <section
       id="agenda"
       aria-labelledby="agenda-titulo"
-      className="relative z-10 border-t border-carbon/20 bg-pampa-deep text-carbon"
+      className={`relative z-10 bg-pampa-deep text-carbon ${
+        weekendMode ? '' : 'border-t border-carbon/20'
+      }`}
     >
       <div className="editorial-container section-pad">
-        <div className="mb-6 flex flex-wrap items-end justify-between gap-4 border-b border-carbon/25 pb-5">
-          <div className="min-w-0">
-            <p className="font-mono text-base">
-              Diciembre 2026 y verano 2027 · {quickList.length} actividades con fuente
-            </p>
-            <h2
-              id="agenda-titulo"
-              className="mt-2 font-display text-[clamp(2rem,5vw,4rem)] font-semibold uppercase leading-[0.95]"
-            >
-              Agenda
-            </h2>
-          </div>
+        <WeekendReveal enabled={weekendMode} delayMs={0}>
+          <div className="mb-6 flex flex-wrap items-end justify-between gap-4 border-b border-carbon/25 pb-5">
+            <div className="min-w-0">
+              {weekendMode ? (
+                <p className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-ladrillo-dark sm:text-sm">
+                  <span
+                    className="weekend-pulse-dot inline-block h-2 w-2 rounded-full bg-ladrillo"
+                    aria-hidden="true"
+                  />
+                  <span>
+                    Modo Finde ·{' '}
+                    {weekendOnlyList.length > 0
+                      ? `${weekendOnlyList.length} actividades entre hoy y el domingo`
+                      : `${allQuickList.length} actividades con fuente`}
+                  </span>
+                </p>
+              ) : (
+                <p className="font-mono text-base">
+                  Diciembre 2026 y verano 2027 · {quickList.length} actividades con fuente
+                </p>
+              )}
+              <h2
+                id="agenda-titulo"
+                className="mt-2 font-display text-[clamp(2rem,5vw,4rem)] font-semibold uppercase leading-[0.95]"
+              >
+                {weekendMode ? 'Este finde en Mataderos' : 'Agenda'}
+              </h2>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              aria-expanded={expanded}
-              onClick={() => setExpanded((value) => !value)}
-              className="inline-flex min-h-[48px] items-center gap-2 rounded-[4px] border border-carbon px-4 text-base font-semibold text-carbon hover:bg-carbon hover:text-pampa color-field"
-            >
-              {expanded ? 'Ver cartelera' : 'Vista rápida'}
-            </button>
-            <Link
-              href="/agenda"
-              className="inline-flex min-h-[48px] items-center gap-2 rounded-[4px] bg-chicago px-4 text-base font-semibold text-pampa hover:bg-chicago-dark color-field"
-            >
-              Ver agenda completa
-              <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
-            </Link>
+              {weekendMode && weekendOnlyList.length > 0 && (
+                <div className="mt-3.5 flex flex-wrap gap-2" role="group" aria-label="Alcance de la agenda">
+                  <button
+                    type="button"
+                    aria-pressed={scope === 'weekend'}
+                    onClick={() => {
+                      setScope('weekend');
+                      setSelectedItemId(null);
+                    }}
+                    className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-[4px] border px-3.5 text-sm font-semibold color-field ${
+                      scope === 'weekend'
+                        ? 'border-ladrillo-dark bg-ladrillo-dark text-pampa'
+                        : 'border-carbon/35 bg-pampa text-carbon hover:border-carbon'
+                    }`}
+                  >
+                    <CalendarDays className="h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                    Este finde ({weekendOnlyList.length})
+                  </button>
+                  <button
+                    type="button"
+                    aria-pressed={scope === 'all'}
+                    onClick={() => {
+                      setScope('all');
+                      setSelectedItemId(null);
+                    }}
+                    className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-[4px] border px-3.5 text-sm font-semibold color-field ${
+                      scope === 'all'
+                        ? 'border-carbon bg-carbon text-pampa'
+                        : 'border-carbon/35 bg-pampa text-carbon hover:border-carbon'
+                    }`}
+                  >
+                    Toda la agenda ({allQuickList.length})
+                  </button>
+                </div>
+              )}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                aria-expanded={expanded}
+                onClick={() => setExpanded((value) => !value)}
+                className="inline-flex min-h-[48px] items-center gap-2 rounded-[4px] border border-carbon px-4 text-base font-semibold text-carbon hover:bg-carbon hover:text-pampa color-field"
+              >
+                {expanded ? 'Ver cartelera' : 'Vista rápida'}
+              </button>
+              <Link
+                href="/agenda"
+                className="inline-flex min-h-[48px] items-center gap-2 rounded-[4px] bg-chicago px-4 text-base font-semibold text-pampa hover:bg-chicago-dark color-field"
+              >
+                Ver agenda completa
+                <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+              </Link>
+            </div>
           </div>
-        </div>
+        </WeekendReveal>
 
         {!expanded ? (
           <>
             {/* MOBILE (< lg): Ficha compacta del destacado + lista cronológica unificada */}
-            <div className="space-y-4 lg:hidden">
+            <WeekendReveal enabled={weekendMode} delayMs={90} className="space-y-4 lg:hidden">
               <article
                 ref={mobileSpotlightRef}
                 aria-live="polite"
@@ -1074,17 +1353,18 @@ function AgendaStrip({ agendaItems, serverNow }: { agendaItems: AgendaItem[]; se
                   </Link>
                 </div>
               </aside>
-            </div>
+            </WeekendReveal>
 
             {/* DESKTOP (lg+): Cartelera 6/6 equilibrada sin pestañas (Spotlight compacto + 7 fechas en agenda) */}
             <div className="hidden lg:block">
               <div className="grid grid-cols-12 items-stretch gap-6">
                 {/* Columna izquierda (6 cols): Evento en primer plano compacto */}
-                <article
-                  ref={desktopSpotlightRef}
-                  aria-live="polite"
-                  className="col-span-6 flex flex-col justify-between border border-carbon bg-pampa-surface scroll-mt-36"
-                >
+                <WeekendReveal enabled={weekendMode} delayMs={60} className="col-span-6 flex">
+                  <article
+                    ref={desktopSpotlightRef}
+                    aria-live="polite"
+                    className="flex w-full flex-col justify-between border border-carbon bg-pampa-surface scroll-mt-36 transition-transform duration-300 hover:-translate-y-0.5"
+                  >
                   <div>
                     {featuredPhoto ? (
                       <figure className="border-b border-carbon/20">
@@ -1223,18 +1503,20 @@ function AgendaStrip({ agendaItems, serverNow }: { agendaItems: AgendaItem[]; se
                     )}
                     {featuredItem.venueId === 'el-plata' && <ElPlataInstagramLink />}
                   </div>
-                </article>
+                  </article>
+                </WeekendReveal>
 
                 {/* Columna derecha (6 cols): Radar cronológico con 7 actividades proporcionadas */}
-                <aside
-                  aria-label="Próximas actividades en el barrio"
-                  className="col-span-6 flex flex-col justify-between border border-carbon bg-pampa-surface"
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-2 border-b border-carbon bg-carbon px-5 py-3 text-pampa">
-                      <span className="font-mono text-xs font-semibold uppercase tracking-wider">
-                        En cartelera y próximos días
-                      </span>
+                <WeekendReveal enabled={weekendMode} delayMs={180} className="col-span-6 flex">
+                  <aside
+                    aria-label="Próximas actividades en el barrio"
+                    className="flex w-full flex-col justify-between border border-carbon bg-pampa-surface"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-2 border-b border-carbon bg-carbon px-5 py-3 text-pampa">
+                        <span className="font-mono text-xs font-semibold uppercase tracking-wider">
+                          {weekendMode && scope === 'weekend' ? 'Cartelera de este finde' : 'En cartelera y próximos días'}
+                        </span>
                       <span className="font-mono text-xs text-pampa/75">
                         Clic para ver ficha
                       </span>
@@ -1324,7 +1606,8 @@ function AgendaStrip({ agendaItems, serverNow }: { agendaItems: AgendaItem[]; se
                       <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
                     </Link>
                   </div>
-                </aside>
+                  </aside>
+                </WeekendReveal>
               </div>
             </div>
           </>
@@ -1935,18 +2218,99 @@ export default function PortalClient({
   agendaItems,
   serverNow
 }: PortalClientProps) {
+  const [now, setNow] = useState<number>(serverNow);
+  const [weekend, setWeekend] = useState<WeekendModeState>(() => getBaWeekendMode(serverNow));
+  const [confettiBurst, setConfettiBurst] = useState(0);
+
+  useEffect(() => {
+    const currentNow = Date.now();
+    const override = new URLSearchParams(window.location.search).get('modo');
+    setNow(currentNow);
+    setWeekend(getBaWeekendMode(currentNow, override));
+  }, []);
+
+  const weekendWindow = useMemo(() => baWeekendWindow(now), [now]);
+
+  const { weekendCount, weekendFreeCount, weekendSpotlight } = useMemo(() => {
+    const active = agendaItems.filter((item) => agendaStatus(item, now) !== 'past');
+    const inWeekend = active.filter((item) => {
+      const { startTs, endTs } = agendaTimestamps(item);
+      return startTs <= weekendWindow.endTs && endTs >= weekendWindow.startTs;
+    });
+    const sorted = [...inWeekend].sort((a, b) => {
+      const aFeria = a.category === 'Feria' ? 1 : 0;
+      const bFeria = b.category === 'Feria' ? 1 : 0;
+      if (aFeria !== bFeria) return bFeria - aFeria;
+      const aFeatured = a.featured ? 1 : 0;
+      const bFeatured = b.featured ? 1 : 0;
+      if (aFeatured !== bFeatured) return bFeatured - aFeatured;
+      const aSingle = !a.isMultiDay ? 1 : 0;
+      const bSingle = !b.isMultiDay ? 1 : 0;
+      if (aSingle !== bSingle) return bSingle - aSingle;
+      return agendaTimestamps(a).startTs - agendaTimestamps(b).startTs;
+    });
+    const fallbackUpcoming = active.find((item) => item.featured) ?? active[0] ?? null;
+
+    return {
+      weekendCount: inWeekend.length,
+      weekendFreeCount: inWeekend.filter((item) => item.isFree).length,
+      weekendSpotlight: sorted[0] ?? fallbackUpcoming
+    };
+  }, [agendaItems, now, weekendWindow]);
+
+  const marqueeItems = useMemo(() => {
+    const dayTag =
+      weekend.phase === 'friday'
+        ? 'ARRANCA EL FINDE EN MATADEROS'
+        : weekend.phase === 'saturday'
+          ? 'SÁBADO DE FIESTA EN MATADEROS'
+          : 'DOMINGO DE FERIA EN MATADEROS';
+    const items = [
+      dayTag,
+      weekendCount > 0 ? `${weekendCount} PLANES VERIFICADOS ESTE FINDE` : 'CARTELERA VERIFICADA DEL BARRIO',
+      weekendFreeCount > 0 ? `${weekendFreeCount} ACTIVIDADES GRATIS` : 'ENTRADA LIBRE Y SALAS DEL BARRIO',
+      weekendSpotlight ? `${weekendSpotlight.title.toUpperCase()} · ${weekendSpotlight.venueName.toUpperCase()}` : 'FERIA, TEATRO Y PEÑA',
+      'COMUNA 9 EN MOVIMIENTO'
+    ];
+    return items;
+  }, [weekend.phase, weekendCount, weekendFreeCount, weekendSpotlight]);
+
   return (
-    <div className="relative min-h-screen bg-pampa pb-[64px] text-carbon lg:pb-0">
+    <div
+      data-mode={weekend.active ? 'finde' : 'semana'}
+      className="relative min-h-screen bg-pampa pb-[64px] text-carbon lg:pb-0"
+    >
       <a href="#contenido" className="skip-link">
         Saltar al contenido
       </a>
-      <SiteHeader agendaItems={agendaItems} serverNow={serverNow} />
+      <WeekendConfettiCanvas active={weekend.active} burstKey={confettiBurst} />
+      <SiteHeader agendaItems={agendaItems} serverNow={serverNow} weekendActive={weekend.active} />
       <HeroLogoFlight />
       <main id="contenido" className="min-w-0">
-        <Hero />
+        <Hero
+          weekend={weekend}
+          weekendCount={weekendCount}
+          weekendSpotlight={weekendSpotlight}
+          onCelebrate={() => setConfettiBurst((n) => n + 1)}
+        />
+        {weekend.active && <WeekendMarquee items={marqueeItems} />}
         <div className="relative z-10">
-          <NewsCarousel notes={notes} />
-          <AgendaStrip agendaItems={agendaItems} serverNow={serverNow} />
+          {weekend.active ? (
+            <>
+              <AgendaStrip
+                agendaItems={agendaItems}
+                serverNow={serverNow}
+                weekendMode
+                weekendWindow={weekendWindow}
+              />
+              <NewsCarousel notes={notes} weekendMode />
+            </>
+          ) : (
+            <>
+              <NewsCarousel notes={notes} />
+              <AgendaStrip agendaItems={agendaItems} serverNow={serverNow} />
+            </>
+          )}
           <ViviBand />
           <ArchiveCarousel />
           <SumateBand />

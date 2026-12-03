@@ -112,6 +112,7 @@ export function AgendaHero({
   weekendCount,
   freeCount,
   inProgressCount,
+  weekendMode = false,
   weekendOnly,
   freeOnly,
   onOpenEvent,
@@ -124,6 +125,7 @@ export function AgendaHero({
   weekendCount: number;
   freeCount: number;
   inProgressCount: number;
+  weekendMode?: boolean;
   weekendOnly: boolean;
   freeOnly: boolean;
   onOpenEvent: (id: string) => void;
@@ -138,7 +140,10 @@ export function AgendaHero({
     <section
       aria-labelledby="agenda-hero-titulo"
       data-surface="dark"
-      className="grain-surface relative overflow-hidden border-b-4 border-chicago bg-carbon text-pampa"
+      data-mode={weekendMode ? 'finde' : 'semana'}
+      className={`grain-surface relative overflow-hidden border-b-4 bg-carbon text-pampa ${
+        weekendMode ? 'border-ladrillo' : 'border-chicago'
+      }`}
     >
       {/* Fondo fotográfico atmosférico con movimiento ambiental suave (GPU) */}
       {leadPhoto && (
@@ -162,6 +167,15 @@ export function AgendaHero({
                 'linear-gradient(105deg, rgb(28 28 28 / 0.94) 0%, rgb(28 28 28 / 0.82) 52%, rgb(28 28 28 / 0.72) 100%)'
             }}
           />
+          {weekendMode && (
+            <div
+              className="weekend-hero-glow absolute inset-0"
+              style={{
+                background:
+                  'radial-gradient(ellipse 65% 65% at 15% 85%, rgb(181 80 45 / 0.32) 0%, transparent 72%)'
+              }}
+            />
+          )}
         </div>
       )}
 
@@ -179,9 +193,21 @@ export function AgendaHero({
         <div className="mt-1 grid items-end gap-7 lg:mt-3 lg:grid-cols-12 lg:gap-10">
           {/* Columna editorial izquierda */}
           <div className="min-w-0 lg:col-span-7">
-            <p className="font-mono text-xs uppercase tracking-[0.14em] text-pampa/85 sm:text-sm">
-              Cartelera verificada · Diciembre 2026 y verano 2027
-            </p>
+            {weekendMode ? (
+              <div className="flex flex-wrap items-center gap-2.5">
+                <span className="weekend-badge-shimmer inline-flex items-center gap-1.5 border border-pampa/40 bg-ladrillo-dark px-2.5 py-1 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-pampa">
+                  <Sparkles className="h-3.5 w-3.5 shrink-0" strokeWidth={2} aria-hidden="true" />
+                  Modo Finde activo
+                </span>
+                <p className="font-mono text-xs uppercase tracking-[0.14em] text-pampa/85 sm:text-sm">
+                  Cartelera verificada
+                </p>
+              </div>
+            ) : (
+              <p className="font-mono text-xs uppercase tracking-[0.14em] text-pampa/85 sm:text-sm">
+                Cartelera verificada · Diciembre 2026 y verano 2027
+              </p>
+            )}
             <h1
               id="agenda-hero-titulo"
               className="mt-2 font-display text-[clamp(2.75rem,7.2vw,4.85rem)] font-semibold uppercase leading-[0.89] tracking-[-0.015em] text-pampa"
@@ -242,7 +268,9 @@ export function AgendaHero({
                   className={`inline-flex min-h-[48px] items-center gap-1.5 rounded-[4px] border px-4 text-sm font-semibold color-field sm:text-base ${
                     weekendOnly
                       ? 'border-pampa bg-chicago text-pampa'
-                      : 'border-pampa/50 text-pampa hover:border-pampa hover:bg-pampa/10'
+                      : weekendMode
+                        ? 'border-pampa/55 bg-ladrillo-dark text-pampa hover:bg-ladrillo'
+                        : 'border-pampa/50 text-pampa hover:border-pampa hover:bg-pampa/10'
                   }`}
                 >
                   <CalendarDays className="h-4 w-4 shrink-0" strokeWidth={1.6} aria-hidden="true" />

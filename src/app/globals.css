@@ -246,6 +246,180 @@ body {
   }
 }
 
+/* ------------------------------------------------------------------ */
+/* Modo Fin de Semana: movimiento festivo 100% GPU                     */
+/* ------------------------------------------------------------------ */
+
+.rail-ticker-fast .rail-ticker-track {
+  animation-duration: 26s;
+}
+
+.weekend-bunting-enter {
+  animation: weekend-bunting-drop 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes weekend-bunting-drop {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.weekend-bunting-flag {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  animation: weekend-flag-sway var(--sway-dur, 3.2s) ease-in-out var(--sway-delay, 0s) infinite alternate;
+}
+
+@keyframes weekend-flag-sway {
+  from {
+    transform: rotate(-5deg) skewX(-2deg);
+  }
+  to {
+    transform: rotate(6deg) skewX(2.5deg);
+  }
+}
+
+.weekend-hero-glow {
+  animation: weekend-glow-breathe 6.5s ease-in-out infinite alternate;
+  will-change: opacity, transform;
+}
+
+@keyframes weekend-glow-breathe {
+  from {
+    opacity: 0.45;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  to {
+    opacity: 0.85;
+    transform: scale(1.08) translate3d(1.5%, -1.5%, 0);
+  }
+}
+
+.weekend-badge-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.weekend-badge-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 20%, rgb(243 233 210 / 0.34) 50%, transparent 80%);
+  transform: translate3d(-120%, 0, 0);
+  animation: weekend-shimmer 3.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  pointer-events: none;
+}
+
+@keyframes weekend-shimmer {
+  0%,
+  55% {
+    transform: translate3d(-120%, 0, 0);
+  }
+  100% {
+    transform: translate3d(130%, 0, 0);
+  }
+}
+
+.weekend-float-in {
+  animation: weekend-float-enter 680ms cubic-bezier(0.16, 1, 0.3, 1) var(--stagger, 120ms) both;
+}
+
+@keyframes weekend-float-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.weekend-card-bob {
+  animation: weekend-bob 4.4s ease-in-out 900ms infinite alternate;
+  will-change: transform;
+}
+
+.weekend-card-bob:hover,
+.weekend-card-bob:focus-within {
+  animation-play-state: paused;
+}
+
+@keyframes weekend-bob {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+.weekend-marquee {
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.weekend-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: rail-ticker 22s linear infinite;
+  will-change: transform;
+}
+
+.weekend-marquee:hover .weekend-marquee-track,
+.weekend-marquee:focus-within .weekend-marquee-track,
+.weekend-marquee.is-held .weekend-marquee-track {
+  animation-play-state: paused;
+}
+
+.weekend-pulse-dot {
+  position: relative;
+}
+
+.weekend-pulse-dot::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 9999px;
+  background: currentColor;
+  opacity: 0.45;
+  animation: weekend-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes weekend-ping {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.55;
+  }
+  80%,
+  100% {
+    transform: scale(2.15);
+    opacity: 0;
+  }
+}
+
+.weekend-reveal {
+  transition:
+    opacity 540ms cubic-bezier(0.16, 1, 0.3, 1) var(--stagger, 0ms),
+    transform 540ms cubic-bezier(0.16, 1, 0.3, 1) var(--stagger, 0ms);
+  will-change: opacity, transform;
+}
+
+.weekend-reveal[data-revealed='false'] {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0) scale(0.985);
+}
+
+.weekend-reveal[data-revealed='true'] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -265,13 +439,22 @@ body {
   }
 
   .hero-title,
-  .agenda-card-reveal {
+  .agenda-card-reveal,
+  .weekend-bunting-enter,
+  .weekend-float-in,
+  .weekend-reveal,
+  .weekend-reveal[data-revealed='false'] {
     opacity: 1 !important;
     animation: none !important;
     transform: none !important;
   }
 
-  .agenda-hero-ambient {
+  .agenda-hero-ambient,
+  .weekend-bunting-flag,
+  .weekend-hero-glow,
+  .weekend-card-bob,
+  .weekend-badge-shimmer::after,
+  .weekend-pulse-dot::after {
     animation: none !important;
     transform: none !important;
   }
@@ -280,17 +463,20 @@ body {
     scroll-snap-type: none;
   }
 
-  .rail-ticker {
+  .rail-ticker,
+  .weekend-marquee {
     overflow-x: auto;
     touch-action: pan-x pan-y;
   }
 
-  .rail-ticker-track {
+  .rail-ticker-track,
+  .weekend-marquee-track {
     animation: none !important;
     transform: none !important;
   }
 
-  .rail-ticker-set[aria-hidden='true'] {
+  .rail-ticker-set[aria-hidden='true'],
+  .weekend-marquee-set[aria-hidden='true'] {
     display: none;
   }
 }

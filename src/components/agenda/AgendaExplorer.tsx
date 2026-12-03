@@ -37,6 +37,7 @@ import {
   formatBaDayMonth,
   formatBaShortDate,
   formatBaTime,
+  getBaWeekendMode,
   type AgendaStatus
 } from '@/lib/agenda';
 import { ElPlataInstagramLink } from '@/components/ElPlataInstagramLink';
@@ -503,6 +504,9 @@ export function AgendaExplorer({
   serverNow: number;
 }) {
   const [now, setNow] = useState<number>(serverNow);
+  const [weekendModeActive, setWeekendModeActive] = useState<boolean>(
+    () => getBaWeekendMode(serverNow).active
+  );
   const [query, setQuery] = useState('');
   const [venueFilter, setVenueFilter] = useState<string>('all');
   const [categoryFilter, setCategoryFilter] = useState<string>('all');
@@ -519,7 +523,10 @@ export function AgendaExplorer({
   const openedViaPush = useRef(false);
 
   useEffect(() => {
-    setNow(Date.now());
+    const currentNow = Date.now();
+    const override = new URLSearchParams(window.location.search).get('modo');
+    setNow(currentNow);
+    setWeekendModeActive(getBaWeekendMode(currentNow, override).active);
   }, []);
 
   /* Altura real de la barra sticky para anclar los encabezados de día debajo. */
@@ -733,6 +740,7 @@ export function AgendaExplorer({
         weekendCount={weekendCount}
         freeCount={freeCount}
         inProgressCount={inProgressCount}
+        weekendMode={weekendModeActive}
         weekendOnly={weekendOnly}
         freeOnly={freeOnly}
         onOpenEvent={openEvent}

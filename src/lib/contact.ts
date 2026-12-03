@@ -8,7 +8,7 @@ export const OPERATOR_URL = 'https://atipikadigital.com';
 
 export function portalUrl(path = ''): string {
   const clean = path.trim();
-  if (!clean || clean === '/') return PORTAL_URL;
+  if (!clean || clean === '/') return `${PORTAL_URL}/`;
   return `${PORTAL_URL}${clean.startsWith('/') ? clean : `/${clean}`}`;
 }
 

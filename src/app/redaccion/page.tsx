@@ -20,6 +20,7 @@ import {
   newsTipWhatsappUrl,
   portalUrl
 } from '@/lib/contact';
+import { PORTAL_SITE_NAME, portalOrganizationJsonLd } from '@/lib/seo';
 
 export const metadata: Metadata = {
   title: 'Redacción abierta · Enviá un dato o evento · Mataderos.ar',
@@ -31,6 +32,7 @@ export const metadata: Metadata = {
     description:
       'Participá acercando eventos o noticias del barrio. Recepción gratuita y verificación periodística previa antes de publicar.',
     url: portalUrl('/redaccion'),
+    siteName: PORTAL_SITE_NAME,
     locale: 'es_AR',
     type: 'website',
     images: [
@@ -59,22 +61,11 @@ const JSON_LD = {
       name: 'Redacción abierta · Mataderos.ar',
       url: portalUrl('/redaccion'),
       inLanguage: 'es-AR',
+      isPartOf: { '@id': portalUrl('/#website') },
       description:
         'Canal editorial para enviar propuestas de eventos barriales y datos periodísticos de Mataderos y Comuna 9 con verificación previa.'
     },
-    {
-      '@type': 'NewsMediaOrganization',
-      name: 'Mataderos.ar',
-      url: portalUrl(),
-      publishingPrinciples: portalUrl('/redaccion#criterios'),
-      contactPoint: {
-        '@type': 'ContactPoint',
-        contactType: 'editorial',
-        email: PORTAL_EMAIL,
-        areaServed: 'Mataderos, Comuna 9, Ciudad Autónoma de Buenos Aires',
-        availableLanguage: 'es-AR'
-      }
-    },
+    portalOrganizationJsonLd(),
     {
       '@type': 'BreadcrumbList',
       itemListElement: [

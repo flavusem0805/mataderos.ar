@@ -4,9 +4,17 @@ import { ArrowRight } from 'lucide-react';
 import { NotaFrame } from '@/components/notas/NotaFrame';
 import { EmprendedoresDirectory } from '@/components/emprendedores/EmprendedoresDirectory';
 import { portalUrl } from '@/lib/contact';
+import { PORTAL_SITE_NAME } from '@/lib/seo';
 import { fetchEmprendedores } from '@/lib/supabase';
 
 export const revalidate = 300;
+
+const EMPRENDEDORES_OG_IMAGE = {
+  url: '/notas/frente-recova.jpg',
+  width: 1200,
+  height: 800,
+  alt: 'Emprendedores y puestos verificados de la Feria de Mataderos'
+};
 
 export const metadata: Metadata = {
   title: 'Emprendedores del barrio verificados · Mataderos.ar',
@@ -18,9 +26,45 @@ export const metadata: Metadata = {
     description:
       'Puestos de la Feria de Mataderos, artesanos y emprendimientos verificados del barrio.',
     url: portalUrl('/emprendedores'),
+    siteName: PORTAL_SITE_NAME,
     locale: 'es_AR',
-    type: 'website'
+    type: 'website',
+    images: [EMPRENDEDORES_OG_IMAGE]
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Emprendedores del barrio verificados · Mataderos.ar',
+    description:
+      'Puestos de la Feria de Mataderos, artesanos y emprendimientos verificados del barrio.',
+    images: [EMPRENDEDORES_OG_IMAGE.url]
   }
+};
+
+const JSON_LD = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'CollectionPage',
+      name: 'Emprendedores del barrio verificados · Mataderos.ar',
+      description:
+        'Directorio de feriantes, artesanos y emprendedores verificados de la Feria de Mataderos y la Comuna 9.',
+      url: portalUrl('/emprendedores'),
+      inLanguage: 'es-AR',
+      isPartOf: { '@id': portalUrl('/#website') }
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Inicio', item: portalUrl() },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: 'Emprendedores',
+          item: portalUrl('/emprendedores')
+        }
+      ]
+    }
+  ]
 };
 
 export default async function EmprendedoresPage() {
@@ -28,6 +72,10 @@ export default async function EmprendedoresPage() {
 
   return (
     <NotaFrame>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
+      />
       <section className="section-pad border-b border-carbon/15 bg-pampa">
         <div className="editorial-container">
           <nav aria-label="Miga de pan" className="font-mono text-base text-chicago">

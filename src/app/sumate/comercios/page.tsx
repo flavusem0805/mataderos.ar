@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { SumateExperience } from '@/components/sumate/SumateExperience';
 import { SUMATE_FAQ, SUMATE_PROFILES } from '@/content/sumate';
 import { portalUrl } from '@/lib/contact';
+import { PORTAL_SITE_NAME } from '@/lib/seo';
 import { fetchTakenSlugs } from '@/lib/supabase';
 
 export const revalidate = 300;
@@ -17,6 +18,7 @@ export const metadata: Metadata = {
     description:
       'Tu lugar gratis en Mataderos.ar con fotos reales, promos semanales, eventos en cartelera e historia de tu local.',
     url: portalUrl('/sumate/comercios'),
+    siteName: PORTAL_SITE_NAME,
     locale: 'es_AR',
     type: 'website',
     images: [
@@ -27,6 +29,13 @@ export const metadata: Metadata = {
         alt: 'Comercios del barrio — Sumate a Mataderos.ar'
       }
     ]
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Comercios del barrio | Sumate a Mataderos.ar',
+    description:
+      'Comercios y servicios de Mataderos: sumate gratis a la Primera Ronda con horarios, ofertas, eventos en Agenda e historias.',
+    images: ['/sumate/og-sumate.jpg']
   }
 };
 

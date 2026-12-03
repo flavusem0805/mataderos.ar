@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { NotaFrame } from '@/components/notas/NotaFrame';
 import { portalUrl } from '@/lib/contact';
 import { FOTOS } from '@/lib/notas/media';
+import { DEFAULT_OG_IMAGE, PORTAL_SITE_NAME } from '@/lib/seo';
 
 // Nota interna: FOTO_SIN_FICHA (public/notas/feria-puestos.jpg) no se publica.
 // La ficha exacta no está confirmada. El registro queda en src/lib/notas/media.ts.
@@ -17,8 +18,16 @@ export const metadata: Metadata = {
     title: 'Fotos y licencias · Notas de Mataderos',
     description: 'Créditos de las fotografías publicadas en las notas de Mataderos.ar.',
     url: portalUrl('/notas/creditos'),
+    siteName: PORTAL_SITE_NAME,
     locale: 'es_AR',
-    type: 'website'
+    type: 'website',
+    images: [DEFAULT_OG_IMAGE]
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Fotos y licencias · Notas de Mataderos',
+    description: 'Créditos de las fotografías publicadas en las notas de Mataderos.ar.',
+    images: [DEFAULT_OG_IMAGE.url]
   }
 };
 

@@ -11,6 +11,7 @@ import {
   getEmprendedores,
   LOCATION_TYPE_LABELS
 } from '@/lib/emprendedores';
+import { PORTAL_SITE_NAME } from '@/lib/seo';
 import { fetchEmprendedorBySlug } from '@/lib/supabase';
 
 export const revalidate = 300;
@@ -40,9 +41,16 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       title: `${emprendedor.displayName} · Emprendedores verificados · Mataderos.ar`,
       description: emprendedor.tagline,
       url,
+      siteName: PORTAL_SITE_NAME,
       locale: 'es_AR',
       type: 'website',
       images: [{ url: emprendedor.heroImage, alt: emprendedor.heroAlt }]
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${emprendedor.displayName} · Emprendedores · Mataderos.ar`,
+      description: emprendedor.tagline,
+      images: [emprendedor.heroImage]
     }
   };
 }
@@ -61,39 +69,46 @@ export default async function EmprendedorDetailPage({ params }: PageProps) {
     Boolean
   ) as string[];
 
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': item.locationType === 'solo_redes' ? 'Person' : 'LocalBusiness',
-        name: item.displayName,
-        description: item.offerText,
-        url,
-        areaServed: 'Mataderos, Comuna 9, CABA',
-        ...(sameAs.length > 0 ? { sameAs } : {})
-      },
-      {
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Inicio', item: portalUrl() },
+  const jsonLd = item.isDemo
+    ? null
+    : {
+        '@context': 'https://schema.org',
+        '@graph': [
           {
-            '@type': 'ListItem',
-            position: 2,
-            name: 'Emprendedores',
-            item: portalUrl('/emprendedores')
+            '@type': item.locationType === 'solo_redes' ? 'Person' : 'LocalBusiness',
+            name: item.displayName,
+            description: item.offerText,
+            url,
+            image: item.heroImage.startsWith('http')
+              ? item.heroImage
+              : portalUrl(item.heroImage),
+            areaServed: 'Mataderos, Comuna 9, CABA',
+            ...(sameAs.length > 0 ? { sameAs } : {})
           },
-          { '@type': 'ListItem', position: 3, name: item.displayName, item: url }
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Inicio', item: portalUrl() },
+              {
+                '@type': 'ListItem',
+                position: 2,
+                name: 'Emprendedores',
+                item: portalUrl('/emprendedores')
+              },
+              { '@type': 'ListItem', position: 3, name: item.displayName, item: url }
+            ]
+          }
         ]
-      }
-    ]
-  };
+      };
 
   return (
     <NotaFrame>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      {jsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+      )}
 
       <article className="bg-pampa">
         {item.isDemo && (

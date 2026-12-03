@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { SumateExperience } from '@/components/sumate/SumateExperience';
 import { resolveSumateProfile, SUMATE_FAQ, SUMATE_PROFILES } from '@/content/sumate';
 import { portalUrl } from '@/lib/contact';
+import { PORTAL_SITE_NAME } from '@/lib/seo';
 import { fetchTakenSlugs } from '@/lib/supabase';
 
 export const revalidate = 300;
@@ -17,6 +18,7 @@ export const metadata: Metadata = {
     description:
       'Sin necesidad de local a la calle: catálogo para WhatsApp, QR de puesto, eventos en la Agenda y entrevistas en Notas.',
     url: portalUrl('/sumate/emprendedores'),
+    siteName: PORTAL_SITE_NAME,
     locale: 'es_AR',
     type: 'website',
     images: [
@@ -27,6 +29,13 @@ export const metadata: Metadata = {
         alt: 'Emprendedores y feriantes — Sumate a Mataderos.ar'
       }
     ]
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Emprendedores y feriantes | Sumate a Mataderos.ar',
+    description:
+      'Puestos de la Feria de Mataderos, artesanos y oficios del barrio: identidad digital gratis con catálogo, QR y Agenda.',
+    images: ['/sumate/og-sumate.jpg']
   }
 };
 

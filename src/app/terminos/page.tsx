@@ -10,6 +10,7 @@ import {
   portalUrl,
   whatsappUrl
 } from '@/lib/contact';
+import { DEFAULT_OG_IMAGE, PORTAL_SITE_NAME } from '@/lib/seo';
 
 export const metadata: Metadata = {
   title: 'Términos y condiciones · Mataderos.ar',
@@ -21,8 +22,16 @@ export const metadata: Metadata = {
     title: 'Términos y condiciones · Mataderos.ar',
     description: 'Condiciones de uso del portal barrial Mataderos.ar.',
     url: portalUrl('/terminos'),
+    siteName: PORTAL_SITE_NAME,
     locale: 'es_AR',
-    type: 'website'
+    type: 'website',
+    images: [DEFAULT_OG_IMAGE]
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Términos y condiciones · Mataderos.ar',
+    description: 'Condiciones de uso del portal barrial Mataderos.ar.',
+    images: [DEFAULT_OG_IMAGE.url]
   }
 };
 

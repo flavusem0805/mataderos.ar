@@ -23,6 +23,7 @@ import {
   type NotaResuelta
 } from '@/lib/notas';
 import type { Foto } from '@/lib/notas/media';
+import { PORTAL_SITE_NAME } from '@/lib/seo';
 
 const PRIMERA_FOTO = NOTAS.find((nota) => nota.image)?.image;
 const PORTADA_OG = PRIMERA_FOTO
@@ -39,6 +40,7 @@ export const metadata: Metadata = {
     description:
       'Actualidad, historia, feria, patrimonio y cultura de Mataderos, Comuna 9. Guías del barrio y notas, de la más reciente a la más antigua.',
     url: portalUrl('/notas'),
+    siteName: PORTAL_SITE_NAME,
     locale: 'es_AR',
     type: 'website',
     images: [PORTADA_OG]
@@ -114,20 +116,33 @@ export default function NotasIndexPage() {
 
   const json = {
     '@context': 'https://schema.org',
-    '@type': 'CollectionPage',
-    name: 'Notas de Mataderos',
-    description: 'Actualidad, historia, feria, patrimonio y cultura de Mataderos.',
-    inLanguage: 'es-AR',
-    url: portalUrl('/notas'),
-    mainEntity: {
-      '@type': 'ItemList',
-      itemListElement: NOTAS.map((nota, index) => ({
-        '@type': 'ListItem',
-        position: index + 1,
-        name: nota.title,
-        url: canonicalNota(nota.slug)
-      }))
-    }
+    '@graph': [
+      {
+        '@type': 'CollectionPage',
+        name: 'Notas de Mataderos',
+        description: 'Actualidad, historia, feria, patrimonio y cultura de Mataderos.',
+        inLanguage: 'es-AR',
+        url: portalUrl('/notas'),
+        isPartOf: { '@id': portalUrl('/#website') },
+        mainEntity: {
+          '@type': 'ItemList',
+          numberOfItems: NOTAS.length,
+          itemListElement: NOTAS.map((nota, index) => ({
+            '@type': 'ListItem',
+            position: index + 1,
+            name: nota.title,
+            url: canonicalNota(nota.slug)
+          }))
+        }
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Inicio', item: portalUrl() },
+          { '@type': 'ListItem', position: 2, name: 'Notas', item: portalUrl('/notas') }
+        ]
+      }
+    ]
   };
 
   return (

@@ -3,6 +3,7 @@ import { NotaFrame } from '@/components/notas/NotaFrame';
 import { AgendaExplorer } from '@/components/agenda/AgendaExplorer';
 import { RedaccionAbiertaBand } from '@/components/RedaccionAbiertaBand';
 import { portalUrl } from '@/lib/contact';
+import { buildAgendaJsonLd, PORTAL_SITE_NAME } from '@/lib/seo';
 import { fetchAgendaItems } from '@/lib/supabase';
 
 export const revalidate = 300;
@@ -10,13 +11,14 @@ export const revalidate = 300;
 export const metadata: Metadata = {
   title: 'Agenda de Mataderos · Cartelera con fuente · Mataderos.ar',
   description:
-    'Agenda actualizada de Mataderos: Feria de Mataderos, VANTAGE Resto Bar, El Bar del Glorias, Cultural de la República, C.C. Macedonio Fernández, Plaza Salaberry, Polideportivo Dorrego y Nueva Chicago.',
+    'Agenda verificada de Mataderos y Comuna 9: Feria de Mataderos, Cine Teatro El Plata, peñas, música en vivo, clubes y actividades gratuitas con fecha y fuente.',
   alternates: { canonical: portalUrl('/agenda') },
   openGraph: {
     title: 'Agenda de Mataderos · Mataderos.ar',
     description:
       'Actividades con fecha y fuente en Mataderos. Filtrá por sede, categoría o entrada libre y descargá la fecha (.ics).',
     url: portalUrl('/agenda'),
+    siteName: PORTAL_SITE_NAME,
     locale: 'es_AR',
     type: 'website',
     images: [
@@ -40,9 +42,14 @@ export const metadata: Metadata = {
 export default async function AgendaPage() {
   const items = await fetchAgendaItems();
   const serverNow = Date.now();
+  const jsonLd = buildAgendaJsonLd(items, serverNow);
 
   return (
     <NotaFrame>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <AgendaExplorer items={items} serverNow={serverNow} />
       <RedaccionAbiertaBand id="enviar-evento" variant="agenda" />
     </NotaFrame>

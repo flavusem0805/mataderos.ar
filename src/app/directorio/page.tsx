@@ -4,6 +4,7 @@ import { ArrowRight } from 'lucide-react';
 import { NotaFrame } from '@/components/notas/NotaFrame';
 import { DirectoryExplorer } from '@/components/directorio/DirectoryExplorer';
 import { portalUrl } from '@/lib/contact';
+import { DEFAULT_OG_IMAGE, PORTAL_SITE_NAME } from '@/lib/seo';
 import { fetchBusinesses, fetchEmprendedores } from '@/lib/supabase';
 
 export const revalidate = 300;
@@ -18,8 +19,17 @@ export const metadata: Metadata = {
     description:
       'Encontrá comercios abiertos sobre Av. Alberdi, Emilio Castro, La Recova y Eva Perón, además de emprendedores verificados de la Feria de Mataderos.',
     url: portalUrl('/directorio'),
+    siteName: PORTAL_SITE_NAME,
     locale: 'es_AR',
-    type: 'website'
+    type: 'website',
+    images: [DEFAULT_OG_IMAGE]
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Directorio de comercios y emprendedores · Mataderos.ar',
+    description:
+      'Comercios sobre Av. Alberdi, Emilio Castro, La Recova y Eva Perón, y emprendedores verificados de la Feria de Mataderos.',
+    images: [DEFAULT_OG_IMAGE.url]
   }
 };
 

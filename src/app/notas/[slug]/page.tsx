@@ -20,6 +20,7 @@ import {
 } from '@/lib/notas';
 import type { NotaResuelta } from '@/lib/notas';
 import { FOTOS } from '@/lib/notas/media';
+import { PORTAL_LOGO_JSON_LD, PORTAL_SITE_NAME } from '@/lib/seo';
 
 interface NotaPageProps {
   params: Promise<{ slug: string }>;
@@ -34,9 +35,11 @@ export async function generateMetadata({ params }: NotaPageProps): Promise<Metad
   const nota = getNota(slug);
   if (!nota) return { title: 'Nota no encontrada · Mataderos.ar' };
   const url = canonicalNota(nota.slug);
+  const imageSrc = nota.image ? nota.image.src : '/og-image.jpg';
   const ogImages = nota.image
     ? [{ url: nota.image.src, alt: nota.image.alt }]
     : [{ url: '/og-image.jpg', alt: nota.title }];
+  const publishedIso = `${nota.publishedAt}T12:00:00-03:00`;
   return {
     title: `${nota.title} · Mataderos.ar`,
     description: nota.description,
@@ -45,10 +48,17 @@ export async function generateMetadata({ params }: NotaPageProps): Promise<Metad
       title: nota.title,
       description: nota.description,
       url,
+      siteName: PORTAL_SITE_NAME,
       type: 'article',
-      publishedTime: nota.publishedAt,
+      publishedTime: publishedIso,
       locale: 'es_AR',
       images: ogImages
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: nota.title,
+      description: nota.description,
+      images: [imageSrc]
     }
   };
 }
@@ -72,18 +82,35 @@ function crumbJson(nota: NotaResuelta, pilar?: NotaResuelta) {
 }
 
 function articleJson(nota: NotaResuelta) {
+  const publishedIso = `${nota.publishedAt}T12:00:00-03:00`;
+  const url = canonicalNota(nota.slug);
   return {
-    '@type': 'Article',
+    '@type': nota.type === 'actualidad' ? 'NewsArticle' : 'Article',
     headline: nota.title,
     description: nota.description,
     inLanguage: 'es-AR',
-    datePublished: nota.publishedAt,
-    dateModified: nota.publishedAt,
-    mainEntityOfPage: canonicalNota(nota.slug),
+    datePublished: publishedIso,
+    dateModified: publishedIso,
+    wordCount: nota.words,
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': url
+    },
     image: [nota.image ? portalUrl(nota.image.src) : portalUrl('/og-image.jpg')],
     articleSection: nota.category,
-    author: { '@type': 'Organization', name: 'Mataderos.ar', url: portalUrl() },
-    publisher: { '@type': 'Organization', name: 'Mataderos.ar', url: portalUrl() }
+    author: {
+      '@type': 'NewsMediaOrganization',
+      '@id': portalUrl('/#organization'),
+      name: PORTAL_SITE_NAME,
+      url: portalUrl()
+    },
+    publisher: {
+      '@type': 'NewsMediaOrganization',
+      '@id': portalUrl('/#organization'),
+      name: PORTAL_SITE_NAME,
+      url: portalUrl(),
+      logo: PORTAL_LOGO_JSON_LD
+    }
   };
 }
 

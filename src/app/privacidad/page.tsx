@@ -10,6 +10,7 @@ import {
   portalUrl,
   whatsappUrl
 } from '@/lib/contact';
+import { DEFAULT_OG_IMAGE, PORTAL_SITE_NAME } from '@/lib/seo';
 
 export const metadata: Metadata = {
   title: 'Política de privacidad · Mataderos.ar',
@@ -21,8 +22,16 @@ export const metadata: Metadata = {
     title: 'Política de privacidad · Mataderos.ar',
     description: 'Política de privacidad y protección de datos personales de Mataderos.ar.',
     url: portalUrl('/privacidad'),
+    siteName: PORTAL_SITE_NAME,
     locale: 'es_AR',
-    type: 'website'
+    type: 'website',
+    images: [DEFAULT_OG_IMAGE]
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Política de privacidad · Mataderos.ar',
+    description: 'Política de privacidad y protección de datos personales de Mataderos.ar.',
+    images: [DEFAULT_OG_IMAGE.url]
   }
 };
 

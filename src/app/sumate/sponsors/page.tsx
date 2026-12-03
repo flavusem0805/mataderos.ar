@@ -13,6 +13,7 @@ import { WhatsAppCta } from '@/components/sumate/WhatsAppCta';
 import { SUMATE_SPONSORS, SUMATE_SPONSORS_KIT } from '@/content/sumate';
 import { portalUrl } from '@/lib/contact';
 import { FOTOS, type Foto } from '@/lib/notas/media';
+import { PORTAL_SITE_NAME } from '@/lib/seo';
 
 export const metadata: Metadata = {
   title: 'Sponsors y pauta local | Mataderos.ar',
@@ -25,6 +26,7 @@ export const metadata: Metadata = {
     description:
       'Vendemos el momento de decisión, no impresiones vacías. Segmentación por corredor en Mataderos y Comuna 9 con independencia editorial.',
     url: portalUrl('/sumate/sponsors'),
+    siteName: PORTAL_SITE_NAME,
     locale: 'es_AR',
     type: 'website',
     images: [
@@ -35,6 +37,13 @@ export const metadata: Metadata = {
         alt: 'Pauta y sponsors en Mataderos.ar'
       }
     ]
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Sponsors y pauta local | Mataderos.ar',
+    description:
+      'Pauta local por corredor en Mataderos y Comuna 9: parte de los jueves, El plan del domingo y formatos editoriales.',
+    images: ['/sumate/og-sumate.jpg']
   }
 };
 

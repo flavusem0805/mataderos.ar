@@ -4,7 +4,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowUpRight, MapPin, Phone, Star } from 'lucide-react';
-import { PORTAL_DOMAIN, PORTAL_URL } from '@/lib/contact';
+import { PORTAL_DOMAIN, PORTAL_URL, portalUrl } from '@/lib/contact';
+import { PORTAL_SITE_NAME } from '@/lib/seo';
 import { fetchBusinessBySlug } from '@/lib/supabase';
 
 interface CommercePageProps {
@@ -41,18 +42,28 @@ export async function generateMetadata({ params }: CommercePageProps): Promise<M
   if (!business) {
     return { title: 'Comercio no encontrado · Mataderos.ar' };
   }
-  const canonicalUrl = `${PORTAL_URL}/comercio/${business.slug}`;
+  const canonicalUrl = portalUrl(`/comercio/${business.slug}`);
   return {
     title: `${business.name} — Web Oficial · ${business.slug}.${PORTAL_DOMAIN}`,
     description: business.description,
     alternates: { canonical: canonicalUrl },
+    robots: business.isDemo
+      ? { index: false, follow: true }
+      : { index: true, follow: true },
     openGraph: {
       title: `${business.name} · Mataderos.ar`,
       description: business.description,
       url: canonicalUrl,
+      siteName: PORTAL_SITE_NAME,
       locale: 'es_AR',
       type: 'website',
       images: [{ url: business.heroImage, alt: business.name }]
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${business.name} · Mataderos.ar`,
+      description: business.description,
+      images: [business.heroImage]
     }
   };
 }
@@ -69,9 +80,79 @@ export default async function CommerceSubdomainPage({ params }: CommercePageProp
   const mapsQuery = encodeURIComponent(
     `${business.address}, Mataderos, Ciudad Autónoma de Buenos Aires`
   );
+  const canonicalUrl = portalUrl(`/comercio/${business.slug}`);
+  const imageUrl = business.heroImage.startsWith('http')
+    ? business.heroImage
+    : portalUrl(business.heroImage);
+
+  const jsonLd = business.isDemo
+    ? null
+    : {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'LocalBusiness',
+            name: business.name,
+            description: business.longDescription || business.description,
+            url: canonicalUrl,
+            image: imageUrl,
+            ...(business.phone ? { telephone: business.phone } : {}),
+            address: {
+              '@type': 'PostalAddress',
+              streetAddress: business.address,
+              addressLocality: 'Mataderos',
+              addressRegion: 'Ciudad Autónoma de Buenos Aires',
+              addressCountry: 'AR'
+            },
+            areaServed: 'Mataderos, Comuna 9, Ciudad Autónoma de Buenos Aires'
+          },
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Inicio', item: portalUrl() },
+              {
+                '@type': 'ListItem',
+                position: 2,
+                name: 'Directorio',
+                item: portalUrl('/directorio')
+              },
+              { '@type': 'ListItem', position: 3, name: business.name, item: canonicalUrl }
+            ]
+          }
+        ]
+      };
 
   return (
     <div className="min-h-screen flex flex-col bg-pampa text-carbon">
+      {jsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+      )}
+      {business.isDemo && (
+        <div className="border-b border-carbon/20 bg-pampa-surface">
+          <div className="editorial-container py-3 font-mono text-sm text-carbon/85">
+            Ficha de demostración (Primera Ronda). Si tenés un comercio en Mataderos,{' '}
+            {portalBase ? (
+              <a
+                href={`${portalBase}/sumate/comercios`}
+                className="text-chicago underline underline-offset-4"
+              >
+                sumá el tuyo gratis
+              </a>
+            ) : (
+              <Link
+                href="/sumate/comercios"
+                className="text-chicago underline underline-offset-4"
+              >
+                sumá el tuyo gratis
+              </Link>
+            )}
+            .
+          </div>
+        </div>
+      )}
       {/* =========================================================
           BARRA DE SUBDOMINIO MULTI-TENANT
          ========================================================= */}
@@ -113,7 +194,7 @@ export default async function CommerceSubdomainPage({ params }: CommercePageProp
           )}
 
           <p className="font-mono type-meta text-pampa">
-            Web Oficial · {business.slug}.{PORTAL_DOMAIN}
+            {business.isDemo ? 'Ejemplo de Web Oficial' : 'Web Oficial'} · {business.slug}.{PORTAL_DOMAIN}
           </p>
         </div>
       </div>
@@ -131,7 +212,10 @@ export default async function CommerceSubdomainPage({ params }: CommercePageProp
                   aria-hidden="true"
                 />
               )}
-              Comercio verificado en Mataderos · {business.hoursSummary}
+              {business.isDemo
+                ? 'Ficha de ejemplo en Mataderos'
+                : 'Comercio verificado en Mataderos'}{' '}
+              · {business.hoursSummary}
             </p>
             <h1 className="font-display type-h1 font-semibold uppercase">
               {business.name}

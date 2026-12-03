@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import localFont from 'next/font/local';
 import { Fraunces, IBM_Plex_Mono, Source_Sans_3 } from 'next/font/google';
 import Script from 'next/script';
-import { PORTAL_URL } from '@/lib/contact';
+import { PORTAL_URL, portalUrl } from '@/lib/contact';
 import './globals.css';
 
 // Big Shoulders Display is not in this Next.js Google font catalog
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     title: 'Mataderos.ar — Comunidad Barrial, Noticias y Guía de Comercios',
     description:
       'Comercios de cercanía, oficios del barrio, aperturas y memoria viva entre La Recova, Emilio Castro y Avenida Alberdi.',
-    url: PORTAL_URL,
+    url: portalUrl(),
     siteName: 'Mataderos.ar',
     locale: 'es_AR',
     type: 'website',

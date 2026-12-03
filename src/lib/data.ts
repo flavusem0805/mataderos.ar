@@ -55,6 +55,8 @@ export interface Business {
   paymentMethods: string;
   services: BusinessService[];
   reviews: BusinessReview[];
+  /** Marca comercios de ejemplo usados en Fase 0 hasta sumar los primeros locales reales. */
+  isDemo?: boolean;
 }
 
 export interface Article {
@@ -137,6 +139,7 @@ export const BUSINESSES: Business[] = [
     heroImage:
       'https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&w=1000&q=80',
     emoji: '',
+    isDemo: true,
     yearsInNeighborhood: '12 años en Mataderos',
     paymentMethods: 'Efectivo, Débito, Transferencia y Mercado Pago',
     services: [
@@ -211,6 +214,7 @@ export const BUSINESSES: Business[] = [
     heroImage:
       'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1000&q=80',
     emoji: '',
+    isDemo: true,
     yearsInNeighborhood: 'Nueva apertura 2026',
     paymentMethods: 'QR, Tarjetas, Efectivo y Cuenta DNI',
     services: [
@@ -285,6 +289,7 @@ export const BUSINESSES: Business[] = [
     heroImage:
       'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1000&q=80',
     emoji: '',
+    isDemo: true,
     yearsInNeighborhood: '28 años de historia',
     paymentMethods: 'Efectivo (10% desc.), Débito y Mercado Pago',
     services: [
@@ -358,6 +363,7 @@ export const BUSINESSES: Business[] = [
     heroImage:
       'https://images.unsplash.com/photo-1581783898377-1c85bf937427?auto=format&fit=crop&w=900&q=80',
     emoji: '',
+    isDemo: true,
     yearsInNeighborhood: '34 años en el barrio',
     paymentMethods: 'Efectivo, Tarjetas y Factura A/B',
     services: [],
@@ -386,6 +392,7 @@ export const BUSINESSES: Business[] = [
     heroImage:
       'https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=900&q=80',
     emoji: '',
+    isDemo: true,
     yearsInNeighborhood: '7 años en Mataderos',
     paymentMethods: 'Obras sociales y particular',
     services: [],
@@ -414,6 +421,7 @@ export const BUSINESSES: Business[] = [
     heroImage:
       'https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=900&q=80',
     emoji: '',
+    isDemo: true,
     yearsInNeighborhood: '15 años en Eva Perón',
     paymentMethods: 'Efectivo, Débito y QR',
     services: [],

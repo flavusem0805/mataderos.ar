@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { SumateExperience } from '@/components/sumate/SumateExperience';
 import { resolveSumateProfile, SUMATE_FAQ } from '@/content/sumate';
 import { portalUrl } from '@/lib/contact';
+import { PORTAL_SITE_NAME } from '@/lib/seo';
 import { fetchTakenSlugs } from '@/lib/supabase';
 
 export const revalidate = 300;
@@ -17,6 +18,7 @@ export const metadata: Metadata = {
     description:
       'Emprendedores, feriantes y comercios de Mataderos: sumate gratis a la Primera Ronda donde los vecinos deciden qué hacer y a quién comprarle.',
     url: portalUrl('/sumate'),
+    siteName: PORTAL_SITE_NAME,
     locale: 'es_AR',
     type: 'website',
     images: [

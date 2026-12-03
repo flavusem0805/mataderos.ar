@@ -134,7 +134,8 @@ function mapBusinessRow(row: Record<string, unknown>): Business {
     yearsInNeighborhood: String(row.years_in_neighborhood ?? 'Comercio de Mataderos'),
     paymentMethods: String(row.payment_methods ?? 'Consultar medios de pago'),
     services: Array.isArray(row.services) ? row.services : [],
-    reviews: Array.isArray(row.reviews) ? row.reviews : []
+    reviews: Array.isArray(row.reviews) ? row.reviews : [],
+    isDemo: Boolean(row.is_demo)
   };
 }
 

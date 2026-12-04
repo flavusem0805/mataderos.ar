@@ -747,6 +747,11 @@ export const AGENDA_ITEMS: AgendaItem[] = [
   },
   {
     id: 'camilo-sesto-glorias-2026-12-10',
+    touristRelevant: true,
+    titleEn: 'Camilo Sesto Tribute · Live at El Bar del Glorias',
+    descriptionEn:
+      'Live tribute concert to Spanish ballad icon Camilo Sesto at the historic El Bar del Glorias in Mataderos.',
+    priceLabelEn: 'Tickets from ARS $10,000 (Passline)',
     venueId: 'bar-del-glorias',
     venueName: 'El Bar del Glorias',
     title: 'Camilo Sesto en Mataderos (tributo)',
@@ -824,6 +829,11 @@ export const AGENDA_ITEMS: AgendaItem[] = [
   },
   {
     id: 'dyango-bar-del-glorias-2026-12-17',
+    touristRelevant: true,
+    titleEn: 'Dyango Tribute · Live at El Bar del Glorias',
+    descriptionEn:
+      'Evening tribute concert to Dyango inside the historic Bar Notable at Club Glorias Argentinas.',
+    priceLabelEn: 'Tickets from ARS $10,000 (Passline)',
     venueId: 'bar-del-glorias',
     venueName: 'El Bar del Glorias',
     title: 'Tributo a Dyango en Mataderos',
@@ -1177,6 +1187,11 @@ export const AGENDA_ITEMS: AgendaItem[] = [
   },
   {
     id: 'vantage-abye-2026-12-11',
+    touristRelevant: true,
+    titleEn: 'ABYE Live · Evening Concert at VANTAGE',
+    descriptionEn:
+      'Live music set by ABYE at VANTAGE Resto Bar on Av. Emilio Castro in Barrio Naón, Mataderos.',
+    priceLabelEn: 'Tickets ARS $12,000 (Passline)',
     venueId: 'vantage',
     venueName: 'VANTAGE Resto Bar',
     title: 'ABYE en vivo',
@@ -1200,6 +1215,11 @@ export const AGENDA_ITEMS: AgendaItem[] = [
   },
   {
     id: 'vantage-ultra-disco-funk-2026-12-11',
+    touristRelevant: true,
+    titleEn: 'Ultra Disco Funk Night at VANTAGE',
+    descriptionEn:
+      'Late-night disco and funk party at VANTAGE Resto Bar in Barrio Naón, produced by La Boheme Live.',
+    priceLabelEn: 'Ticketed · Check availability on Passline',
     venueId: 'vantage',
     venueName: 'VANTAGE Resto Bar',
     title: 'Fiesta Ultra Disco Funk',
@@ -1223,6 +1243,11 @@ export const AGENDA_ITEMS: AgendaItem[] = [
   },
   {
     id: 'vantage-a-viva-voz-2026-12-12',
+    touristRelevant: true,
+    titleEn: 'A Viva Voz · Live Music at VANTAGE',
+    descriptionEn:
+      'Live musical show by A Viva Voz on stage at VANTAGE Resto Bar in Barrio Naón, Mataderos.',
+    priceLabelEn: 'Ticketed · Check availability on Passline',
     venueId: 'vantage',
     venueName: 'VANTAGE Resto Bar',
     title: 'A Viva Voz en vivo',
@@ -1246,6 +1271,11 @@ export const AGENDA_ITEMS: AgendaItem[] = [
   },
   {
     id: 'vantage-henry-pasion-2026-12-17',
+    touristRelevant: true,
+    titleEn: 'Henry Pasión · Live Night at VANTAGE',
+    descriptionEn:
+      'Evening live concert by Henry Pasión at VANTAGE Resto Bar on Av. Emilio Castro in Barrio Naón.',
+    priceLabelEn: 'Ticketed · Check availability on Passline',
     venueId: 'vantage',
     venueName: 'VANTAGE Resto Bar',
     title: 'Henry Pasión en vivo',
@@ -1269,6 +1299,11 @@ export const AGENDA_ITEMS: AgendaItem[] = [
   },
   {
     id: 'vantage-cantentodos-2026-12-18',
+    touristRelevant: true,
+    titleEn: 'Cantentodos · Live Sing-Along Show at VANTAGE',
+    descriptionEn:
+      'Interactive live music night and sing-along show with Cantentodos at VANTAGE Resto Bar in Barrio Naón.',
+    priceLabelEn: 'Ticketed · Check availability on Passline',
     venueId: 'vantage',
     venueName: 'VANTAGE Resto Bar',
     title: 'Cantentodos en VANTAGE',
@@ -1292,6 +1327,11 @@ export const AGENDA_ITEMS: AgendaItem[] = [
   },
   {
     id: 'lamadrid-fantasia-ruedas-2026-12-19',
+    touristRelevant: true,
+    titleEn: 'Fantasy on Wheels: Movie Night · Artistic Roller Skating Show',
+    descriptionEn:
+      'Annual family-friendly artistic roller skating show at Club Social y Deportivo Lamadrid, featuring choreography inspired by classic cinema.',
+    priceLabelEn: 'Advance tickets ARS $12,000',
     venueId: 'lamadrid-mataderos',
     venueName: 'Club Social y Deportivo Lamadrid',
     title: 'Fantasía sobre ruedas: Noche de películas',

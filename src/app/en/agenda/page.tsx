@@ -76,24 +76,47 @@ function formatEnDay(ts: number): string {
   }).format(new Date(ts));
 }
 
+function formatEnShortDate(ts: number): string {
+  return new Intl.DateTimeFormat('en-US', {
+    timeZone: BA_TZ,
+    month: 'short',
+    day: 'numeric'
+  }).format(new Date(ts));
+}
+
+function formatEnWeekday(ts: number): string {
+  return new Intl.DateTimeFormat('en-US', {
+    timeZone: BA_TZ,
+    weekday: 'short'
+  }).format(new Date(ts));
+}
+
 function formatEnWeekendRange(startTs: number, endTs: number): string {
-  const start = new Intl.DateTimeFormat('en-US', {
-    timeZone: BA_TZ,
-    month: 'short',
-    day: 'numeric'
-  }).format(new Date(startTs));
-  const end = new Intl.DateTimeFormat('en-US', {
-    timeZone: BA_TZ,
-    month: 'short',
-    day: 'numeric'
-  }).format(new Date(endTs));
+  const start = formatEnShortDate(startTs);
+  const end = formatEnShortDate(endTs);
   return start === end ? start : `${start} – ${end}`;
 }
 
-function EventCard({ item, now }: { item: AgendaItem; now: number }) {
+interface AgendaCardEntry {
+  item: AgendaItem;
+  showPhoto: boolean;
+  extraDatesNote?: string;
+}
+
+function EventCard({
+  item,
+  now,
+  showPhoto,
+  extraDatesNote
+}: {
+  item: AgendaItem;
+  now: number;
+  showPhoto: boolean;
+  extraDatesNote?: string;
+}) {
   const status = agendaStatus(item, now);
   const { startTs } = agendaTimestamps(item);
-  const photo = resolveAgendaPhoto(item);
+  const photo = showPhoto ? resolveAgendaPhoto(item) : undefined;
   const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.mapsQuery)}`;
   const whenLabel =
     status === 'in-progress'
@@ -104,7 +127,7 @@ function EventCard({ item, now }: { item: AgendaItem; now: number }) {
 
   return (
     <article className="flex flex-col border border-carbon/30 bg-pampa-surface">
-      {photo && (
+      {photo ? (
         <div className="relative aspect-[16/9] w-full overflow-hidden bg-carbon">
           <Image
             src={photo.src}
@@ -123,6 +146,26 @@ function EventCard({ item, now }: { item: AgendaItem; now: number }) {
             </span>
           )}
         </div>
+      ) : (
+        <div className="relative flex aspect-[16/9] w-full flex-col justify-end overflow-hidden border-b border-carbon/20 bg-carbon p-5 text-pampa">
+          <span className="absolute left-0 top-0 bg-chicago px-2.5 py-1 font-mono text-xs font-semibold uppercase tracking-wider text-pampa">
+            {CATEGORY_EN[item.category]}
+          </span>
+          {item.isFree && (
+            <span className="absolute right-0 top-0 border-b border-l border-pampa/25 bg-carbon px-2.5 py-1 font-mono text-xs font-semibold uppercase tracking-wider text-pampa">
+              Free entry
+            </span>
+          )}
+          <p className="font-mono text-xs uppercase tracking-[0.14em] text-pampa/75">
+            {formatEnWeekday(startTs)} · {formatBaTime(startTs)} hs
+          </p>
+          <p className="mt-1 font-display text-4xl font-semibold uppercase leading-none tracking-tight text-pampa">
+            {formatEnShortDate(startTs)}
+          </p>
+          <p className="mt-2 truncate font-serif text-sm italic text-pampa/85">
+            {item.venueName}
+          </p>
+        </div>
       )}
 
       <div className="flex flex-1 flex-col p-5">
@@ -138,6 +181,12 @@ function EventCard({ item, now }: { item: AgendaItem; now: number }) {
         {item.descriptionEn && (
           <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-carbon/85">
             {item.descriptionEn}
+          </p>
+        )}
+
+        {extraDatesNote && (
+          <p className="mt-2.5 border-l-2 border-chicago pl-2.5 font-mono text-xs text-carbon/80">
+            {extraDatesNote}
           </p>
         )}
 
@@ -203,9 +252,54 @@ export default async function EnglishAgendaPage() {
   });
 
   const weekendIds = new Set(weekendItems.map((i) => i.id));
-  const upcomingHighlights = confirmedActive
-    .filter((item) => !weekendIds.has(item.id))
-    .slice(0, 9);
+  const upcomingPool = confirmedActive.filter((item) => !weekendIds.has(item.id));
+
+  // Group upcoming highlights by venue so recurring fairs or multi-date venues
+  // appear once with their extra dates instead of repeating the same card and photo.
+  const upcomingByVenue = new Map<string, AgendaItem[]>();
+  for (const item of upcomingPool) {
+    const group = upcomingByVenue.get(item.venueId) ?? [];
+    group.push(item);
+    upcomingByVenue.set(item.venueId, group);
+  }
+
+  // Enforce a strict no-duplicate-photo rule across the entire /en/agenda page:
+  // each photo URL is shown at most once; additional shows at the same venue
+  // use the typographic editorial date-poster header.
+  const usedPhotoSrcs = new Set<string>();
+  const claimPhoto = (item: AgendaItem): boolean => {
+    const src = resolveAgendaPhoto(item)?.src;
+    if (!src || usedPhotoSrcs.has(src)) return false;
+    usedPhotoSrcs.add(src);
+    return true;
+  };
+
+  const weekendCards: AgendaCardEntry[] = weekendItems.map((item) => ({
+    item,
+    showPhoto: claimPhoto(item)
+  }));
+
+  const upcomingCards: AgendaCardEntry[] = Array.from(upcomingByVenue.values())
+    .slice(0, 9)
+    .map((group) => {
+      const [primary, ...rest] = group;
+      let extraDatesNote: string | undefined;
+      if (rest.length > 0) {
+        if (rest.length <= 3) {
+          const formatted = rest
+            .map((e) => formatEnDay(agendaTimestamps(e).startTs))
+            .join(' · ');
+          extraDatesNote = `Also on: ${formatted}`;
+        } else {
+          extraDatesNote = `+${rest.length} more upcoming dates at this venue`;
+        }
+      }
+      return {
+        item: primary,
+        showPhoto: claimPhoto(primary),
+        extraDatesNote
+      };
+    });
 
   const rangeLabel = formatEnWeekendRange(weekendWindow.startTs, weekendWindow.endTs);
 
@@ -266,8 +360,8 @@ export default async function EnglishAgendaPage() {
             neighborhood events — each checked against primary local sources.
           </p>
           <p className="mt-3 max-w-[64ch] font-mono text-xs text-pampa/75 sm:text-sm">
-            Event titles are kept in Spanish as listed by each venue so you can easily recognize
-            flyers and signs on site; dates, locations, admission and maps are in English.
+            All times in Argentina Time (ART, UTC-3). Tap Maps for directions or Details &amp; .ics
+            to save any event to your calendar.
           </p>
         </div>
       </section>
@@ -284,7 +378,7 @@ export default async function EnglishAgendaPage() {
                 id="weekend-heading"
                 className="mt-1 font-display text-[clamp(1.85rem,4.5vw,3.25rem)] font-semibold uppercase leading-[0.95]"
               >
-                Weekend Highlights ({weekendItems.length})
+                Weekend Highlights ({weekendCards.length})
               </h2>
             </div>
             <Link
@@ -296,10 +390,10 @@ export default async function EnglishAgendaPage() {
             </Link>
           </div>
 
-          {weekendItems.length > 0 ? (
+          {weekendCards.length > 0 ? (
             <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {weekendItems.map((item) => (
-                <EventCard key={item.id} item={item} now={now} />
+              {weekendCards.map(({ item, showPhoto }) => (
+                <EventCard key={item.id} item={item} now={now} showPhoto={showPhoto} />
               ))}
             </div>
           ) : (
@@ -318,7 +412,7 @@ export default async function EnglishAgendaPage() {
       </section>
 
       {/* Coming up next */}
-      {upcomingHighlights.length > 0 && (
+      {upcomingCards.length > 0 && (
         <section
           aria-labelledby="upcoming-heading"
           className="border-b border-carbon/20 bg-pampa-deep py-10 sm:py-14"
@@ -335,8 +429,14 @@ export default async function EnglishAgendaPage() {
             </h2>
 
             <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {upcomingHighlights.map((item) => (
-                <EventCard key={item.id} item={item} now={now} />
+              {upcomingCards.map(({ item, showPhoto, extraDatesNote }) => (
+                <EventCard
+                  key={item.id}
+                  item={item}
+                  now={now}
+                  showPhoto={showPhoto}
+                  extraDatesNote={extraDatesNote}
+                />
               ))}
             </div>
           </div>

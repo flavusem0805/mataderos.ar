@@ -1,15 +1,69 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, CalendarDays, MapPin, Music } from 'lucide-react';
 import { EnFrame } from '@/components/en/EnFrame';
 import { agendaStatus, agendaTimestamps, BA_TZ } from '@/lib/agenda';
 import { portalUrl } from '@/lib/contact';
+import { FERIA_2026_12_06_FLYERS } from '@/lib/flyers';
 import { FOTOS } from '@/lib/notas/media';
 import { PORTAL_LOGO_JSON_LD, PORTAL_SITE_NAME } from '@/lib/seo';
 import { fetchAgendaItems } from '@/lib/supabase';
 
 export const revalidate = 300;
+
+const DEC_6_GUEST_ARTISTS = [
+  'Las Nuevas Voces',
+  'Luz Pedrosa',
+  'Orquesta El Tambo',
+  'Luciano Trulenque',
+  'Sangre Salamanquera',
+  'Compañía Danzares Buenos Aires',
+  'Semillas Pampeanas'
+] as const;
+
+const DEC_6_FLYER_LABELS_EN: Record<string, { title: string; kicker: string; alt: string }> = {
+  '/flyers/feria-2026-12-06/01-feria-domingo-6-dic.jpg': {
+    title: 'All of Argentina in One Place!',
+    kicker: 'Sunday Dec 6 · 11:00–19:00',
+    alt: 'Official Feria de Mataderos Sunday Dec 6 flyer featuring free workshops, crafts and regional food'
+  },
+  '/flyers/feria-2026-12-06/02-las-nuevas-voces.jpg': {
+    title: 'Las Nuevas Voces',
+    kicker: 'Guest artists',
+    alt: 'Las Nuevas Voces guest artists flyer for Feria de Mataderos on Sunday Dec 6'
+  },
+  '/flyers/feria-2026-12-06/03-luz-pedrosa.jpg': {
+    title: 'Luz Pedrosa',
+    kicker: 'Guest artist',
+    alt: 'Luz Pedrosa guest artist flyer for Feria de Mataderos on Sunday Dec 6'
+  },
+  '/flyers/feria-2026-12-06/04-orquesta-el-tambo.jpg': {
+    title: 'Orquesta El Tambo',
+    kicker: 'Guest ensemble',
+    alt: 'Orquesta El Tambo guest ensemble flyer for Feria de Mataderos on Sunday Dec 6'
+  },
+  '/flyers/feria-2026-12-06/05-luciano-trulenque.jpg': {
+    title: 'Luciano Trulenque',
+    kicker: 'Guest artist',
+    alt: 'Luciano Trulenque guest artist flyer for Feria de Mataderos on Sunday Dec 6'
+  },
+  '/flyers/feria-2026-12-06/06-sangre-salamanquera.jpg': {
+    title: 'Sangre Salamanquera',
+    kicker: 'Guest artists',
+    alt: 'Sangre Salamanquera guest artists flyer for Feria de Mataderos on Sunday Dec 6'
+  },
+  '/flyers/feria-2026-12-06/07-compania-danzares.jpg': {
+    title: 'Compañía Danzares Buenos Aires',
+    kicker: 'Folk dance troupe',
+    alt: 'Compañía Danzares Buenos Aires folk dance flyer for Feria de Mataderos on Sunday Dec 6'
+  },
+  '/flyers/feria-2026-12-06/08-semillas-pampeanas.jpg': {
+    title: 'Semillas Pampeanas',
+    kicker: 'Guest artists',
+    alt: 'Semillas Pampeanas guest artists flyer for Feria de Mataderos on Sunday Dec 6'
+  }
+};
 
 const FAIR_FAQS = [
   {
@@ -45,9 +99,9 @@ const FAIR_FAQS = [
 ];
 
 export const metadata: Metadata = {
-  title: 'Feria de Mataderos: Hours, How to Get There & Food Guide',
+  title: 'Feria de Mataderos: Hours, Lineup, How to Get There & Food',
   description:
-    'Complete local guide to Feria de Mataderos in Buenos Aires: Sunday hours (Mar–Dec), rain policy, bus lines & taxi tips, empanadas & locro, folklore and sortija.',
+    'Complete local guide to Feria de Mataderos in Buenos Aires: upcoming Sunday dates & guest artists, hours (Mar–Dec), rain policy, buses, empanadas & folklore.',
   alternates: {
     canonical: portalUrl('/en/fair'),
     languages: {
@@ -57,9 +111,9 @@ export const metadata: Metadata = {
     }
   },
   openGraph: {
-    title: 'Feria de Mataderos Buenos Aires: Complete Sunday Visitor Guide',
+    title: 'Feria de Mataderos Buenos Aires: Sunday Guide & Live Lineup',
     description:
-      'Sunday hours, rain cancellation rule, how to get there, traditional Argentine food, folklore stage and corrida de sortija in Mataderos.',
+      'Upcoming Sunday dates, guest folk artists, rain cancellation rule, how to get there, regional food and corrida de sortija in Mataderos.',
     url: portalUrl('/en/fair'),
     siteName: PORTAL_SITE_NAME,
     locale: 'en_US',
@@ -75,9 +129,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Feria de Mataderos: Hours, How to Get There & Food Guide',
+    title: 'Feria de Mataderos: Hours, Lineup & Visitor Guide',
     description:
-      'Verified Sunday hours, rain policy, bus lines, traditional food and gaucho sortija at Feria de Mataderos, Buenos Aires.',
+      'Upcoming Sunday dates, guest folk artists, rain policy, bus lines, traditional food and gaucho sortija at Feria de Mataderos, Buenos Aires.',
     images: ['/notas/baile-feria.jpg']
   }
 };
@@ -92,27 +146,73 @@ function formatEnDate(ts: number): string {
   }).format(new Date(ts));
 }
 
+function formatEnShortDate(ts: number): string {
+  return new Intl.DateTimeFormat('en-US', {
+    timeZone: BA_TZ,
+    weekday: 'short',
+    month: 'short',
+    day: 'numeric'
+  }).format(new Date(ts));
+}
+
 export default async function EnglishFairPage() {
   const items = await fetchAgendaItems();
   const now = Date.now();
-  const nextFeria = items
-    .filter((item) => item.category === 'Feria' && agendaStatus(item, now) !== 'past')
+
+  const upcomingFeriaDates = items
+    .filter((item) => item.venueId === 'feria' && agendaStatus(item, now) !== 'past')
+    .sort((a, b) => agendaTimestamps(a).startTs - agendaTimestamps(b).startTs);
+
+  const nextFeria = upcomingFeriaDates[0];
+  const dec6Feria = upcomingFeriaDates.find((i) => i.id === 'feria-mataderos-2026-12-06');
+
+  const nextAlberdiFair = items
+    .filter((item) => item.venueId === 'parque-alberdi' && agendaStatus(item, now) !== 'past')
     .sort((a, b) => agendaTimestamps(a).startTs - agendaTimestamps(b).startTs)[0];
 
   const nextFeriaDate = nextFeria ? formatEnDate(agendaTimestamps(nextFeria).startTs) : null;
   const pageUrl = portalUrl('/en/fair');
+
+  const feriaEventSchemas = upcomingFeriaDates.slice(0, 4).map((ev) => ({
+    '@type': 'Event',
+    name: ev.titleEn ?? ev.title,
+    description: ev.descriptionEn ?? ev.description,
+    startDate: ev.startsAt,
+    endDate: ev.endsAt,
+    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+    eventStatus: 'https://schema.org/EventScheduled',
+    isAccessibleForFree: true,
+    inLanguage: 'en',
+    location: {
+      '@type': 'Place',
+      name: 'Feria de Mataderos · La Recova',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'Av. Lisandro de la Torre y Av. de los Corrales',
+        addressLocality: 'Mataderos, Ciudad Autónoma de Buenos Aires',
+        addressCountry: 'AR'
+      }
+    },
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'ARS',
+      availability: 'https://schema.org/InStock',
+      url: portalUrl('/en/fair')
+    }
+  }));
 
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
       {
         '@type': 'Article',
-        headline: 'Feria de Mataderos, Buenos Aires: Hours, How to Get There & Food Guide',
+        headline: 'Feria de Mataderos, Buenos Aires: Hours, Lineup, How to Get There & Food Guide',
         description:
-          'Complete local guide to Feria de Mataderos in Buenos Aires: Sunday hours (March–December), rain policy, bus lines and taxi tips, regional food, folklore stage and corrida de sortija.',
+          'Complete local guide to Feria de Mataderos in Buenos Aires: upcoming Sunday dates and guest artists, hours (March–December), rain policy, bus lines, regional food and corrida de sortija.',
         inLanguage: 'en',
         datePublished: '2026-12-03T12:00:00-03:00',
-        dateModified: '2026-12-03T12:00:00-03:00',
+        dateModified: '2026-12-04T10:00:00-03:00',
         mainEntityOfPage: { '@type': 'WebPage', '@id': pageUrl },
         image: [portalUrl(FOTOS.baile.src), portalUrl(FOTOS.gauchos.src)],
         author: {
@@ -129,6 +229,7 @@ export default async function EnglishFairPage() {
           logo: PORTAL_LOGO_JSON_LD
         }
       },
+      ...feriaEventSchemas,
       {
         '@type': 'FAQPage',
         mainEntity: FAIR_FAQS.map((faq) => ({
@@ -186,7 +287,20 @@ export default async function EnglishFairPage() {
             <p className="mt-1 text-base font-semibold text-carbon">
               {nextFeriaDate} · 11:00–19:00 · Free admission
             </p>
-            <div className="mt-2 flex flex-wrap gap-4 font-mono text-sm">
+            {nextFeria.descriptionEn && (
+              <p className="mt-1.5 text-sm leading-relaxed text-carbon/85">
+                {nextFeria.descriptionEn}
+              </p>
+            )}
+            <div className="mt-3 flex flex-wrap gap-4 font-mono text-sm">
+              {dec6Feria && (
+                <a
+                  href="#sunday-lineup"
+                  className="font-semibold text-chicago underline underline-offset-4"
+                >
+                  See Sunday Dec 6 lineup &amp; artists ↓
+                </a>
+              )}
               <a
                 href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(nextFeria.mapsQuery)}`}
                 target="_blank"
@@ -196,11 +310,8 @@ export default async function EnglishFairPage() {
                 Google Maps
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
-              <Link
-                href={`/agenda#${nextFeria.id}`}
-                className="text-chicago underline underline-offset-4"
-              >
-                See full lineup in Spanish Agenda
+              <Link href="/en/agenda" className="text-chicago underline underline-offset-4">
+                Full Weekend Agenda
               </Link>
             </div>
           </div>
@@ -270,6 +381,235 @@ export default async function EnglishFairPage() {
             </div>
           </dl>
         </aside>
+
+        {/* Featured Sunday Dec 6 Lineup & Official Flyers (when active/upcoming) */}
+        {dec6Feria && (
+          <section
+            id="sunday-lineup"
+            aria-labelledby="dec6-heading"
+            className="mt-10 border border-carbon/30 bg-pampa-surface p-6 sm:p-8"
+          >
+            <div className="flex flex-wrap items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-chicago sm:text-sm">
+              <Music className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>This Sunday · December 6, 2026 · 11:00–19:00 · Free Entry</span>
+            </div>
+            <h2
+              id="dec6-heading"
+              className="mt-2 font-serif text-[clamp(1.6rem,3.5vw,2.35rem)] font-semibold leading-tight text-carbon"
+            >
+              Sunday Dec 6 Lineup: 7 Guest Folk Artists &amp; Free Workshops
+            </h2>
+            <p className="mt-3 max-w-[68ch] text-base leading-relaxed text-carbon/90 sm:text-lg">
+              The first Sunday of December kicks off the final three dates of Feria de
+              Mataderos&apos; 40th-anniversary season (1986–2026), together with December 13 and the
+              season finale on December 20. Alongside hundreds of artisan stalls and the regional
+              food court, the open-air stage at Av. Lisandro de la Torre &amp; Av. de los Corrales
+              features seven confirmed folk music and dance acts — all completely free (cancelled
+              only if it rains).
+            </p>
+
+            <div className="mt-6 grid gap-6 md:grid-cols-2">
+              <div className="border border-carbon/20 bg-pampa p-5">
+                <p className="font-mono text-xs font-semibold uppercase tracking-wider text-chicago">
+                  Confirmed Guest Artists (Main Folk Stage)
+                </p>
+                <ul className="mt-3 space-y-1.5 text-base font-medium text-carbon">
+                  {DEC_6_GUEST_ARTISTS.map((artist) => (
+                    <li key={artist} className="flex items-center gap-2">
+                      <span className="h-1.5 w-1.5 shrink-0 bg-chicago" aria-hidden="true" />
+                      <span>{artist}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="border border-carbon/20 bg-pampa p-5">
+                <p className="font-mono text-xs font-semibold uppercase tracking-wider text-chicago">
+                  Free Open Workshops &amp; Experiences
+                </p>
+                <ul className="mt-3 space-y-2 text-base leading-relaxed text-carbon/90">
+                  <li>
+                    <strong>Folk workshops (free):</strong> Argentine folk dancing (
+                    <em>danzas folklóricas</em>), guitar, traditional weaving loom (<em>telar</em>)
+                    and Andean panpipes (<em>sikus</em>).
+                  </li>
+                  <li>
+                    <strong>Food &amp; crafts:</strong> Empanadas, locro, wood-fired parrilla and
+                    artisan stalls from across Argentina.
+                  </li>
+                  <li>
+                    <strong>Save the date:</strong>{' '}
+                    <Link
+                      href={`/agenda#${dec6Feria.id}`}
+                      className="font-semibold text-chicago underline underline-offset-4"
+                    >
+                      Download .ics calendar file
+                    </Link>{' '}
+                    or{' '}
+                    <Link
+                      href="/notas/feria-de-mataderos-domingo-6-diciembre-2026"
+                      hrefLang="es-AR"
+                      className="text-chicago underline underline-offset-4"
+                    >
+                      read full Spanish report
+                    </Link>
+                    .
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div className="mt-7">
+              <p className="font-mono text-xs font-semibold uppercase tracking-wider text-chicago">
+                Official Sunday Dec 6 Artist Flyers ({FERIA_2026_12_06_FLYERS.length})
+              </p>
+              <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
+                {FERIA_2026_12_06_FLYERS.map((flyer) => {
+                  const en = DEC_6_FLYER_LABELS_EN[flyer.src];
+                  return (
+                    <figure
+                      key={flyer.src}
+                      className="overflow-hidden border border-carbon/20 bg-pampa"
+                    >
+                      <div className="relative aspect-[3/4] w-full bg-chicago-dark">
+                        <Image
+                          src={flyer.src}
+                          alt={en?.alt ?? flyer.alt}
+                          fill
+                          sizes="(max-width: 640px) 46vw, 240px"
+                          quality={75}
+                          className="object-cover"
+                        />
+                      </div>
+                      <figcaption className="border-t border-carbon/15 px-2.5 py-2 font-mono text-[11px] leading-tight text-carbon/85">
+                        <span className="block truncate font-semibold text-chicago">
+                          {en?.title ?? flyer.title}
+                        </span>
+                        <span className="block truncate text-carbon/65">
+                          {en?.kicker ?? flyer.kicker}
+                        </span>
+                      </figcaption>
+                    </figure>
+                  );
+                })}
+              </div>
+              <p className="mt-3 font-mono text-xs leading-relaxed text-carbon/75">
+                Flyers adapted to the Mataderos.ar editorial palette from the official lineup
+                published by{' '}
+                <a
+                  href={FERIA_2026_12_06_FLYERS[0].pageUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-chicago underline underline-offset-2"
+                >
+                  Feria de Mataderos on Facebook
+                </a>
+                .
+              </p>
+            </div>
+          </section>
+        )}
+
+        {/* Upcoming Feria Dates & Nearby Sunday Fair */}
+        {upcomingFeriaDates.length > 0 && (
+          <section
+            aria-labelledby="upcoming-fair-dates"
+            className="mt-10 border-t border-carbon/25 pt-8"
+          >
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <p className="font-mono text-xs font-semibold uppercase tracking-wider text-chicago sm:text-sm">
+                  Verified Calendar · 2026 Season
+                </p>
+                <h2
+                  id="upcoming-fair-dates"
+                  className="mt-1 font-serif text-[clamp(1.5rem,3vw,2.1rem)] font-semibold leading-tight"
+                >
+                  Upcoming Feria Dates &amp; Nearby Sunday Events
+                </h2>
+              </div>
+              <Link
+                href="/en/agenda"
+                className="inline-flex min-h-[44px] items-center gap-1.5 font-mono text-sm font-semibold text-chicago underline underline-offset-4"
+              >
+                <span>All weekend events</span>
+                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+              </Link>
+            </div>
+
+            <div className="mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+              {upcomingFeriaDates.slice(0, 3).map((ev) => {
+                const { startTs } = agendaTimestamps(ev);
+                return (
+                  <div
+                    key={ev.id}
+                    className="flex flex-col border border-carbon/25 bg-pampa-surface p-5"
+                  >
+                    <p className="flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-chicago">
+                      <CalendarDays className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                      <span>{formatEnShortDate(startTs)} · 11:00–19:00</span>
+                    </p>
+                    <h3 className="mt-2 font-serif text-lg font-semibold leading-snug text-carbon">
+                      {ev.titleEn ?? ev.title}
+                    </h3>
+                    {ev.descriptionEn && (
+                      <p className="mt-2 text-sm leading-relaxed text-carbon/85">
+                        {ev.descriptionEn}
+                      </p>
+                    )}
+                    <div className="mt-auto flex flex-wrap gap-3 pt-4 font-mono text-xs">
+                      <a
+                        href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ev.mapsQuery)}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 font-semibold text-chicago underline underline-offset-4"
+                      >
+                        <span>Maps</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </a>
+                      <Link
+                        href={`/agenda#${ev.id}`}
+                        className="text-chicago underline underline-offset-4"
+                      >
+                        Details &amp; .ics
+                      </Link>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {nextAlberdiFair && (
+              <div className="mt-4 flex flex-col gap-3 border border-carbon/25 bg-pampa-deep p-5 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                  <p className="flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-chicago">
+                    <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    <span>Also Nearby · 10-minute walk</span>
+                  </p>
+                  <p className="mt-1 font-serif text-lg font-semibold text-carbon">
+                    {nextAlberdiFair.titleEn ?? nextAlberdiFair.title} (
+                    {formatEnShortDate(agendaTimestamps(nextAlberdiFair).startTs)} · 10:00–20:00 ·
+                    Free)
+                  </p>
+                  <p className="mt-1 text-sm text-carbon/85">
+                    Open-air city crafts &amp; handmade makers fair at Parque Alberdi (Av. Lisandro
+                    de la Torre &amp; Av. Directorio) — easy to combine before or after Feria de
+                    Mataderos.
+                  </p>
+                </div>
+                <a
+                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(nextAlberdiFair.mapsQuery)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 rounded-[4px] border border-carbon px-4 font-mono text-xs font-semibold uppercase tracking-wider text-carbon color-field hover:bg-carbon hover:text-pampa"
+                >
+                  <span>Parque Alberdi Map</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              </div>
+            )}
+          </section>
+        )}
 
         {/* Body */}
         <div className="mt-10 max-w-[68ch] space-y-5 text-lg leading-relaxed sm:text-xl">

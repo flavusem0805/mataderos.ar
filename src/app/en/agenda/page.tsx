@@ -254,18 +254,20 @@ export default async function EnglishAgendaPage() {
   const weekendIds = new Set(weekendItems.map((i) => i.id));
   const upcomingPool = confirmedActive.filter((item) => !weekendIds.has(item.id));
 
-  // Group upcoming highlights by venue so recurring fairs or multi-date venues
-  // appear once with their extra dates instead of repeating the same card and photo.
-  const upcomingByVenue = new Map<string, AgendaItem[]>();
+  // Group recurring series (fairs and multi-day venue showcases) into one card
+  // listing their extra dates, while keeping distinct concerts/artists separate.
+  const RECURRING_SERIES_VENUES = new Set(['feria', 'parque-alberdi', 'macedonio']);
+  const upcomingGroups = new Map<string, AgendaItem[]>();
   for (const item of upcomingPool) {
-    const group = upcomingByVenue.get(item.venueId) ?? [];
+    const key = RECURRING_SERIES_VENUES.has(item.venueId) ? item.venueId : item.id;
+    const group = upcomingGroups.get(key) ?? [];
     group.push(item);
-    upcomingByVenue.set(item.venueId, group);
+    upcomingGroups.set(key, group);
   }
 
   // Enforce a strict no-duplicate-photo rule across the entire /en/agenda page:
-  // each photo URL is shown at most once; additional shows at the same venue
-  // use the typographic editorial date-poster header.
+  // each photo URL is shown at most once; any fallback without a unique photo
+  // uses the typographic editorial date-poster header.
   const usedPhotoSrcs = new Set<string>();
   const claimPhoto = (item: AgendaItem): boolean => {
     const src = resolveAgendaPhoto(item)?.src;
@@ -279,7 +281,7 @@ export default async function EnglishAgendaPage() {
     showPhoto: claimPhoto(item)
   }));
 
-  const upcomingCards: AgendaCardEntry[] = Array.from(upcomingByVenue.values())
+  const upcomingCards: AgendaCardEntry[] = Array.from(upcomingGroups.values())
     .slice(0, 9)
     .map((group) => {
       const [primary, ...rest] = group;

@@ -480,7 +480,7 @@ export const AGENDA_ITEMS: AgendaItem[] = [
       url: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/feria-de-mataderos'
     },
     relatedNotaSlug: 'ultimos-domingos-de-la-feria-de-mataderos',
-    photoId: 'baile',
+    photoId: 'gauchos',
     featured: true
   },
   // Nuevas fechas verificadas en Mataderos (noviembre–diciembre 2026). El orden cronológico lo resuelven TopRail, AgendaStrip y AgendaExplorer según startsAt.
@@ -715,7 +715,8 @@ export const AGENDA_ITEMS: AgendaItem[] = [
     source: {
       label: 'Passline',
       url: 'https://www.passline.com/eventos/tributo-a-los-palmeras-en-bar-del-glorias'
-    }
+    },
+    photoId: 'losPalmerasLive'
   },
   {
     id: 'manualistas-alberdi-2026-12-08',
@@ -743,7 +744,8 @@ export const AGENDA_ITEMS: AgendaItem[] = [
     source: {
       label: 'Espacio Público (GCBA)',
       url: 'https://buenosaires.gob.ar/tramites/permiso-de-uso-precario-en-las-ferias-de-manualistas'
-    }
+    },
+    photoId: 'feriaArtesanosBa'
   },
   {
     id: 'camilo-sesto-glorias-2026-12-10',
@@ -771,6 +773,14 @@ export const AGENDA_ITEMS: AgendaItem[] = [
     source: {
       label: 'Eleven Flow / Pogo',
       url: 'https://elevenflow.app/events/camilo-sesto-en-mataderos-20261210-z019'
+    },
+    coverImage: {
+      src: '/agenda/camilo-sesto-glorias.jpg',
+      alt: 'Flyer oficial del show tributo a Camilo Sesto en El Bar del Glorias (Mataderos).',
+      author: 'Difusión oficial del evento (Passline)',
+      license: 'Material promocional del evento',
+      licenseUrl: 'https://elevenflow.app/events/camilo-sesto-en-mataderos-20261210-z019',
+      objectPosition: '50% 50%'
     }
   },
   {
@@ -853,7 +863,8 @@ export const AGENDA_ITEMS: AgendaItem[] = [
     source: {
       label: 'Pogo / Passline',
       url: 'https://pogo.ar/evento/tributo-a-dyango-caba-2026-12-17/'
-    }
+    },
+    photoId: 'dyangoRetrato'
   },
   {
     id: 'manualistas-alberdi-2026-12-20',
@@ -1071,15 +1082,23 @@ export const AGENDA_ITEMS: AgendaItem[] = [
     source: {
       label: 'Passline',
       url: 'https://www.passline.com/eventos/carina-plena-vantage-583695'
+    },
+    coverImage: {
+      src: '/agenda/carina-plena-vantage.jpg',
+      alt: 'Flyer oficial del show de Carina Plena en VANTAGE Resto Bar (Barrio Naón).',
+      author: 'La Boheme Live / Passline',
+      license: 'Material promocional del evento',
+      licenseUrl: 'https://www.passline.com/eventos/carina-plena-vantage-583695',
+      objectPosition: '50% 50%'
     }
   },
   {
     id: 'vantage-kawsay-2026-12-05',
     touristRelevant: true,
-    titleEn: 'Kawsay · Live Folk & Latin Music at VANTAGE',
+    titleEn: 'Kawsay Rock · Live Band at VANTAGE',
     descriptionEn:
-      'Live band performance at VANTAGE Resto Bar on Av. Emilio Castro.',
-    priceLabelEn: 'Table reservation / cover',
+      'Live rock band performance by Kawsay at VANTAGE Resto Bar on Av. Emilio Castro.',
+    priceLabelEn: 'Tickets ARS $10,000 (Passline)',
     venueId: 'vantage',
     venueName: 'VANTAGE Resto Bar',
     title: 'Kawsay en vivo',
@@ -1099,6 +1118,14 @@ export const AGENDA_ITEMS: AgendaItem[] = [
     source: {
       label: 'Passline',
       url: 'https://www.passline.com/eventos/kawsay-vantage'
+    },
+    coverImage: {
+      src: '/agenda/kawsay-vantage.jpg',
+      alt: 'Flyer oficial del show de Kawsay Rock en VANTAGE Resto Bar (Barrio Naón).',
+      author: 'La Boheme Live / Passline',
+      license: 'Material promocional del evento',
+      licenseUrl: 'https://www.passline.com/eventos/kawsay-vantage',
+      objectPosition: '50% 50%'
     }
   },
   {
@@ -1106,8 +1133,8 @@ export const AGENDA_ITEMS: AgendaItem[] = [
     touristRelevant: true,
     titleEn: 'La 35 Band · Late-Night Live Show at VANTAGE',
     descriptionEn:
-      'Live rock and covers set at VANTAGE Resto Bar on Av. Emilio Castro.',
-    priceLabelEn: 'Table reservation / cover',
+      'Live rock and covers set in English and Spanish at VANTAGE Resto Bar on Av. Emilio Castro.',
+    priceLabelEn: 'Advance ARS $10,000 · Door ARS $15,000',
     venueId: 'vantage',
     venueName: 'VANTAGE Resto Bar',
     title: 'La 35 Band en vivo',
@@ -1127,6 +1154,14 @@ export const AGENDA_ITEMS: AgendaItem[] = [
     source: {
       label: 'Passline',
       url: 'https://www.passline.com/eventos/la-35-band-vantage'
+    },
+    coverImage: {
+      src: '/agenda/la-35-band-vantage.jpg',
+      alt: 'Flyer oficial de La 35 Band en vivo en VANTAGE Resto Bar (Barrio Naón).',
+      author: 'La Boheme Live / Passline',
+      license: 'Material promocional del evento',
+      licenseUrl: 'https://www.passline.com/eventos/la-35-band-vantage',
+      objectPosition: '50% 50%'
     }
   },
   {
@@ -1155,6 +1190,14 @@ export const AGENDA_ITEMS: AgendaItem[] = [
     source: {
       label: 'Passline',
       url: 'https://www.passline.com/eventos/escuela-matices-canto'
+    },
+    coverImage: {
+      src: '/agenda/escuela-matices-vantage.jpg',
+      alt: 'Flyer oficial de Escuela Matices Canto en vivo en VANTAGE Resto Bar.',
+      author: 'La Boheme Live / Passline',
+      license: 'Material promocional del evento',
+      licenseUrl: 'https://www.passline.com/eventos/escuela-matices-canto',
+      objectPosition: '50% 50%'
     }
   },
   {
@@ -1163,7 +1206,7 @@ export const AGENDA_ITEMS: AgendaItem[] = [
     titleEn: 'Rock Night at VANTAGE: 3 Live Local Bands',
     descriptionEn:
       'Holiday-eve rock showcase featuring Fuego Cruzado, Dr Cover and Ascensor on Av. Emilio Castro.',
-    priceLabelEn: 'Table reservation / cover',
+    priceLabelEn: 'Tickets ARS $10,000 (Passline)',
     venueId: 'vantage',
     venueName: 'VANTAGE Resto Bar',
     title: 'Rock en VANTAGE: Fuego Cruzado, Dr Cover y Ascensor',
@@ -1183,6 +1226,14 @@ export const AGENDA_ITEMS: AgendaItem[] = [
     source: {
       label: 'Passline',
       url: 'https://www.passline.com/eventos/rock-en-vantage'
+    },
+    coverImage: {
+      src: '/agenda/rock-en-vantage.jpg',
+      alt: 'Flyer oficial de Rock en VANTAGE con Ascensor, Sr. Gómez y Dr. Cover.',
+      author: '27 Records Shows / Passline',
+      license: 'Material promocional del evento',
+      licenseUrl: 'https://www.passline.com/eventos/rock-en-vantage',
+      objectPosition: '50% 50%'
     }
   },
   {
@@ -1211,6 +1262,14 @@ export const AGENDA_ITEMS: AgendaItem[] = [
     source: {
       label: 'Passline',
       url: 'https://www.passline.com/eventos/abye-vantage'
+    },
+    coverImage: {
+      src: '/agenda/abye-vantage.jpg',
+      alt: 'Flyer oficial de ABYE en vivo en VANTAGE Resto Bar.',
+      author: 'La Boheme Live / Passline',
+      license: 'Material promocional del evento',
+      licenseUrl: 'https://www.passline.com/eventos/abye-vantage',
+      objectPosition: '50% 50%'
     }
   },
   {
@@ -1239,6 +1298,14 @@ export const AGENDA_ITEMS: AgendaItem[] = [
     source: {
       label: 'Passline',
       url: 'https://www.passline.com/eventos/fiesta-ultra-disco-funk-vantage'
+    },
+    coverImage: {
+      src: '/agenda/ultra-disco-funk-vantage.jpg',
+      alt: 'Flyer oficial de Fiesta Ultra Disco Funk 70s/80s en VANTAGE Resto Bar.',
+      author: 'La Boheme Live / Passline',
+      license: 'Material promocional del evento',
+      licenseUrl: 'https://www.passline.com/eventos/fiesta-ultra-disco-funk-vantage',
+      objectPosition: '50% 50%'
     }
   },
   {
@@ -1267,6 +1334,14 @@ export const AGENDA_ITEMS: AgendaItem[] = [
     source: {
       label: 'Passline',
       url: 'https://www.passline.com/eventos/a-viva-voz-vantage'
+    },
+    coverImage: {
+      src: '/agenda/a-viva-voz-vantage.jpg',
+      alt: 'Flyer oficial de A Viva Voz en vivo en VANTAGE Resto Bar.',
+      author: 'La Boheme Live / Passline',
+      license: 'Material promocional del evento',
+      licenseUrl: 'https://www.passline.com/eventos/a-viva-voz-vantage',
+      objectPosition: '50% 50%'
     }
   },
   {
@@ -1295,6 +1370,14 @@ export const AGENDA_ITEMS: AgendaItem[] = [
     source: {
       label: 'Passline',
       url: 'https://www.passline.com/eventos/henry-pasion-vantage'
+    },
+    coverImage: {
+      src: '/agenda/henry-pasion-vantage.jpg',
+      alt: 'Flyer oficial de Henry Pasión en VANTAGE Resto Bar.',
+      author: 'La Boheme Live / Passline',
+      license: 'Material promocional del evento',
+      licenseUrl: 'https://www.passline.com/eventos/henry-pasion-vantage',
+      objectPosition: '50% 50%'
     }
   },
   {
@@ -1323,6 +1406,14 @@ export const AGENDA_ITEMS: AgendaItem[] = [
     source: {
       label: 'Passline',
       url: 'https://www.passline.com/eventos/cantentodos-vantage'
+    },
+    coverImage: {
+      src: '/agenda/cantentodos-vantage.jpg',
+      alt: 'Flyer oficial de Cantentodos en VANTAGE Resto Bar.',
+      author: 'La Boheme Live / Passline',
+      license: 'Material promocional del evento',
+      licenseUrl: 'https://www.passline.com/eventos/cantentodos-vantage',
+      objectPosition: '50% 50%'
     }
   },
   {
@@ -1361,7 +1452,7 @@ export const AGENDA_ITEMS: AgendaItem[] = [
     titleEn: 'Hugo Bistolfi (ex-Rata Blanca) · Live Rock Concert',
     descriptionEn:
       'Special live performance by Argentine rock keyboardist Hugo Bistolfi y Los Viajeros al Cosmos at VANTAGE.',
-    priceLabelEn: 'Ticketed show',
+    priceLabelEn: 'Tickets ARS $15,000 (Passline)',
     venueId: 'vantage',
     venueName: 'VANTAGE Resto Bar',
     title: 'Hugo Bistolfi y Los Viajeros al Cosmos',
@@ -1382,6 +1473,14 @@ export const AGENDA_ITEMS: AgendaItem[] = [
       label: 'Passline',
       url: 'https://www.passline.com/eventos/hugo-bistolfi-vantage'
     },
+    coverImage: {
+      src: '/agenda/hugo-bistolfi-vantage.jpg',
+      alt: 'Flyer oficial de Hugo Bistolfi y Los Viajeros al Cosmos (ex tecladista de Rata Blanca) en VANTAGE Resto Bar.',
+      author: 'La Boheme Live / Passline',
+      license: 'Material promocional del evento',
+      licenseUrl: 'https://www.passline.com/eventos/hugo-bistolfi-vantage',
+      objectPosition: '50% 50%'
+    },
     featured: true
   },
   {
@@ -1390,7 +1489,7 @@ export const AGENDA_ITEMS: AgendaItem[] = [
     titleEn: 'Fuerza Stereo · Soda Stereo Tribute Show',
     descriptionEn:
       'Live tribute to legendary Argentine rock band Soda Stereo at VANTAGE Resto Bar.',
-    priceLabelEn: 'Ticketed show',
+    priceLabelEn: 'Tickets ARS $20,000 (Passline)',
     venueId: 'vantage',
     venueName: 'VANTAGE Resto Bar',
     title: 'Fuerza Stereo · Tributo a Soda Stereo',
@@ -1410,7 +1509,8 @@ export const AGENDA_ITEMS: AgendaItem[] = [
     source: {
       label: 'Passline',
       url: 'https://www.passline.com/eventos/fuerza-stereo-vantage'
-    }
+    },
+    photoId: 'sodaStereoCerati'
   },
   {
     id: 'cesac-4-testeo-vih-salaberry-2026-12-01',

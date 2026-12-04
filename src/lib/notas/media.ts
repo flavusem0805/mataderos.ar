@@ -541,6 +541,50 @@ export const FOTOS = {
     sourceUrl: 'https://www.facebook.com/share/p/1EC9uVezaC/',
     changes: 'Mosaico editorial adaptado a la paleta de Mataderos.ar a partir de los flyers oficiales.',
     objectPosition: '50% 50%'
+  },
+  losPalmerasLive: {
+    src: '/agenda/los-palmeras-live.jpg',
+    alt: 'Los Palmeras en vivo sobre el escenario con luces de concierto.',
+    author: 'Ministerio de Cultura de la Nación',
+    taken: '1 de junio de 2022',
+    license: 'CC BY-SA 2.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Los_Palmeras.jpg',
+    changes: 'Recorte 16:9 y reducción a 1200 px de ancho.',
+    objectPosition: '50% 35%'
+  },
+  feriaArtesanosBa: {
+    src: '/agenda/feria-artesanos-buenos-aires.jpg',
+    alt: 'Puestos de feria de artesanos y manualistas al aire libre bajo los árboles.',
+    author: 'Ramon Belozo',
+    taken: '24 de diciembre de 2011',
+    license: 'CC BY-SA 3.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Feria_de_artesanos..JPG',
+    changes: 'Recorte 16:9 y reducción a 1200 px de ancho.',
+    objectPosition: '50% 50%'
+  },
+  sodaStereoCerati: {
+    src: '/agenda/soda-stereo-cerati.jpg',
+    alt: 'Gustavo Cerati tocando la guitarra eléctrica en vivo durante la gira Me Verás Volver de Soda Stereo.',
+    author: 'Tomás J. Sepúlveda',
+    taken: '24 de octubre de 2007',
+    license: 'CC BY 2.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by/2.0',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Gustavo_cerati_(1746885839).jpg',
+    changes: 'Recorte 16:9 y reducción a 1200 px de ancho.',
+    objectPosition: '50% 25%'
+  },
+  dyangoRetrato: {
+    src: '/agenda/dyango-tributo.jpg',
+    alt: 'Retrato del cantante español Dyango junto a Marcos e Izan Llunas.',
+    author: 'Nelly Aristo',
+    taken: '26 de diciembre de 2016',
+    license: 'CC BY-SA 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Dyango,_Izan_y_Marcos_Llunas.jpg',
+    changes: 'Recorte 16:9 y reducción a 1200 px de ancho.',
+    objectPosition: '50% 25%'
   }
 } as const satisfies Record<string, Foto>;
 

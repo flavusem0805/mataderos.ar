@@ -1568,7 +1568,7 @@ export const AGENDA_SPOTS: AgendaSpotGroup[] = [
     kicker: 'Av. Lisandro de la Torre y Av. Directorio · Mataderos',
     barrioNote: 'Mataderos',
     ambito: 'Mataderos',
-    photoId: 'parqueAlberdiObras',
+    photoId: 'jacarandaAlberdi',
     match: (item) => item.venueId === 'parque-alberdi'
   },
   {

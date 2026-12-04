@@ -385,7 +385,16 @@ function SiteHeader({
             </Link>
           </nav>
 
-          <div className="flex items-center gap-2 xl:hidden">
+          <div className="flex items-center gap-1.5 xl:hidden sm:gap-2">
+            <Link
+              href="/en"
+              hrefLang="en"
+              title="English visitor guide"
+              aria-label="Switch to English guide"
+              className="inline-flex min-h-[44px] items-center rounded-[4px] border border-pampa/40 px-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-pampa hover:bg-pampa hover:text-chicago color-field sm:min-h-[48px] sm:px-3"
+            >
+              EN
+            </Link>
             <Link
               href="/sumate"
               className="inline-flex min-h-[44px] items-center rounded-[4px] border border-pampa/50 px-3 text-sm font-semibold text-pampa hover:bg-pampa hover:text-chicago color-field sm:min-h-[48px] sm:px-4 sm:text-base"

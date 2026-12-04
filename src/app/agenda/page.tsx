@@ -12,7 +12,14 @@ export const metadata: Metadata = {
   title: 'Agenda de Mataderos · Cartelera con fuente · Mataderos.ar',
   description:
     'Agenda verificada de Mataderos y Comuna 9: Feria de Mataderos, Cine Teatro El Plata, peñas, música en vivo, clubes y actividades gratuitas con fecha y fuente.',
-  alternates: { canonical: portalUrl('/agenda') },
+  alternates: {
+    canonical: portalUrl('/agenda'),
+    languages: {
+      'es-AR': portalUrl('/agenda'),
+      en: portalUrl('/en/agenda'),
+      'x-default': portalUrl('/agenda')
+    }
+  },
   openGraph: {
     title: 'Agenda de Mataderos · Mataderos.ar',
     description:

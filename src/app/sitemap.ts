@@ -103,6 +103,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       }
     },
     {
+      url: portalUrl('/en/agenda'),
+      lastModified: newest,
+      changeFrequency: 'weekly',
+      priority: 0.8,
+      alternates: {
+        languages: {
+          'es-AR': portalUrl('/agenda'),
+          en: portalUrl('/en/agenda')
+        }
+      }
+    },
+    {
       url: portalUrl('/en/fair'),
       lastModified: newest,
       changeFrequency: 'weekly',

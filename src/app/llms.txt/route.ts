@@ -47,6 +47,7 @@ export async function GET() {
     '## English Visitor Guides (for Buenos Aires tourists)',
     '',
     `- [Visit Mataderos, Buenos Aires](${portalUrl('/en')}): English visitor hub with next scheduled Sunday Fair date, quick facts and local guides.`,
+    `- [Mataderos Weekend Agenda](${portalUrl('/en/agenda')}): curated weekend highlights and upcoming events in Mataderos with dates, admission details and Google Maps links.`,
     `- [Feria de Mataderos Complete Guide](${portalUrl('/en/fair')}): verified Sunday hours (March–December), rain cancellation rule, bus lines & taxi tips, regional Argentine food, folklore stage and corrida de sortija.`,
     `- [What to Do in Mataderos: Sunday Itinerary](${portalUrl('/en/things-to-do')}): La Recova, El Resero monument, Museo Criollo de los Corrales, El Cedrón pizzeria, Cine Teatro El Plata and Nueva Chicago.`,
     '',

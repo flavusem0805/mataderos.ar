@@ -3,7 +3,13 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight, CalendarDays, CloudRain, MapPin, Ticket } from 'lucide-react';
 import { EnFrame } from '@/components/en/EnFrame';
-import { agendaStatus, agendaTimestamps, BA_TZ } from '@/lib/agenda';
+import {
+  agendaStatus,
+  agendaTimestamps,
+  baWeekendWindow,
+  BA_TZ,
+  formatBaTime
+} from '@/lib/agenda';
 import { portalUrl } from '@/lib/contact';
 import { FOTOS } from '@/lib/notas/media';
 import { PORTAL_SITE_NAME } from '@/lib/seo';
@@ -59,15 +65,46 @@ function formatEnDate(ts: number): string {
   }).format(new Date(ts));
 }
 
+function formatEnShortDay(ts: number): string {
+  return new Intl.DateTimeFormat('en-US', {
+    timeZone: BA_TZ,
+    weekday: 'short',
+    month: 'short',
+    day: 'numeric'
+  }).format(new Date(ts));
+}
+
 export default async function EnglishHomePage() {
   const items = await fetchAgendaItems();
   const now = Date.now();
+  const weekendWindow = baWeekendWindow(now);
 
-  const nextFeria = items
-    .filter((item) => item.category === 'Feria' && agendaStatus(item, now) !== 'past')
-    .sort((a, b) => agendaTimestamps(a).startTs - agendaTimestamps(b).startTs)[0];
+  const confirmedActive = items
+    .filter(
+      (item) =>
+        agendaStatus(item, now) !== 'past' &&
+        item.highlightTag.trim().toLowerCase() !== 'a revisar'
+    )
+    .sort((a, b) => agendaTimestamps(a).startTs - agendaTimestamps(b).startTs);
 
+  const nextFeria = confirmedActive.find((item) => item.category === 'Feria');
   const nextFeriaDate = nextFeria ? formatEnDate(agendaTimestamps(nextFeria).startTs) : null;
+
+  const weekendHighlights = confirmedActive
+    .filter((item) => {
+      const { startTs, endTs } = agendaTimestamps(item);
+      return startTs <= weekendWindow.endTs && endTs >= weekendWindow.startTs;
+    })
+    .sort((a, b) => {
+      const aFeria = a.category === 'Feria' ? 1 : 0;
+      const bFeria = b.category === 'Feria' ? 1 : 0;
+      if (aFeria !== bFeria) return bFeria - aFeria;
+      const aFeatured = a.featured ? 1 : 0;
+      const bFeatured = b.featured ? 1 : 0;
+      if (aFeatured !== bFeatured) return bFeatured - aFeatured;
+      return agendaTimestamps(a).startTs - agendaTimestamps(b).startTs;
+    })
+    .slice(0, 4);
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -209,44 +246,85 @@ export default async function EnglishHomePage() {
         </div>
       </section>
 
-      {/* Live next Sunday card from Agenda */}
-      {nextFeria && nextFeriaDate && (
+      {/* Live next Sunday card + Weekend Highlights */}
+      {(nextFeria || weekendHighlights.length > 0) && (
         <section aria-labelledby="next-fair-heading" className="border-b border-carbon/20 bg-pampa py-10">
-          <div className="editorial-container">
-            <div className="border border-carbon bg-pampa-surface p-6 sm:p-8 lg:flex lg:items-center lg:justify-between lg:gap-8">
-              <div className="max-w-2xl">
-                <p className="font-mono text-xs font-semibold uppercase tracking-wider text-chicago sm:text-sm">
-                  Next scheduled Sunday Fair · Verified local agenda
-                </p>
-                <h2
-                  id="next-fair-heading"
-                  className="mt-1.5 font-display text-[clamp(1.75rem,3.5vw,2.75rem)] font-semibold uppercase leading-[0.95]"
-                >
-                  {nextFeriaDate} · 11:00–19:00
-                </h2>
-                <p className="mt-2.5 text-base leading-relaxed text-carbon/85 sm:text-lg">
-                  Av. Lisandro de la Torre &amp; Av. de los Corrales, Mataderos. Free admission,
-                  outdoor folklore stage, handicraft stalls and regional food stands.
-                </p>
+          <div className="editorial-container space-y-6">
+            {nextFeria && nextFeriaDate && (
+              <div className="border border-carbon bg-pampa-surface p-6 sm:p-8 lg:flex lg:items-center lg:justify-between lg:gap-8">
+                <div className="max-w-2xl">
+                  <p className="font-mono text-xs font-semibold uppercase tracking-wider text-chicago sm:text-sm">
+                    Next scheduled Sunday Fair · Verified local agenda
+                  </p>
+                  <h2
+                    id="next-fair-heading"
+                    className="mt-1.5 font-display text-[clamp(1.75rem,3.5vw,2.75rem)] font-semibold uppercase leading-[0.95]"
+                  >
+                    {nextFeriaDate} · 11:00–19:00
+                  </h2>
+                  <p className="mt-2.5 text-base leading-relaxed text-carbon/85 sm:text-lg">
+                    Av. Lisandro de la Torre &amp; Av. de los Corrales, Mataderos. Free admission,
+                    outdoor folklore stage, handicraft stalls and regional food stands.
+                  </p>
+                </div>
+                <div className="mt-5 flex flex-wrap gap-3 lg:mt-0 lg:shrink-0">
+                  <a
+                    href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(nextFeria.mapsQuery)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[48px] items-center gap-2 rounded-[4px] bg-chicago px-5 font-semibold text-pampa color-field hover:bg-chicago-dark"
+                  >
+                    <span>Open in Google Maps</span>
+                    <ArrowUpRight className="h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                  </a>
+                  <Link
+                    href="/en/agenda"
+                    className="inline-flex min-h-[48px] items-center gap-2 rounded-[4px] border border-carbon px-5 font-semibold text-carbon color-field hover:bg-carbon hover:text-pampa"
+                  >
+                    <span>Full Weekend Agenda</span>
+                  </Link>
+                </div>
               </div>
-              <div className="mt-5 flex flex-wrap gap-3 lg:mt-0 lg:shrink-0">
-                <a
-                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(nextFeria.mapsQuery)}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-[48px] items-center gap-2 rounded-[4px] bg-chicago px-5 font-semibold text-pampa color-field hover:bg-chicago-dark"
-                >
-                  <span>Open in Google Maps</span>
-                  <ArrowUpRight className="h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
-                </a>
-                <Link
-                  href={`/agenda#${nextFeria.id}`}
-                  className="inline-flex min-h-[48px] items-center gap-2 rounded-[4px] border border-carbon px-5 font-semibold text-carbon color-field hover:bg-carbon hover:text-pampa"
-                >
-                  <span>Lineup &amp; .ics (ES)</span>
-                </Link>
+            )}
+
+            {weekendHighlights.length > 0 && (
+              <div>
+                <div className="flex flex-wrap items-end justify-between gap-3">
+                  <h3 className="font-display text-2xl font-semibold uppercase sm:text-3xl">
+                    This Weekend&apos;s Highlights
+                  </h3>
+                  <Link
+                    href="/en/agenda"
+                    className="inline-flex min-h-[44px] items-center gap-1.5 font-mono text-sm font-semibold text-chicago underline underline-offset-4"
+                  >
+                    <span>See all weekend events</span>
+                    <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                  </Link>
+                </div>
+                <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                  {weekendHighlights.map((item) => {
+                    const { startTs } = agendaTimestamps(item);
+                    return (
+                      <li
+                        key={item.id}
+                        className="flex flex-col border border-carbon/25 bg-pampa-surface p-4"
+                      >
+                        <p className="font-mono text-xs uppercase tracking-wider text-chicago">
+                          {formatEnShortDay(startTs)} · {formatBaTime(startTs)} hs
+                        </p>
+                        <p className="mt-1.5 font-serif text-lg font-semibold leading-snug text-carbon">
+                          {item.title}
+                        </p>
+                        <p className="mt-1 text-sm text-carbon/75">{item.venueName}</p>
+                        <p className="mt-auto pt-3 font-mono text-xs font-semibold text-chicago">
+                          {item.isFree ? 'Free entry' : item.priceLabel}
+                        </p>
+                      </li>
+                    );
+                  })}
+                </ul>
               </div>
-            </div>
+            )}
           </div>
         </section>
       )}

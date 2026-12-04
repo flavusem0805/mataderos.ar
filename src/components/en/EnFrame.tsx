@@ -5,15 +5,15 @@ import { mailtoUrl, PORTAL_EMAIL } from '@/lib/contact';
 
 interface EnFrameProps {
   children: ReactNode;
-  activePath: '/en' | '/en/fair' | '/en/things-to-do';
+  activePath: '/en' | '/en/fair' | '/en/things-to-do' | '/en/agenda';
   esHref: string;
 }
 
 const EN_NAV = [
   { href: '/en', label: 'Visit' },
+  { href: '/en/agenda', label: 'Weekend Agenda' },
   { href: '/en/fair', label: 'Sunday Fair' },
-  { href: '/en/things-to-do', label: 'Things to Do' },
-  { href: '/agenda', label: 'Agenda (ES)' }
+  { href: '/en/things-to-do', label: 'Things to Do' }
 ] as const;
 
 export function EnFrame({ children, activePath, esHref }: EnFrameProps) {
@@ -124,6 +124,12 @@ export function EnFrame({ children, activePath, esHref }: EnFrameProps) {
               className="inline-flex min-h-[48px] items-center hover:underline hover:underline-offset-4"
             >
               Visit Mataderos
+            </Link>
+            <Link
+              href="/en/agenda"
+              className="inline-flex min-h-[48px] items-center hover:underline hover:underline-offset-4"
+            >
+              Weekend Agenda
             </Link>
             <Link
               href="/en/fair"

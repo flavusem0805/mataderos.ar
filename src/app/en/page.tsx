@@ -10,6 +10,7 @@ import {
   BA_TZ,
   formatBaTime
 } from '@/lib/agenda';
+import { isTouristAgendaItem } from '@/lib/agenda-data';
 import { portalUrl } from '@/lib/contact';
 import { FOTOS } from '@/lib/notas/media';
 import { PORTAL_SITE_NAME } from '@/lib/seo';
@@ -82,6 +83,7 @@ export default async function EnglishHomePage() {
   const confirmedActive = items
     .filter(
       (item) =>
+        isTouristAgendaItem(item) &&
         agendaStatus(item, now) !== 'past' &&
         item.highlightTag.trim().toLowerCase() !== 'a revisar'
     )
@@ -313,11 +315,11 @@ export default async function EnglishHomePage() {
                           {formatEnShortDay(startTs)} · {formatBaTime(startTs)} hs
                         </p>
                         <p className="mt-1.5 font-serif text-lg font-semibold leading-snug text-carbon">
-                          {item.title}
+                          {item.titleEn ?? item.title}
                         </p>
                         <p className="mt-1 text-sm text-carbon/75">{item.venueName}</p>
                         <p className="mt-auto pt-3 font-mono text-xs font-semibold text-chicago">
-                          {item.isFree ? 'Free entry' : item.priceLabel}
+                          {item.priceLabelEn ?? (item.isFree ? 'Free entry' : item.priceLabel)}
                         </p>
                       </li>
                     );

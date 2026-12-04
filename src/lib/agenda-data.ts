@@ -68,6 +68,18 @@ export interface AgendaItem {
   flyers?: AgendaFlyer[];
   /** Destacado editorial para la portada de /agenda. */
   featured?: boolean;
+  /** Título opcional en inglés para /en y /en/agenda. */
+  titleEn?: string;
+  /** Descripción breve opcional en inglés para /en/agenda. */
+  descriptionEn?: string;
+  /** Etiqueta de entrada/precio opcional en inglés para /en/agenda. */
+  priceLabelEn?: string;
+  /** Si es false, se oculta en /en y /en/agenda (trámites vecinales, inscripciones, colonias). */
+  touristRelevant?: boolean;
+}
+
+export function isTouristAgendaItem(item: AgendaItem): boolean {
+  return item.touristRelevant !== false;
 }
 
 /**
@@ -280,6 +292,11 @@ export const AGENDA_ITEMS: AgendaItem[] = [
   },
   {
     id: 'feria-mataderos-2026-12-06',
+    touristRelevant: true,
+    titleEn: 'Feria de Mataderos · Sunday Dec 6 Live Folk Lineup',
+    descriptionEn:
+      'Live folklore stage featuring Las Nuevas Voces, Luz Pedrosa, Orquesta El Tambo, Luciano Trulenque, Sangre Salamanquera, Cía. Danzares and Semillas Pampeanas, plus free workshops, regional food court and handicrafts.',
+    priceLabelEn: 'Free admission',
     venueId: 'feria',
     venueName: 'Feria de Mataderos',
     title: 'Feria de Mataderos · Artistas invitados del domingo 6/12',
@@ -319,6 +336,11 @@ export const AGENDA_ITEMS: AgendaItem[] = [
   },
   {
     id: 'macedonio-2026-12-09',
+    touristRelevant: true,
+    titleEn: 'Year-End Cultural Showcase · C.C. Macedonio Fernández',
+    descriptionEn:
+      'Free open-doors community arts showcase at Mataderos\' public cultural center.',
+    priceLabelEn: 'Free admission',
     venueId: 'macedonio',
     venueName: 'Centro Cultural Macedonio Fernández',
     title: 'Muestra de fin de año: Crear, jugar y compartir',
@@ -343,6 +365,11 @@ export const AGENDA_ITEMS: AgendaItem[] = [
   },
   {
     id: 'macedonio-2026-12-10',
+    touristRelevant: true,
+    titleEn: 'Year-End Music Showcase · C.C. Macedonio Fernández',
+    descriptionEn:
+      'Free live music evening by local neighborhood workshops at C.C. Macedonio Fernández.',
+    priceLabelEn: 'Free admission',
     venueId: 'macedonio',
     venueName: 'Centro Cultural Macedonio Fernández',
     title: 'Muestra de fin de año: Música, encuentro y celebración',
@@ -367,6 +394,11 @@ export const AGENDA_ITEMS: AgendaItem[] = [
   },
   {
     id: 'macedonio-2026-12-11',
+    touristRelevant: true,
+    titleEn: 'Year-End Theater Night · C.C. Macedonio Fernández',
+    descriptionEn:
+      'Free community theater showcase at C.C. Macedonio Fernández in Mataderos.',
+    priceLabelEn: 'Free admission',
     venueId: 'macedonio',
     venueName: 'Centro Cultural Macedonio Fernández',
     title: 'Muestra de fin de año: El teatro toma la escena',
@@ -391,6 +423,11 @@ export const AGENDA_ITEMS: AgendaItem[] = [
   },
   {
     id: 'feria-mataderos-2026-12-13',
+    touristRelevant: true,
+    titleEn: 'Feria de Mataderos · Handicrafts & Argentine Traditions',
+    descriptionEn:
+      'Traditional Sunday fair in front of La Recova: regional food stands (empanadas, locro, parrilla), artisan stalls, live folklore music and street dancing.',
+    priceLabelEn: 'Free admission',
     venueId: 'feria',
     venueName: 'Feria de Mataderos',
     title: 'Feria de Artesanías y Tradiciones Populares',
@@ -417,6 +454,11 @@ export const AGENDA_ITEMS: AgendaItem[] = [
   },
   {
     id: 'feria-mataderos-2026-12-20',
+    touristRelevant: true,
+    titleEn: 'Feria de Mataderos · Season Closing Sunday',
+    descriptionEn:
+      'Final Sunday of the 2026 season before the January–February summer break. Live folk stage, regional cooking, handicrafts and traditional dancing in front of La Recova.',
+    priceLabelEn: 'Free admission',
     venueId: 'feria',
     venueName: 'Feria de Mataderos',
     title: 'Feria de Mataderos · Último domingo de la temporada',
@@ -562,6 +604,11 @@ export const AGENDA_ITEMS: AgendaItem[] = [
   },
   {
     id: 'antes-de-entrar-cultural-republica-2026-12-05',
+    touristRelevant: true,
+    titleEn: 'Antes de entrar, dejen salir · Independent Theater',
+    descriptionEn:
+      'Local independent theater performance at Cultural de la República in Mataderos (in Spanish).',
+    priceLabelEn: 'Pay-what-you-can (a la gorra)',
     venueId: 'cultural-republica',
     venueName: 'Cultural de la República',
     title: 'Antes de entrar, dejen salir',
@@ -587,6 +634,11 @@ export const AGENDA_ITEMS: AgendaItem[] = [
   },
   {
     id: 'alfredo-silva-glorias-2026-12-05',
+    touristRelevant: true,
+    titleEn: 'Alfredo Silva · Dinner & Comedy Show at El Bar del Glorias',
+    descriptionEn:
+      'Classic neighborhood dinner show at El Bar del Glorias in Mataderos (in Spanish).',
+    priceLabelEn: 'Cover / dinner show',
     venueId: 'bar-del-glorias',
     venueName: 'El Bar del Glorias',
     title: 'Alfredo Silva · Cena show de humor',
@@ -611,6 +663,11 @@ export const AGENDA_ITEMS: AgendaItem[] = [
   },
   {
     id: 'manualistas-alberdi-2026-12-06',
+    touristRelevant: true,
+    titleEn: 'Parque Alberdi Artisans & Makers Fair',
+    descriptionEn:
+      'Open-air neighborhood crafts fair in Parque Alberdi (just blocks from Feria de Mataderos), featuring local makers, ceramics, textiles and gifts.',
+    priceLabelEn: 'Free admission',
     venueId: 'parque-alberdi',
     venueName: 'Feria de Manualistas · Parque Alberdi',
     title: 'Feria de Manualistas en Parque Alberdi',
@@ -634,6 +691,11 @@ export const AGENDA_ITEMS: AgendaItem[] = [
   },
   {
     id: 'palmeras-bar-del-glorias-2026-12-06',
+    touristRelevant: true,
+    titleEn: 'Los Palmeras Tribute · Sunday Lunch Show & Dancing',
+    descriptionEn:
+      'Festive Argentine cumbia tribute lunch show and dancing at El Bar del Glorias.',
+    priceLabelEn: 'Cover / lunch show',
     venueId: 'bar-del-glorias',
     venueName: 'El Bar del Glorias',
     title: 'Tributo a Los Palmeras · Almuerzo show y baile',
@@ -657,6 +719,11 @@ export const AGENDA_ITEMS: AgendaItem[] = [
   },
   {
     id: 'manualistas-alberdi-2026-12-08',
+    touristRelevant: true,
+    titleEn: 'Parque Alberdi Artisans Fair (National Holiday)',
+    descriptionEn:
+      'Special holiday edition of the Parque Alberdi local makers and handicrafts fair.',
+    priceLabelEn: 'Free admission',
     venueId: 'parque-alberdi',
     venueName: 'Feria de Manualistas · Parque Alberdi',
     title: 'Feria de Manualistas en Parque Alberdi (Feriado 8/12)',
@@ -703,6 +770,11 @@ export const AGENDA_ITEMS: AgendaItem[] = [
   },
   {
     id: 'manualistas-alberdi-2026-12-13',
+    touristRelevant: true,
+    titleEn: 'Parque Alberdi Artisans & Makers Fair',
+    descriptionEn:
+      'Open-air Sunday crafts fair in Parque Alberdi, easy to combine with Feria de Mataderos.',
+    priceLabelEn: 'Free admission',
     venueId: 'parque-alberdi',
     venueName: 'Feria de Manualistas · Parque Alberdi',
     title: 'Feria de Manualistas en Parque Alberdi',
@@ -726,6 +798,7 @@ export const AGENDA_ITEMS: AgendaItem[] = [
   },
   {
     id: 'fiab-mataderos-2026-12-15',
+    touristRelevant: false,
     venueId: 'fiab-mataderos',
     venueName: 'FIAB 10 · Mataderos',
     title: 'Feria Itinerante de Abastecimiento Barrial (FIAB 10)',
@@ -774,6 +847,11 @@ export const AGENDA_ITEMS: AgendaItem[] = [
   },
   {
     id: 'manualistas-alberdi-2026-12-20',
+    touristRelevant: true,
+    titleEn: 'Parque Alberdi Artisans & Makers Fair',
+    descriptionEn:
+      'Sunday local artisans fair in Parque Alberdi, great for handmade holiday gifts.',
+    priceLabelEn: 'Free admission',
     venueId: 'parque-alberdi',
     venueName: 'Feria de Manualistas · Parque Alberdi',
     title: 'Feria de Manualistas en Parque Alberdi',
@@ -797,6 +875,7 @@ export const AGENDA_ITEMS: AgendaItem[] = [
   },
   {
     id: 'fiab-mataderos-2026-12-22',
+    touristRelevant: false,
     venueId: 'fiab-mataderos',
     venueName: 'FIAB 10 · Mataderos',
     title: 'Feria Itinerante de Abastecimiento Barrial (FIAB 10)',
@@ -822,6 +901,11 @@ export const AGENDA_ITEMS: AgendaItem[] = [
   },
   {
     id: 'manualistas-alberdi-2026-12-27',
+    touristRelevant: true,
+    titleEn: 'Parque Alberdi Artisans Fair · Last Sunday of the Year',
+    descriptionEn:
+      'Year-end Sunday edition of the Parque Alberdi crafts and makers fair.',
+    priceLabelEn: 'Free admission',
     venueId: 'parque-alberdi',
     venueName: 'Feria de Manualistas · Parque Alberdi',
     title: 'Feria de Manualistas en Parque Alberdi · Último domingo del año',
@@ -845,6 +929,7 @@ export const AGENDA_ITEMS: AgendaItem[] = [
   },
   {
     id: 'veterinaria-salaberry-2026-12-28',
+    touristRelevant: false,
     venueId: 'plaza-salaberry',
     venueName: 'Plaza Salaberry',
     title: 'Atención veterinaria gratuita para perros y gatos',
@@ -870,6 +955,7 @@ export const AGENDA_ITEMS: AgendaItem[] = [
   },
   {
     id: 'fiab-mataderos-2026-12-29',
+    touristRelevant: false,
     venueId: 'fiab-mataderos',
     venueName: 'FIAB 10 · Mataderos',
     title: 'Feria Itinerante de Abastecimiento Barrial (FIAB 10)',
@@ -920,6 +1006,7 @@ export const AGENDA_ITEMS: AgendaItem[] = [
   },
   {
     id: 'escuela-musica-6-inscripcion-2026-12-01',
+    touristRelevant: false,
     venueId: 'escuela-musica-6',
     venueName: 'Escuela de Música N° 6 (D.E. 13)',
     title: 'Inscripción 2027 a la Escuela de Música gratuita de Mataderos',
@@ -950,6 +1037,11 @@ export const AGENDA_ITEMS: AgendaItem[] = [
   },
   {
     id: 'vantage-carina-plena-2026-12-04',
+    touristRelevant: true,
+    titleEn: 'Carina Plena · Live Music Night at VANTAGE',
+    descriptionEn:
+      'Live music evening on the Av. Emilio Castro dining corridor in neighboring Barrio Naón.',
+    priceLabelEn: 'Table reservation / cover',
     venueId: 'vantage',
     venueName: 'VANTAGE Resto Bar',
     title: 'Carina Plena en vivo',
@@ -973,6 +1065,11 @@ export const AGENDA_ITEMS: AgendaItem[] = [
   },
   {
     id: 'vantage-kawsay-2026-12-05',
+    touristRelevant: true,
+    titleEn: 'Kawsay · Live Folk & Latin Music at VANTAGE',
+    descriptionEn:
+      'Live band performance at VANTAGE Resto Bar on Av. Emilio Castro.',
+    priceLabelEn: 'Table reservation / cover',
     venueId: 'vantage',
     venueName: 'VANTAGE Resto Bar',
     title: 'Kawsay en vivo',
@@ -996,6 +1093,11 @@ export const AGENDA_ITEMS: AgendaItem[] = [
   },
   {
     id: 'vantage-la-35-band-2026-12-05',
+    touristRelevant: true,
+    titleEn: 'La 35 Band · Late-Night Live Show at VANTAGE',
+    descriptionEn:
+      'Live rock and covers set at VANTAGE Resto Bar on Av. Emilio Castro.',
+    priceLabelEn: 'Table reservation / cover',
     venueId: 'vantage',
     venueName: 'VANTAGE Resto Bar',
     title: 'La 35 Band en vivo',
@@ -1019,6 +1121,11 @@ export const AGENDA_ITEMS: AgendaItem[] = [
   },
   {
     id: 'vantage-escuela-matices-2026-12-06',
+    touristRelevant: true,
+    titleEn: 'Matices Vocal Showcase · Afternoon Live Music',
+    descriptionEn:
+      'Afternoon live vocal showcase at VANTAGE Resto Bar on Av. Emilio Castro.',
+    priceLabelEn: 'Table reservation / cover',
     venueId: 'vantage',
     venueName: 'VANTAGE Resto Bar',
     title: 'Escuela Matices Canto · Muestra en vivo',
@@ -1042,6 +1149,11 @@ export const AGENDA_ITEMS: AgendaItem[] = [
   },
   {
     id: 'vantage-rock-en-vantage-2026-12-07',
+    touristRelevant: true,
+    titleEn: 'Rock Night at VANTAGE: 3 Live Local Bands',
+    descriptionEn:
+      'Holiday-eve rock showcase featuring Fuego Cruzado, Dr Cover and Ascensor on Av. Emilio Castro.',
+    priceLabelEn: 'Table reservation / cover',
     venueId: 'vantage',
     venueName: 'VANTAGE Resto Bar',
     title: 'Rock en VANTAGE: Fuego Cruzado, Dr Cover y Ascensor',
@@ -1205,6 +1317,11 @@ export const AGENDA_ITEMS: AgendaItem[] = [
   },
   {
     id: 'vantage-hugo-bistolfi-2026-12-19',
+    touristRelevant: true,
+    titleEn: 'Hugo Bistolfi (ex-Rata Blanca) · Live Rock Concert',
+    descriptionEn:
+      'Special live performance by Argentine rock keyboardist Hugo Bistolfi y Los Viajeros al Cosmos at VANTAGE.',
+    priceLabelEn: 'Ticketed show',
     venueId: 'vantage',
     venueName: 'VANTAGE Resto Bar',
     title: 'Hugo Bistolfi y Los Viajeros al Cosmos',
@@ -1229,6 +1346,11 @@ export const AGENDA_ITEMS: AgendaItem[] = [
   },
   {
     id: 'vantage-fuerza-stereo-2026-12-26',
+    touristRelevant: true,
+    titleEn: 'Fuerza Stereo · Soda Stereo Tribute Show',
+    descriptionEn:
+      'Live tribute to legendary Argentine rock band Soda Stereo at VANTAGE Resto Bar.',
+    priceLabelEn: 'Ticketed show',
     venueId: 'vantage',
     venueName: 'VANTAGE Resto Bar',
     title: 'Fuerza Stereo · Tributo a Soda Stereo',
@@ -1276,6 +1398,7 @@ export const AGENDA_ITEMS: AgendaItem[] = [
   },
   {
     id: 'nueva-chicago-colonia-verano-2026-12-21',
+    touristRelevant: false,
     venueId: 'nueva-chicago-polideportivo',
     venueName: 'Polideportivo Nueva Chicago',
     title: 'Colonia de Verano 2026-2027 de Nueva Chicago',
@@ -1301,6 +1424,7 @@ export const AGENDA_ITEMS: AgendaItem[] = [
   },
   {
     id: 'nueva-chicago-pileta-2026-12-22',
+    touristRelevant: false,
     venueId: 'nueva-chicago-polideportivo',
     venueName: 'Polideportivo Nueva Chicago',
     title: 'Temporada de Pileta 2026-2027 en Nueva Chicago',
@@ -1327,6 +1451,7 @@ export const AGENDA_ITEMS: AgendaItem[] = [
   },
   {
     id: 'colonias-ba-dorrego-2027-01-04',
+    touristRelevant: false,
     venueId: 'polideportivo-dorrego',
     venueName: 'Polideportivo Manuel Dorrego',
     title: 'Colonias Deportivas de Verano 2027 · Sede Dorrego',

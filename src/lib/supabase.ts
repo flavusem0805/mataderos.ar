@@ -306,7 +306,12 @@ export async function fetchAgendaItems(): Promise<AgendaItem[]> {
                 }
               : undefined,
           relatedNotaSlug: row.related_nota_slug ? String(row.related_nota_slug) : undefined,
-          photoId: isFotoId(row.photo_id) ? row.photo_id : undefined
+          photoId: isFotoId(row.photo_id) ? row.photo_id : undefined,
+          titleEn: row.title_en ? String(row.title_en) : undefined,
+          descriptionEn: row.description_en ? String(row.description_en) : undefined,
+          priceLabelEn: row.price_label_en ? String(row.price_label_en) : undefined,
+          touristRelevant:
+            typeof row.tourist_relevant === 'boolean' ? row.tourist_relevant : undefined
         };
       });
 

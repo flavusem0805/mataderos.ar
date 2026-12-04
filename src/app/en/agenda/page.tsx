@@ -10,7 +10,11 @@ import {
   BA_TZ,
   formatBaTime
 } from '@/lib/agenda';
-import type { AgendaItem, EventCategory } from '@/lib/agenda-data';
+import {
+  isTouristAgendaItem,
+  type AgendaItem,
+  type EventCategory
+} from '@/lib/agenda-data';
 import { resolveAgendaPhoto } from '@/components/agenda/AgendaThumb';
 import { portalUrl } from '@/lib/contact';
 import { PORTAL_SITE_NAME } from '@/lib/seo';
@@ -95,6 +99,8 @@ function EventCard({ item, now }: { item: AgendaItem; now: number }) {
     status === 'in-progress'
       ? `In progress · ${formatEnDay(startTs)}`
       : `${formatEnDay(startTs)} · ${formatBaTime(startTs)} hs`;
+  const displayTitle = item.titleEn ?? item.title;
+  const displayPrice = item.priceLabelEn ?? (item.isFree ? 'Free admission' : item.priceLabel);
 
   return (
     <article className="flex flex-col border border-carbon/30 bg-pampa-surface">
@@ -102,7 +108,7 @@ function EventCard({ item, now }: { item: AgendaItem; now: number }) {
         <div className="relative aspect-[16/9] w-full overflow-hidden bg-carbon">
           <Image
             src={photo.src}
-            alt={item.title}
+            alt={displayTitle}
             fill
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 48vw, 32vw"
             className="object-cover"
@@ -126,10 +132,16 @@ function EventCard({ item, now }: { item: AgendaItem; now: number }) {
         </div>
 
         <h3 className="mt-2 font-serif text-xl font-semibold leading-snug text-carbon">
-          {item.title}
+          {displayTitle}
         </h3>
 
-        <p className="mt-2 flex items-start gap-1.5 text-sm font-medium text-carbon/90">
+        {item.descriptionEn && (
+          <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-carbon/85">
+            {item.descriptionEn}
+          </p>
+        )}
+
+        <p className="mt-2.5 flex items-start gap-1.5 text-sm font-medium text-carbon/90">
           <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-chicago" strokeWidth={1.75} aria-hidden="true" />
           <span>
             {item.venueName} · {item.place}
@@ -138,7 +150,7 @@ function EventCard({ item, now }: { item: AgendaItem; now: number }) {
 
         <p className="mt-1.5 flex items-center gap-1.5 font-mono text-xs text-carbon/75">
           <Ticket className="h-3.5 w-3.5 shrink-0 text-chicago" strokeWidth={1.75} aria-hidden="true" />
-          <span>{item.isFree ? 'Free admission' : item.priceLabel}</span>
+          <span>{displayPrice}</span>
         </p>
 
         <div className="mt-auto flex flex-wrap gap-2.5 pt-5">
@@ -171,6 +183,7 @@ export default async function EnglishAgendaPage() {
   const confirmedActive = items
     .filter(
       (item) =>
+        isTouristAgendaItem(item) &&
         agendaStatus(item, now) !== 'past' &&
         item.highlightTag.trim().toLowerCase() !== 'a revisar'
     )

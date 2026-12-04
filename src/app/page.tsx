@@ -8,7 +8,14 @@ import { fetchAgendaItems } from '@/lib/supabase';
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  alternates: { canonical: portalUrl() }
+  alternates: {
+    canonical: portalUrl(),
+    languages: {
+      'es-AR': portalUrl(),
+      en: portalUrl('/en'),
+      'x-default': portalUrl()
+    }
+  }
 };
 
 export default async function HomePage() {

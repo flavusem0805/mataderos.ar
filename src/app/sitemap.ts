@@ -90,6 +90,42 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'monthly',
       priority: 0.7
     },
+    {
+      url: portalUrl('/en'),
+      lastModified: newest,
+      changeFrequency: 'weekly',
+      priority: 0.8,
+      alternates: {
+        languages: {
+          'es-AR': portalUrl(),
+          en: portalUrl('/en')
+        }
+      }
+    },
+    {
+      url: portalUrl('/en/fair'),
+      lastModified: newest,
+      changeFrequency: 'weekly',
+      priority: 0.8,
+      alternates: {
+        languages: {
+          'es-AR': portalUrl('/notas/feria-de-mataderos'),
+          en: portalUrl('/en/fair')
+        }
+      }
+    },
+    {
+      url: portalUrl('/en/things-to-do'),
+      lastModified: newest,
+      changeFrequency: 'monthly',
+      priority: 0.7,
+      alternates: {
+        languages: {
+          'es-AR': portalUrl('/notas/que-hacer-en-mataderos'),
+          en: portalUrl('/en/things-to-do')
+        }
+      }
+    },
     ...businesses.map((biz) => ({
       url: portalUrl(`/comercio/${biz.slug}`),
       lastModified: newest,

@@ -375,6 +375,14 @@ function SiteHeader({
             >
               Sumate
             </Link>
+            <Link
+              href="/en"
+              hrefLang="en"
+              title="English visitor guide for Mataderos"
+              className="inline-flex min-h-[44px] items-center rounded-[4px] border border-pampa/35 px-3 font-mono text-xs font-semibold uppercase tracking-wider text-pampa/90 hover:bg-pampa hover:text-chicago color-field"
+            >
+              EN
+            </Link>
           </nav>
 
           <div className="flex items-center gap-2 xl:hidden">
@@ -428,6 +436,15 @@ function SiteHeader({
                 className="flex min-h-[48px] items-center justify-between text-base font-semibold"
               >
                 Sumate
+                <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+              </Link>
+              <Link
+                href="/en"
+                hrefLang="en"
+                onClick={() => setOpen(false)}
+                className="flex min-h-[48px] items-center justify-between font-mono text-sm uppercase tracking-wider text-pampa/90"
+              >
+                English Visitor Guide (EN)
                 <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
               </Link>
             </div>
@@ -2230,6 +2247,9 @@ function SiteFooter() {
         <div className="editorial-container flex min-h-[48px] flex-wrap items-center justify-between gap-3 py-3 font-mono text-base">
           <span>Hecho en Mataderos · Comuna 9</span>
           <div className="flex flex-wrap items-center gap-x-5">
+            <Link href="/en" hrefLang="en" className="inline-flex min-h-[48px] items-center hover:underline hover:underline-offset-4">
+              English guide
+            </Link>
             <Link href="/terminos" className="inline-flex min-h-[48px] items-center hover:underline hover:underline-offset-4">
               Términos
             </Link>

@@ -102,6 +102,10 @@ export function satelitesDe(pillarSlug: string): NotaResuelta[] {
   );
 }
 
+export function actualidadDe(pillarSlug: string): NotaResuelta[] {
+  return NOTAS.filter((nota) => nota.type === 'actualidad' && nota.pillarSlug === pillarSlug);
+}
+
 export function getNota(slug: string): NotaResuelta | undefined {
   return RESUELTAS.find((nota) => nota.slug === slug);
 }
@@ -110,9 +114,40 @@ export function notasRecientes(limit = 8): NotaResuelta[] {
   return NOTAS.slice(0, limit);
 }
 
-export function hermanos(nota: NotaResuelta, limit = 3): NotaResuelta[] {
+export function hermanos(nota: NotaResuelta, limit = 4): NotaResuelta[] {
   if (nota.type === 'actualidad') {
-    return NOTAS.filter((item) => item.type === 'actualidad' && item.slug !== nota.slug).slice(0, limit);
+    const allActualidad = NOTAS.filter((item) => item.type === 'actualidad');
+    const picked: NotaResuelta[] = [];
+    const seen = new Set<string>([nota.slug]);
+
+    // 1) Primero notas de actualidad que comparten la misma guía temática
+    if (nota.pillarSlug) {
+      for (const item of allActualidad) {
+        if (item.pillarSlug === nota.pillarSlug && !seen.has(item.slug)) {
+          picked.push(item);
+          seen.add(item.slug);
+          if (picked.length >= limit) return picked;
+        }
+      }
+    }
+
+    // 2) Luego vecinas cronológicas (anteriores y posteriores) para evitar que solo las 3 más nuevas reciban enlaces
+    const idx = allActualidad.findIndex((item) => item.slug === nota.slug);
+    if (idx !== -1) {
+      for (let offset = 1; offset < allActualidad.length && picked.length < limit; offset++) {
+        for (const candidateIdx of [idx + offset, idx - offset]) {
+          if (candidateIdx < 0 || candidateIdx >= allActualidad.length) continue;
+          const item = allActualidad[candidateIdx];
+          if (!seen.has(item.slug)) {
+            picked.push(item);
+            seen.add(item.slug);
+            if (picked.length >= limit) return picked;
+          }
+        }
+      }
+    }
+
+    return picked;
   }
   if (!nota.pillarSlug) return [];
   return satelitesDe(nota.pillarSlug)

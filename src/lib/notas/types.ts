@@ -29,6 +29,8 @@ export interface Nota {
   /** En satélites es obligatorio; en actualidad es opcional para enlazar con su guía temática. */
   pillarSlug?: string;
   title: string;
+  /** Título SEO opcional (<=50 caracteres) para el <title> sin truncar en Google, manteniendo `title` como H1 editorial. */
+  seoTitle?: string;
   description: string;
   dek: string;
   category: string;

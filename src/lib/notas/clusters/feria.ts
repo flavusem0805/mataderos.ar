@@ -5,6 +5,7 @@ export const FERIA: Nota[] = [
     slug: 'feria-de-mataderos',
     type: 'pilar',
     title: 'Feria de Mataderos: horarios, cómo llegar, qué comer y qué ver',
+    seoTitle: 'Feria de Mataderos: horarios, comida y guía',
     description:
       'Guía de la Feria de Mataderos: horarios del domingo, dirección en Lisandro de la Torre y Av. de los Corrales, cómo llegar, gastronomía, artesanías y folklore.',
     dek: 'Todos los domingos el casco histórico se llena de puestos, escenario y gente. El horario oficial no es uno solo: hay que leer las dos páginas de la Ciudad y mirar el cielo.',
@@ -145,6 +146,7 @@ export const FERIA: Nota[] = [
     type: 'satelite',
     pillarSlug: 'feria-de-mataderos',
     title: 'Feria de Mataderos: horarios, dirección y cómo llegar',
+    seoTitle: 'Horarios y cómo llegar a la Feria de Mataderos',
     description:
       'Horarios de la Feria de Mataderos, dirección exacta, qué dicen las dos fichas oficiales de la Ciudad y cómo llegar un domingo sin auto.',
     dek: 'La dirección no cambia. La hora de cierre, según la página que leas, sí. Y si llueve, no hay feria.',
@@ -400,6 +402,7 @@ export const FERIA: Nota[] = [
     type: 'satelite',
     pillarSlug: 'feria-de-mataderos',
     title: 'Artesanías de la Feria de Mataderos: qué se encuentra',
+    seoTitle: 'Artesanías en la Feria de Mataderos',
     description:
       'Qué artesanías hay en la Feria de Mataderos, cómo recorrer el paseo de puestos y qué preguntar antes de comprar plata, cuero o tejido.',
     dek: 'El paseo junta oficios de distintas provincias. No todo lo que parece criollo está hecho a mano: conviene preguntar y mirar el revés de la pieza.',

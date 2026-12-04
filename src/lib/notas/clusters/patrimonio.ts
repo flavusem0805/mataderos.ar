@@ -5,6 +5,7 @@ export const PATRIMONIO: Nota[] = [
     slug: 'patrimonio-de-mataderos',
     type: 'pilar',
     title: 'Patrimonio de Mataderos: La Recova, el Mercado, El Resero y el Museo Criollo',
+    seoTitle: 'Patrimonio de Mataderos: La Recova y El Resero',
     description:
       'Patrimonio y arquitectura de Mataderos: la antigua administración, el Mercado de Hacienda, El Resero de Sarniguet y el Museo Criollo de los Corrales.',
     dek: 'El casco no es una escenografía de la feria. Es un edificio italianizante de planta en U, un monumento ecuestre y un museo adentro, con decretos que los nombran.',
@@ -136,6 +137,7 @@ export const PATRIMONIO: Nota[] = [
     type: 'satelite',
     pillarSlug: 'patrimonio-de-mataderos',
     title: 'La Recova de Mataderos: la antigua administración del mercado',
+    seoTitle: 'La Recova de Mataderos: historia y monumento',
     description:
       'Qué es La Recova de Mataderos, cuándo se construyó la antigua administración y por qué es Monumento Histórico Nacional desde 1979.',
     dek: 'La Recova no es un mercado aparte. Es la galería de la antigua administración: arcos, alas y una torre con reloj monumental francés.',
@@ -218,6 +220,7 @@ export const PATRIMONIO: Nota[] = [
     type: 'satelite',
     pillarSlug: 'patrimonio-de-mataderos',
     title: 'El Resero de Mataderos: el monumento de Emilio Sarniguet',
+    seoTitle: 'El Resero de Mataderos: monumento de Sarniguet',
     description:
       'Historia de El Resero en Mataderos: Emilio Jacinto Sarniguet, el premio de 1932, la inauguración del 26 de mayo de 1934 y la declaratoria de 2019.',
     dek: 'Es un trabajador a caballo, no un general. Sarniguet lo modeló para la entrada del mercado y el barrio lo inauguró en 1934.',
@@ -305,6 +308,7 @@ export const PATRIMONIO: Nota[] = [
     type: 'satelite',
     pillarSlug: 'patrimonio-de-mataderos',
     title: 'Museo Criollo de los Corrales: qué ver y dónde queda',
+    seoTitle: 'Museo Criollo de los Corrales: guía de visita',
     description:
       'Museo Criollo de los Corrales en Mataderos: dirección, origen el 9 de julio de 1964, salas y cómo combinarlo con la feria del domingo.',
     dek: 'Está dentro de la recova, no en un edificio nuevo. Seis salas, una pulpería, una capilla y el patio del aljibe, a metros de El Resero.',
@@ -399,6 +403,7 @@ export const PATRIMONIO: Nota[] = [
     type: 'satelite',
     pillarSlug: 'patrimonio-de-mataderos',
     title: 'Casco histórico de Mataderos y el área de protección APH 21',
+    seoTitle: 'Casco histórico de Mataderos y distrito APH 21',
     description:
       'Qué protege el casco histórico de Mataderos: el Distrito APH 21, la Ley 3685 y qué se puede y qué no se puede hacer en La Recova.',
     dek: 'El casco no es un slogan. Es un polígono del Código de Planeamiento, con niveles de protección para el edificio, el monumento y hasta el tamaño de los carteles.',

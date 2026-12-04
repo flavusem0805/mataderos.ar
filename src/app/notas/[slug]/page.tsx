@@ -12,6 +12,7 @@ const ElPlataInstagram = dynamic(() =>
 import { portalUrl } from '@/lib/contact';
 import {
   NOTAS,
+  actualidadDe,
   canonicalNota,
   formatFecha,
   getNota,
@@ -40,8 +41,11 @@ export async function generateMetadata({ params }: NotaPageProps): Promise<Metad
     ? [{ url: nota.image.src, alt: nota.image.alt }]
     : [{ url: '/og-image.jpg', alt: nota.title }];
   const publishedIso = `${nota.publishedAt}T12:00:00-03:00`;
+  const metaTitleBase = nota.seoTitle ?? nota.title;
+  const documentTitle =
+    metaTitleBase.length <= 50 ? `${metaTitleBase} · Mataderos.ar` : metaTitleBase;
   return {
-    title: `${nota.title} · Mataderos.ar`,
+    title: documentTitle,
     description: nota.description,
     alternates: { canonical: url },
     openGraph: {
@@ -114,8 +118,15 @@ function articleJson(nota: NotaResuelta) {
   };
 }
 
-function GuiaIndex({ pilar }: { pilar: NotaResuelta }) {
+function GuiaIndex({
+  pilar,
+  includeActualidad = false
+}: {
+  pilar: NotaResuelta;
+  includeActualidad?: boolean;
+}) {
   const satelites = satelitesDe(pilar.slug);
+  const actualidad = includeActualidad ? actualidadDe(pilar.slug) : [];
   return (
     <nav aria-label="En esta guía" className="my-8 border border-carbon bg-pampa-surface p-5 sm:p-6">
       <p className="font-mono text-base text-chicago">En esta guía</p>
@@ -128,6 +139,20 @@ function GuiaIndex({ pilar }: { pilar: NotaResuelta }) {
           </li>
         ))}
       </ul>
+      {actualidad.length > 0 && (
+        <div className="mt-6 border-t border-carbon/20 pt-5">
+          <p className="font-mono text-base text-chicago">Actualidad relacionada</p>
+          <ul className="mt-3 space-y-3">
+            {actualidad.map((nota) => (
+              <li key={nota.slug}>
+                <Link href={`/notas/${nota.slug}`} className="text-lg leading-snug underline decoration-carbon/25 underline-offset-4">
+                  {nota.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </nav>
   );
 }
@@ -148,7 +173,7 @@ export default async function NotaPage({ params }: NotaPageProps) {
   const nota = getNota(slug);
   if (!nota) notFound();
   const pilar = nota.pillarSlug ? getNota(nota.pillarSlug) : undefined;
-  const siblings = hermanos(nota, 3);
+  const siblings = hermanos(nota, 4);
   const typeLabel =
     nota.type === 'pilar' ? 'Guía troncal' : nota.type === 'actualidad' ? 'Actualidad' : 'Nota';
   const json = {
@@ -364,7 +389,7 @@ export default async function NotaPage({ params }: NotaPageProps) {
 
         {nota.type === 'pilar' && (
           <div className="mt-12">
-            <GuiaIndex pilar={nota} />
+            <GuiaIndex pilar={nota} includeActualidad />
           </div>
         )}
 

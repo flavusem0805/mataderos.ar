@@ -245,6 +245,7 @@ export const QUE_HACER: Nota[] = [
     type: 'satelite',
     pillarSlug: 'que-hacer-en-mataderos',
     title: 'Avenida Alberdi y Emilio Castro: cómo recorrer Mataderos',
+    seoTitle: 'Av. Alberdi y Emilio Castro: cómo recorrerlas',
     description:
       'Cómo recorrer Mataderos por Av. Alberdi y Av. Emilio Castro: el centro comercial, El Plata, el casco y qué corredor sirve para qué.',
     dek: 'Alberdi es el centro comercial de toda la semana. Emilio Castro es otro corredor. El casco de la feria es un tercero. No son la misma caminata.',

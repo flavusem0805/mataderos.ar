@@ -67,18 +67,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8
     },
     {
-      url: portalUrl('/sumate/emprendedores'),
-      lastModified: newest,
-      changeFrequency: 'weekly',
-      priority: 0.8
-    },
-    {
-      url: portalUrl('/sumate/comercios'),
-      lastModified: newest,
-      changeFrequency: 'weekly',
-      priority: 0.8
-    },
-    {
       url: portalUrl('/sumate/sponsors'),
       lastModified: newest,
       changeFrequency: 'weekly',

@@ -7,7 +7,7 @@ export const NOVEDADES: Nota[] = [
     pillarSlug: 'historia-de-mataderos',
     title: 'Nueva Chicago confirma su nueva estructura',
     description:
-      'El 25 de noviembre Nueva Chicago anunció a Facundo Argüello como director deportivo, a Mario Marcelo como secretario técnico y a Fuenzalida y Fonseca en scouting y video. Leonardo Lemos aparece como candidato a DT, sin cierre.',
+      'El 25/11 Nueva Chicago nombró a Facundo Argüello director deportivo, a Mario Marcelo secretario técnico y sumó equipo de scouting mientras busca DT.',
     dek: 'La secretaría técnica ya tiene nombres. El banco de suplentes del cuerpo técnico, todavía no.',
     category: 'Clubes',
     publishedAt: '2026-11-27',
@@ -82,7 +82,7 @@ export const NOVEDADES: Nota[] = [
     pillarSlug: 'patrimonio-de-mataderos',
     title: 'San Vicente de Paúl y la Noche de los Templos',
     description:
-      'La parroquia de Manuel Artigas 6150, con piedra fundamental en 1913 e inauguración en 1922, abre el sábado 28 de noviembre desde las 20 en la 10ª Noche de los Templos.',
+      'La parroquia San Vicente de Paúl (Manuel Artigas 6150, inaugurada en 1922) abre el sábado 28/11 desde las 20 hs en la 10ª Noche de los Templos.',
     dek: 'Un templo del barrio que este sábado se visita de noche: coro, mosaicos, reliquias y la historia de Naón.',
     category: 'Patrimonio',
     publishedAt: '2026-11-27',
@@ -144,7 +144,7 @@ export const NOVEDADES: Nota[] = [
     pillarSlug: 'feria-de-mataderos',
     title: 'Los últimos domingos de la Feria de Mataderos',
     description:
-      'Quedan los domingos 6, 13 y 20 de diciembre, de 11 a 19 según Turismo de la Ciudad. El 20 es el cierre de la temporada. En enero y febrero no hay feria. Si llueve, se suspende.',
+      'Últimos domingos de la Feria de Mataderos: 6, 13 y 20 de diciembre de 11 a 19 hs. Cierra el 20/12, no abre en enero/febrero y se suspende por lluvia.',
     dek: 'Tres domingos más frente a La Recova. Después, el verano sin puestos.',
     category: 'Feria',
     publishedAt: '2026-11-27',
@@ -201,7 +201,7 @@ export const NOVEDADES: Nota[] = [
     pillarSlug: 'que-hacer-en-mataderos',
     title: 'La FIAB en Mataderos',
     description:
-      'Qué es una Feria Itinerante de Abastecimiento Barrial, qué se compra y cómo se paga. En Mataderos, el cronograma oficial ubica la FIAB 10 los martes de 8 a 14 en Basualdo 800.',
+      'Qué es la FIAB, qué productos ofrece y cómo se paga: en Mataderos, la FIAB 10 funciona los martes de 8 a 14 hs en Basualdo 800 según el cronograma GCBA.',
     dek: 'No es la feria del domingo. Es la feria de la semana, la de la verdura y la carne, con precios acordados.',
     category: 'Feria',
     publishedAt: '2026-11-27',
@@ -263,7 +263,7 @@ export const NOVEDADES: Nota[] = [
     pillarSlug: 'feria-de-mataderos',
     title: 'Dos ferias el domingo',
     description:
-      'El domingo se pueden recorrer dos ferias distintas en Mataderos: la de tradiciones en Lisandro de la Torre y Corrales, y la de manualistas en Parque Alberdi, Lisandro de la Torre y Directorio.',
+      'Dos ferias los domingos en Mataderos: la Feria de Tradiciones en Lisandro de la Torre y Corrales, y la feria de manualistas en Parque Alberdi.',
     dek: 'Una es folklore y comida de olla. La otra es el parque, de 10 a 20, con lo que hacen los manualistas.',
     category: 'Feria',
     publishedAt: '2026-11-27',
@@ -325,7 +325,7 @@ export const NOVEDADES: Nota[] = [
     pillarSlug: 'cultura-folklore-y-bares-de-mataderos',
     title: 'Teatro en Mataderos este mes',
     description:
-      'Dos funciones con fecha en Mataderos: Paraíso en El Plata el 28 y el 29 de noviembre, y Antes de entrar, dejen salir el 5 de diciembre en el Cultural de la República, Larrazábal 1346.',
+      'Teatro en Mataderos con fecha confirmada: Paraíso en Cine Teatro El Plata (28 y 29/11) y Antes de entrar, dejen salir en Cultural de la República (5/12).',
     dek: 'Una sala de Alberdi y una sala de Larrazábal. Dos obras, dos maneras de entrar.',
     category: 'Cultura',
     publishedAt: '2026-11-27',
@@ -386,8 +386,9 @@ export const NOVEDADES: Nota[] = [
     type: 'actualidad',
     pillarSlug: 'que-hacer-en-mataderos',
     title: 'El Centro Comercial Alberdi, 74 años de comercio de cercanía',
+    seoTitle: 'Centro Comercial Alberdi: 74 años en el barrio',
     description:
-      'Quién es el Centro Comercial Alberdi, el que organizó SALE MATADEROS: 74 años, más de cien comerciantes, y el perímetro entre General Paz, Escalada, Eva Perón y Emilio Castro.',
+      'Quién es el Centro Comercial Alberdi, impulsor de SALE MATADEROS: 74 años, más de cien comercios y su perímetro en Mataderos y Comuna 9.',
     dek: 'Detrás de la semana de ofertas hay una asociación vieja. Esta nota es sobre la asociación, no sobre el descuento de cada vidriera.',
     category: 'Comercio',
     publishedAt: '2026-11-27',
@@ -457,8 +458,9 @@ export const NOVEDADES: Nota[] = [
     type: 'actualidad',
     pillarSlug: 'que-hacer-en-mataderos',
     title: 'Qué es el Consejo Consultivo de la Comuna 9 y por qué le importa a Mataderos',
+    seoTitle: 'Consejo Consultivo Comuna 9: qué es y cómo ir',
     description:
-      'El Consejo Consultivo de la Comuna 9 es el organismo honorario de participación de Mataderos, Liniers y Parque Avellaneda. Cómo se entra, qué comisiones tiene y qué puede recomendar.',
+      'Qué es el Consejo Consultivo de la Comuna 9 (Mataderos, Liniers y Parque Avellaneda): cómo participar, qué comisiones tiene y qué puede proponer.',
     dek: 'No es la junta comunal. Es el lugar donde un vecino de Mataderos puede sentar un tema y empujarlo como recomendación.',
     category: 'Comuna',
     publishedAt: '2026-11-27',
@@ -518,6 +520,7 @@ export const NOVEDADES: Nota[] = [
     type: 'actualidad',
     pillarSlug: 'cultura-folklore-y-bares-de-mataderos',
     title: 'El Macedonio Fernández, el centro cultural de Leguizamón 1470',
+    seoTitle: 'C.C. Macedonio Fernández en Mataderos',
     description:
       'Qué es el Centro Cultural Macedonio Fernández dentro del Programa Cultural en Barrios, y dónde está el cierre de talleres de diciembre.',
     dek: 'Una sede del programa más grande de talleres gratuitos de la Ciudad, en Leguizamón 1470. Diciembre ya tiene fecha.',

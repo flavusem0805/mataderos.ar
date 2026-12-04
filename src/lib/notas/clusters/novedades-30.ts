@@ -6,8 +6,9 @@ export const NOVEDADES_30: Nota[] = [
     type: 'actualidad',
     pillarSlug: 'que-hacer-en-mataderos',
     title: 'Grúas en Alberdi: comerciantes piden frenar los acarreos en diciembre',
+    seoTitle: 'Grúas en Av. Alberdi: pedido de comerciantes',
     description:
-      'El Centro Comercial Alberdi reclamó a la Comuna 9 y al Gobierno porteño suspender los acarreos en tramos autorizados durante diciembre y reactivar dos proyectos de estacionamiento, con la grúa a $94.000.',
+      'El Centro Comercial Alberdi pidió a la Comuna 9 y al GCBA frenar acarreos en tramos autorizados en diciembre y reactivar proyectos de estacionamiento.',
     dek: 'Con el playón de Villa Luro operando desde agosto y la tarifa de remoción en $94.000 desde noviembre, la entidad presidida por Iván Zois pide una tregua excepcional para cuidar las compras de las fiestas.',
     category: 'Comercio',
     publishedAt: '2026-11-30',
@@ -119,8 +120,9 @@ export const NOVEDADES_30: Nota[] = [
     type: 'actualidad',
     pillarSlug: 'que-hacer-en-mataderos',
     title: 'Licitación para sumar un bar con baños públicos en el Parque Alberdi',
+    seoTitle: 'Licitación de bar con baños en Parque Alberdi',
     description:
-      'La Ciudad abrió hasta el 22 de diciembre la licitación de nueve núcleos de servicios bajo la Ley 4.950. En el Parque Alberdi parte de un canon base de $1.310.000 por cinco años y exige sanitarios gratuitos.',
+      'La Ciudad licita hasta el 22/12 nueve núcleos de servicios bajo Ley 4.950: en Parque Alberdi parte de un canon de $1.310.000 y exige baños gratuitos.',
     dek: 'Incluido en la segunda etapa del plan porteño de bares en parques, el predio de Directorio y Lisandro de la Torre tendrá apertura de ofertas el 22 de diciembre. Qué servicios gratis impone el pliego y qué prohíbe.',
     category: 'Parques',
     publishedAt: '2026-11-30',
@@ -237,8 +239,9 @@ export const NOVEDADES_30: Nota[] = [
     type: 'actualidad',
     pillarSlug: 'que-hacer-en-mataderos',
     title: 'El CFP N° 4 cumplió 60 años en Mataderos y recibió una placa de la Legislatura',
+    seoTitle: 'CFP N° 4 de Mataderos: 60 años y cursos gratis',
     description:
-      'El Centro de Formación Profesional N° 4 de Carhué 2970 celebró sus seis décadas con fiesta aniversario, concurso de identidad visual y placa conmemorativa de la Legislatura. Qué cursos gratuitos dicta y cómo anotarse.',
+      'El CFP N° 4 (Carhué 2970) celebró 60 años en Mataderos con placa de la Legislatura y concurso de identidad. Qué cursos gratuitos dicta y cómo anotarse.',
     dek: 'Nacido en 1966 como escuela técnica y consolidado entre los distritos 20 y 21, el establecimiento de Carhué 2970 combina secundario profesional para adolescentes, oficios para adultos y articulación social en el barrio.',
     category: 'Educación',
     publishedAt: '2026-11-30',
@@ -347,8 +350,9 @@ export const NOVEDADES_30: Nota[] = [
     type: 'actualidad',
     pillarSlug: 'que-hacer-en-mataderos',
     title: 'Polo Educativo Mataderos: qué obras están en trámite en Murguiondo 2151',
+    seoTitle: 'Polo Educativo Mataderos: obras en Murguiondo',
     description:
-      'La ampliación del playón deportivo de 2.630 m² quedó preadjudicada a Altote S.A. por $699,9 millones y convive en el predio con el proyecto del Centro Operativo de Mantenimiento Escolar por $2.963 millones.',
+      'Obras en trámite en Murguiondo 2151: ampliación del playón deportivo (2.630 m²) preadjudicada por $699,9M y proyecto del Centro Operativo Escolar.',
     dek: 'Ubicado en dos manzanas cedidas del ex Mercado de Hacienda, el predio escolar espera la adjudicación definitiva y el inicio efectivo de dos licitaciones clave para las cuatro instituciones que funcionan allí.',
     category: 'Educación',
     publishedAt: '2026-11-30',

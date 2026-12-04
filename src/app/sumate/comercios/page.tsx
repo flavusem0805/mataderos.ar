@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { SumateExperience } from '@/components/sumate/SumateExperience';
-import { SUMATE_FAQ, SUMATE_PROFILES } from '@/content/sumate';
+import { SUMATE_PROFILES } from '@/content/sumate';
 import { portalUrl } from '@/lib/contact';
 import { PORTAL_SITE_NAME } from '@/lib/seo';
 import { fetchTakenSlugs } from '@/lib/supabase';
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   title: 'Comercios del barrio | Sumate a Mataderos.ar',
   description:
     'Comercios y servicios a la calle de Mataderos: sumate gratis a la Primera Ronda para mostrar horarios, ofertas, eventos en la Agenda e historias del local.',
-  alternates: { canonical: portalUrl('/sumate/comercios') },
+  alternates: { canonical: portalUrl('/sumate') },
   robots: { index: true, follow: true },
   openGraph: {
     title: 'Comercios del barrio | Sumate a Mataderos.ar',
@@ -46,18 +46,8 @@ const JSON_LD = {
       '@type': 'WebPage',
       name: 'Comercios del barrio — Sumate a Mataderos.ar',
       url: portalUrl('/sumate/comercios'),
-      inLanguage: 'es-AR'
-    },
-    {
-      '@type': 'FAQPage',
-      mainEntity: SUMATE_FAQ.map((faq) => ({
-        '@type': 'Question',
-        name: faq.question,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: faq.answer
-        }
-      }))
+      inLanguage: 'es-AR',
+      isPartOf: { '@id': portalUrl('/#website') }
     },
     {
       '@type': 'BreadcrumbList',

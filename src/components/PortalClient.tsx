@@ -2189,6 +2189,12 @@ function SiteFooter() {
                   Sumate a Mataderos.ar
                   <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
                 </Link>
+                <Link
+                  href="/sumate/sponsors"
+                  className="inline-flex min-h-[48px] items-center hover:underline hover:underline-offset-4"
+                >
+                  Pauta y sponsors
+                </Link>
               </div>
             </FooterColumn>
             <FooterColumn title="Contacto" panelId="footer-contacto">

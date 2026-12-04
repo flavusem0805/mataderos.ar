@@ -5,8 +5,9 @@ export const HISTORIA: Nota[] = [
     slug: 'historia-de-mataderos',
     type: 'pilar',
     title: 'Historia de Mataderos: origen, Nueva Chicago y el barrio de los corrales',
+    seoTitle: 'Historia de Mataderos: origen y corrales',
     description:
-      'Historia de Mataderos, Comuna 9: la piedra fundamental de 1889, el traslado desde los Corrales Viejos, Nueva Chicago, el Mercado de Hacienda y el nombre del barrio.',
+      'Historia de Mataderos, Comuna 9: la piedra fundamental de 1889, el traslado desde los Corrales Viejos, Nueva Chicago y el Mercado de Hacienda.',
     dek: 'El barrio no nació de un loteo. Nació de una mudanza: la ciudad corrió los mataderos hacia el oeste y alrededor de ese trabajo se armó un pueblo.',
     category: 'Historia',
     publishedAt: '2026-02-26',
@@ -145,6 +146,7 @@ export const HISTORIA: Nota[] = [
     type: 'satelite',
     pillarSlug: 'historia-de-mataderos',
     title: 'Nueva Chicago y el nombre de Mataderos: por qué el barrio se llama así',
+    seoTitle: 'Por qué Mataderos se llamó Nueva Chicago',
     description:
       'Por qué Mataderos se llamó Nueva Chicago, desde cuándo se usa el nombre actual y por qué 1972 importa en la nomenclatura del barrio.',
     dek: 'Chicago prestó el apodo industrial. La faena prestó el nombre que se quedó. El club guardó los dos.',
@@ -237,6 +239,7 @@ export const HISTORIA: Nota[] = [
     type: 'satelite',
     pillarSlug: 'historia-de-mataderos',
     title: 'Mercado Nacional de Hacienda: qué fue y cómo empezó en Mataderos',
+    seoTitle: 'Mercado Nacional de Hacienda en Mataderos',
     description:
       'Qué fue el Mercado Nacional de Hacienda de Mataderos y Liniers: antecedentes de 1884, apertura en 1901, función y cierre del organismo en 1992.',
     dek: 'Durante casi todo el siglo XX el mercado fue el vecino que ordenaba el barrio: hacienda, consignatarios, peso y policía sanitaria en un solo predio.',
@@ -322,6 +325,7 @@ export const HISTORIA: Nota[] = [
     type: 'satelite',
     pillarSlug: 'historia-de-mataderos',
     title: 'Justo Suárez, el Torito de Mataderos: vida del boxeador del barrio',
+    seoTitle: 'Justo Suárez, el Torito de Mataderos',
     description:
       'Quién fue Justo Suárez, el Torito de Mataderos: nacimiento en 1909, oficios en el matadero, carrera de boxeo y el apodo que el barrio sigue usando.',
     dek: 'Antes del ring cargaba medias reses. El apodo no se lo puso un periódico de Buenos Aires centro: se lo ganó en los corrales.',
@@ -399,6 +403,7 @@ export const HISTORIA: Nota[] = [
     type: 'satelite',
     pillarSlug: 'historia-de-mataderos',
     title: 'Club Atlético Nueva Chicago: historia, colores y estadio en Mataderos',
+    seoTitle: 'Club Atlético Nueva Chicago: historia y estadio',
     description:
       'Historia del Club Atlético Nueva Chicago: fundación el 1 de julio de 1911, verde y negro, apodo Torito y estadio de Justo Suárez 6900.',
     dek: 'El club se fundó en un puente sobre el Cildáñez, se vistió con los colores de una chata de pasto y se quedó con el nombre que el barrio dejó atrás.',

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { SumateExperience } from '@/components/sumate/SumateExperience';
-import { resolveSumateProfile, SUMATE_FAQ, SUMATE_PROFILES } from '@/content/sumate';
+import { resolveSumateProfile, SUMATE_PROFILES } from '@/content/sumate';
 import { portalUrl } from '@/lib/contact';
 import { PORTAL_SITE_NAME } from '@/lib/seo';
 import { fetchTakenSlugs } from '@/lib/supabase';
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   title: 'Emprendedores y feriantes | Sumate a Mataderos.ar',
   description:
     'Puestos de la Feria de Mataderos, artesanos, talleres y oficios del barrio: armá gratis tu identidad digital con catálogo, QR, eventos e historias.',
-  alternates: { canonical: portalUrl('/sumate/emprendedores') },
+  alternates: { canonical: portalUrl('/sumate') },
   robots: { index: true, follow: true },
   openGraph: {
     title: 'Emprendedores y feriantes | Sumate a Mataderos.ar',
@@ -46,18 +46,8 @@ const JSON_LD = {
       '@type': 'WebPage',
       name: 'Emprendedores y feriantes — Sumate a Mataderos.ar',
       url: portalUrl('/sumate/emprendedores'),
-      inLanguage: 'es-AR'
-    },
-    {
-      '@type': 'FAQPage',
-      mainEntity: SUMATE_FAQ.map((faq) => ({
-        '@type': 'Question',
-        name: faq.question,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: faq.answer
-        }
-      }))
+      inLanguage: 'es-AR',
+      isPartOf: { '@id': portalUrl('/#website') }
     },
     {
       '@type': 'BreadcrumbList',

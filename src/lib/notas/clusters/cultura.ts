@@ -5,6 +5,7 @@ export const CULTURA: Nota[] = [
     slug: 'cultura-folklore-y-bares-de-mataderos',
     type: 'pilar',
     title: 'Cultura en Mataderos: folklore, tango y bares notables',
+    seoTitle: 'Cultura en Mataderos: folklore, tango y bares',
     description:
       'Folklore, baile, tango y bares de Mataderos: la feria del domingo, la sortija, El Cedrón de Alberdi y qué no inventar sobre la milonga del barrio.',
     dek: 'La música que el barrio documenta en vivo es el folklore del domingo. El tango está en la memoria de sus bares. Conviene no cambiarles el lugar.',
@@ -139,6 +140,7 @@ export const CULTURA: Nota[] = [
     type: 'satelite',
     pillarSlug: 'cultura-folklore-y-bares-de-mataderos',
     title: 'El Cedrón de Mataderos: la pizzería de Alberdi y Murguiondo',
+    seoTitle: 'El Cedrón: la pizzería de Alberdi y Murguiondo',
     description:
       'Historia de la pizzería El Cedrón, en Av. Alberdi 6100: del bodegón Primera Curva al bar de Manuel Cedrón y la pizza de los años sesenta.',
     dek: 'La esquina existía antes de la pizza. Se llamaba Primera Curva por el tranvía. En 1935 pasó a ser El Cedrón.',
@@ -224,6 +226,7 @@ export const CULTURA: Nota[] = [
     type: 'satelite',
     pillarSlug: 'cultura-folklore-y-bares-de-mataderos',
     title: 'Folklore y baile en Mataderos: qué se ve el domingo',
+    seoTitle: 'Folklore y baile en la Feria de Mataderos',
     description:
       'Qué folklore y qué baile hay en la Feria de Mataderos: escenario del domingo, malambo, parejas y la diferencia con una milonga de tango.',
     dek: 'El escenario del casco programa música y danza folklórica todas las semanas de feria. Se mira de pie, entre los puestos, sin entrada.',
@@ -314,6 +317,7 @@ export const CULTURA: Nota[] = [
     type: 'satelite',
     pillarSlug: 'cultura-folklore-y-bares-de-mataderos',
     title: 'Bares y esquinas de Mataderos: qué está documentado',
+    seoTitle: 'Bares y esquinas de Mataderos: historia viva',
     description:
       'Bares y esquinas de Mataderos con fuente: El Cedrón en Alberdi y Murguiondo, la cultura de mostrador y qué no inventar de una lista de bares notables.',
     dek: 'Hay una esquina con historia escrita por la Ciudad. Hay un casco que fue pulpería de oficio. No hay, en esta guía, un ranking de diez bares.',

@@ -53,6 +53,9 @@ export function NotaFrame({ children }: { children: ReactNode }) {
             <Link href="/sumate" className="inline-flex min-h-[48px] items-center hover:underline hover:underline-offset-4">
               Sumate
             </Link>
+            <Link href="/sumate/sponsors" className="inline-flex min-h-[48px] items-center hover:underline hover:underline-offset-4">
+              Pauta y sponsors
+            </Link>
             <Link href="/redaccion" className="inline-flex min-h-[48px] items-center hover:underline hover:underline-offset-4">
               Enviar dato o evento
             </Link>

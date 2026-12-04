@@ -13,7 +13,7 @@ export const ACTUALIDAD: Nota[] = [
     dek: 'El primer domingo de diciembre llega con siete propuestas artísticas confirmadas en el escenario de Lisandro de la Torre y Av. de los Corrales, talleres gratuitos, comidas regionales y entrada libre.',
     category: 'Feria',
     publishedAt: '2026-12-03',
-    image: 'baile',
+    image: 'feriaArtistas6Dic',
     datos: {
       title: 'Domingo 6/12 en la Feria de Mataderos',
       rows: [

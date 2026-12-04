@@ -40,6 +40,7 @@ function resolve(nota: Nota): NotaResuelta {
 function assertEditorial(list: NotaResuelta[]) {
   const slugs = new Set(list.map((nota) => nota.slug));
   const bySlug = new Map(list.map((nota) => [nota.slug, nota]));
+  const seenCoverImages = new Map<string, string>();
 
   for (const nota of list) {
     const min = nota.type === 'pilar' ? 1500 : nota.type === 'satelite' ? 600 : 200;
@@ -50,7 +51,16 @@ function assertEditorial(list: NotaResuelta[]) {
     if (nota.fuentes.length === 0) {
       throw new Error(`La nota ${nota.slug} debe incluir al menos una fuente verificada.`);
     }
-    // Sin foto republicable: la portada es una tapa tipográfica, no se reutiliza la de otra nota.
+    // Regla editorial: cada nota debe tener su propia foto destacada (no se repite portada entre notas).
+    if (nota.image?.src) {
+      const existing = seenCoverImages.get(nota.image.src);
+      if (existing) {
+        throw new Error(
+          `Foto destacada repetida (${nota.image.src}) entre ${existing} y ${nota.slug}. Cada nota debe usar una foto de portada distinta.`
+        );
+      }
+      seenCoverImages.set(nota.image.src, nota.slug);
+    }
     if (nota.type === 'satelite') {
       if (!nota.pillarSlug || !slugs.has(nota.pillarSlug)) {
         throw new Error(`Satélite sin pilar válido: ${nota.slug}`);

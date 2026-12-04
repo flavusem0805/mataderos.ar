@@ -530,6 +530,17 @@ export const FOTOS = {
       'https://commons.wikimedia.org/wiki/File:Gooseneck_microphone_on_podium_with_stage_bokeh_lights_01.jpg',
     changes: 'Redimensionada a 1400x933 en JPEG desde el original 6000x4000 de Wikimedia Commons.',
     objectPosition: '50% 50%'
+  },
+  feriaArtistas6Dic: {
+    src: '/flyers/feria-2026-12-06/mosaico-artistas-6-dic.jpg',
+    alt: 'Mosaico de los siete artistas invitados de la Feria de Mataderos para el domingo 6 de diciembre de 2026.',
+    author: 'Feria de Mataderos (Facebook oficial)',
+    taken: 'diciembre de 2026',
+    license: 'Difusión oficial con crédito',
+    licenseUrl: 'https://www.facebook.com/share/p/1EC9uVezaC/',
+    sourceUrl: 'https://www.facebook.com/share/p/1EC9uVezaC/',
+    changes: 'Mosaico editorial adaptado a la paleta de Mataderos.ar a partir de los flyers oficiales.',
+    objectPosition: '50% 50%'
   }
 } as const satisfies Record<string, Foto>;
 

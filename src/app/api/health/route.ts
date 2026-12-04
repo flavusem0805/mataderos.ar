@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { getSupabaseClient } from '@/lib/supabase';
+import { getSupabaseClient, getSupabaseEnvDiagnostics } from '@/lib/supabase';
 
 export const dynamic = 'force-dynamic';
 
@@ -14,7 +14,7 @@ export async function GET() {
 
   if (!supabase) {
     return NextResponse.json(
-      { ok: true, supabase: 'unconfigured', ts },
+      { ok: true, supabase: 'unconfigured', diagnostics: getSupabaseEnvDiagnostics(), ts },
       { status: 200, headers: HEADERS }
     );
   }

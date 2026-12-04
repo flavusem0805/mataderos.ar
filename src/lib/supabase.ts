@@ -29,14 +29,19 @@ let cachedKeySignature: string | null = null;
 
 function cleanEnvValue(raw: string | undefined): string {
   if (!raw) return '';
-  return raw.trim().replace(/^['"]+|['"]+$/g, '').trim();
+  return raw
+    .replace(/[\r\n]+/g, '')
+    .trim()
+    .replace(/^['"]+|['"]+$/g, '')
+    .trim();
 }
 
 function getSupabaseUrl(): string | undefined {
   const raw = cleanEnvValue(process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL);
   if (!raw) return undefined;
 
-  const candidate = /^[a-z0-9-]+\.supabase\.co$/i.test(raw) ? `https://${raw}` : raw;
+  const trimmed = raw.replace(/\/+$/, '');
+  const candidate = /^[a-z0-9-]+\.supabase\.co$/i.test(trimmed) ? `https://${trimmed}` : trimmed;
   try {
     const parsed = new URL(candidate);
     if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return undefined;
@@ -67,6 +72,28 @@ function getSupabaseSecretKey(): string | undefined {
     cleanSupabaseKey(process.env.SUPABASE_SECRET_KEY) ||
     cleanSupabaseKey(process.env.SUPABASE_SERVICE_ROLE_KEY)
   );
+}
+
+/** Diagnóstico seguro (solo booleanos, sin exponer valores) para /api/health. */
+export function getSupabaseEnvDiagnostics() {
+  const hasRawUrl = Boolean(process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL);
+  const hasRawPublicKey = Boolean(
+    process.env.SUPABASE_PUBLISHABLE_KEY ||
+      process.env.SUPABASE_ANON_KEY ||
+      process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
+      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+  );
+  const hasRawSecretKey = Boolean(
+    process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY
+  );
+  return {
+    hasRawUrl,
+    urlValid: Boolean(getSupabaseUrl()),
+    hasRawPublicKey,
+    publicKeyValid: Boolean(getSupabasePublicKey()),
+    hasRawSecretKey,
+    secretKeyValid: Boolean(getSupabaseSecretKey())
+  };
 }
 
 function safeImageSrc(raw: unknown, fallback: string): string {

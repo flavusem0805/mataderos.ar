@@ -3,6 +3,7 @@ import { NotaFrame } from '@/components/notas/NotaFrame';
 import { AgendaExplorer } from '@/components/agenda/AgendaExplorer';
 import { RedaccionAbiertaBand } from '@/components/RedaccionAbiertaBand';
 import { portalUrl } from '@/lib/contact';
+import { alternatesForSection } from '@/lib/i18n/config';
 import { buildAgendaJsonLd, PORTAL_SITE_NAME } from '@/lib/seo';
 import { fetchAgendaItems } from '@/lib/supabase';
 
@@ -14,11 +15,7 @@ export const metadata: Metadata = {
     'Agenda verificada de Mataderos y Comuna 9: Feria de Mataderos, Cine Teatro El Plata, peñas, música en vivo, clubes y actividades gratuitas con fecha y fuente.',
   alternates: {
     canonical: portalUrl('/agenda'),
-    languages: {
-      'es-AR': portalUrl('/agenda'),
-      en: portalUrl('/en/agenda'),
-      'x-default': portalUrl('/agenda')
-    }
+    languages: alternatesForSection('agenda')
   },
   openGraph: {
     title: 'Agenda de Mataderos · Mataderos.ar',

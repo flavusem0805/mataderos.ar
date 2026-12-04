@@ -10,6 +10,7 @@ const ElPlataInstagram = dynamic(() =>
   import('@/components/notas/ElPlataInstagram').then((mod) => mod.ElPlataInstagram)
 );
 import { portalUrl } from '@/lib/contact';
+import { alternatesForSection, type GuideSection } from '@/lib/i18n/config';
 import {
   NOTAS,
   actualidadDe,
@@ -31,9 +32,9 @@ export function generateStaticParams() {
   return NOTAS.map((nota) => ({ slug: nota.slug }));
 }
 
-const EN_EQUIVALENTS: Record<string, string> = {
-  'feria-de-mataderos': '/en/fair',
-  'que-hacer-en-mataderos': '/en/things-to-do'
+const GUIDE_SECTION_BY_SLUG: Record<string, GuideSection> = {
+  'feria-de-mataderos': 'fair',
+  'que-hacer-en-mataderos': 'things-to-do'
 };
 
 export async function generateMetadata({ params }: NotaPageProps): Promise<Metadata> {
@@ -41,7 +42,7 @@ export async function generateMetadata({ params }: NotaPageProps): Promise<Metad
   const nota = getNota(slug);
   if (!nota) return { title: 'Nota no encontrada · Mataderos.ar' };
   const url = canonicalNota(nota.slug);
-  const enPath = EN_EQUIVALENTS[nota.slug];
+  const guideSection = GUIDE_SECTION_BY_SLUG[nota.slug];
   const imageSrc = nota.image ? nota.image.src : '/og-image.jpg';
   const ogImages = nota.image
     ? [{ url: nota.image.src, alt: nota.image.alt }]
@@ -55,15 +56,7 @@ export async function generateMetadata({ params }: NotaPageProps): Promise<Metad
     description: nota.description,
     alternates: {
       canonical: url,
-      ...(enPath
-        ? {
-            languages: {
-              'es-AR': url,
-              en: portalUrl(enPath),
-              'x-default': url
-            }
-          }
-        : {})
+      ...(guideSection ? { languages: alternatesForSection(guideSection) } : {})
     },
     openGraph: {
       title: nota.title,

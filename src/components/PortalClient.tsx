@@ -38,6 +38,10 @@ import {
 import { ElPlataInstagramLink } from '@/components/ElPlataInstagramLink';
 import { MobileBottomBar } from '@/components/MobileBottomBar';
 import { AgendaThumb, resolveAgendaPhoto } from '@/components/agenda/AgendaThumb';
+import { LanguageFooterStrip } from '@/components/i18n/LanguageFooterStrip';
+import { LanguageSwitcher } from '@/components/i18n/LanguageSwitcher';
+import { TouristLangBanner } from '@/components/i18n/TouristLangBanner';
+import { SITE_LANGUAGES, TOURIST_LANGS, guideHref } from '@/lib/i18n/config';
 import {
   WeekendBunting,
   WeekendConfettiCanvas,
@@ -375,26 +379,11 @@ function SiteHeader({
             >
               Sumate
             </Link>
-            <Link
-              href="/en"
-              hrefLang="en"
-              title="English visitor guide for Mataderos"
-              className="inline-flex min-h-[44px] items-center rounded-[4px] border border-pampa/35 px-3 font-mono text-xs font-semibold uppercase tracking-wider text-pampa/90 hover:bg-pampa hover:text-chicago color-field"
-            >
-              EN
-            </Link>
+            <LanguageSwitcher currentLang="es" section="home" />
           </nav>
 
           <div className="flex items-center gap-1.5 xl:hidden sm:gap-2">
-            <Link
-              href="/en"
-              hrefLang="en"
-              title="English visitor guide"
-              aria-label="Switch to English guide"
-              className="inline-flex min-h-[44px] items-center rounded-[4px] border border-pampa/40 px-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-pampa hover:bg-pampa hover:text-chicago color-field sm:min-h-[48px] sm:px-3"
-            >
-              EN
-            </Link>
+            <LanguageSwitcher currentLang="es" section="home" compact />
             <Link
               href="/sumate"
               className="inline-flex min-h-[44px] items-center rounded-[4px] border border-pampa/50 px-3 text-sm font-semibold text-pampa hover:bg-pampa hover:text-chicago color-field sm:min-h-[48px] sm:px-4 sm:text-base"
@@ -417,6 +406,8 @@ function SiteHeader({
             </button>
           </div>
         </div>
+
+        <TouristLangBanner />
 
         {open && (
           <nav id={menuId} aria-label="Menú móvil" className="border-t border-pampa/20 bg-chicago-dark xl:hidden">
@@ -447,15 +438,28 @@ function SiteHeader({
                 Sumate
                 <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
               </Link>
-              <Link
-                href="/en"
-                hrefLang="en"
-                onClick={() => setOpen(false)}
-                className="flex min-h-[48px] items-center justify-between font-mono text-sm uppercase tracking-wider text-pampa/90"
-              >
-                English Visitor Guide (EN)
-                <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
-              </Link>
+              <div className="py-3">
+                <p className="font-mono text-[11px] uppercase tracking-wider text-pampa/70">
+                  Visitor Guides · Guías turísticas
+                </p>
+                <div className="mt-2 flex flex-wrap gap-1.5">
+                  {TOURIST_LANGS.map((code) => {
+                    const meta = SITE_LANGUAGES[code];
+                    return (
+                      <Link
+                        key={code}
+                        href={guideHref(code, 'home')}
+                        hrefLang={meta.hrefLang}
+                        lang={meta.hrefLang}
+                        onClick={() => setOpen(false)}
+                        className="inline-flex min-h-[38px] items-center rounded-[4px] border border-pampa/30 px-2.5 font-mono text-xs font-medium text-pampa/95 hover:bg-pampa hover:text-chicago"
+                      >
+                        {meta.nativeName}
+                      </Link>
+                    );
+                  })}
+                </div>
+              </div>
             </div>
           </nav>
         )}
@@ -2252,13 +2256,11 @@ function SiteFooter() {
           </div>
         </div>
       </div>
+      <LanguageFooterStrip currentLang="es" section="home" label="Guías para visitantes · Guides" />
       <div className="border-t border-pampa/20">
         <div className="editorial-container flex min-h-[48px] flex-wrap items-center justify-between gap-3 py-3 font-mono text-base">
           <span>Hecho en Mataderos · Comuna 9</span>
           <div className="flex flex-wrap items-center gap-x-5">
-            <Link href="/en" hrefLang="en" className="inline-flex min-h-[48px] items-center hover:underline hover:underline-offset-4">
-              English guide
-            </Link>
             <Link href="/terminos" className="inline-flex min-h-[48px] items-center hover:underline hover:underline-offset-4">
               Términos
             </Link>

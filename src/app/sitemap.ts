@@ -1,6 +1,12 @@
 import type { MetadataRoute } from 'next';
 import { portalUrl } from '@/lib/contact';
 import { canonicalEmprendedor } from '@/lib/emprendedores';
+import {
+  TOURIST_LANGS,
+  guideHref,
+  sitemapAlternatesForSection,
+  type GuideSection
+} from '@/lib/i18n/config';
 import { NOTAS, canonicalNota } from '@/lib/notas';
 import { getSupabaseClient } from '@/lib/supabase';
 
@@ -37,16 +43,47 @@ async function fetchPublishedSitemapEntries(): Promise<{
   }
 }
 
+const GUIDE_SECTIONS: Array<{
+  section: GuideSection;
+  changeFrequency: 'weekly' | 'monthly';
+  priority: number;
+}> = [
+  { section: 'home', changeFrequency: 'weekly', priority: 0.8 },
+  { section: 'agenda', changeFrequency: 'weekly', priority: 0.8 },
+  { section: 'fair', changeFrequency: 'weekly', priority: 0.8 },
+  { section: 'things-to-do', changeFrequency: 'monthly', priority: 0.7 }
+];
+
+const NOTA_GUIDE_SECTION: Record<string, GuideSection> = {
+  'feria-de-mataderos': 'fair',
+  'que-hacer-en-mataderos': 'things-to-do'
+};
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const newest = NOTAS[0]?.publishedAt ?? '2026-11-26';
   const { businesses, emprendedores } = await fetchPublishedSitemapEntries();
+
+  const multilingualEntries: MetadataRoute.Sitemap = TOURIST_LANGS.flatMap((lang) =>
+    GUIDE_SECTIONS.map(({ section, changeFrequency, priority }) => ({
+      url: portalUrl(guideHref(lang, section)),
+      lastModified: newest,
+      changeFrequency,
+      priority,
+      alternates: {
+        languages: sitemapAlternatesForSection(section)
+      }
+    }))
+  );
 
   return [
     {
       url: portalUrl(),
       lastModified: newest,
       changeFrequency: 'weekly',
-      priority: 1
+      priority: 1,
+      alternates: {
+        languages: sitemapAlternatesForSection('home')
+      }
     },
     {
       url: portalUrl('/directorio'),
@@ -58,7 +95,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: portalUrl('/agenda'),
       lastModified: newest,
       changeFrequency: 'weekly',
-      priority: 0.9
+      priority: 0.9,
+      alternates: {
+        languages: sitemapAlternatesForSection('agenda')
+      }
     },
     {
       url: portalUrl('/sumate'),
@@ -90,54 +130,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'monthly',
       priority: 0.7
     },
-    {
-      url: portalUrl('/en'),
-      lastModified: newest,
-      changeFrequency: 'weekly',
-      priority: 0.8,
-      alternates: {
-        languages: {
-          'es-AR': portalUrl(),
-          en: portalUrl('/en')
-        }
-      }
-    },
-    {
-      url: portalUrl('/en/agenda'),
-      lastModified: newest,
-      changeFrequency: 'weekly',
-      priority: 0.8,
-      alternates: {
-        languages: {
-          'es-AR': portalUrl('/agenda'),
-          en: portalUrl('/en/agenda')
-        }
-      }
-    },
-    {
-      url: portalUrl('/en/fair'),
-      lastModified: newest,
-      changeFrequency: 'weekly',
-      priority: 0.8,
-      alternates: {
-        languages: {
-          'es-AR': portalUrl('/notas/feria-de-mataderos'),
-          en: portalUrl('/en/fair')
-        }
-      }
-    },
-    {
-      url: portalUrl('/en/things-to-do'),
-      lastModified: newest,
-      changeFrequency: 'monthly',
-      priority: 0.7,
-      alternates: {
-        languages: {
-          'es-AR': portalUrl('/notas/que-hacer-en-mataderos'),
-          en: portalUrl('/en/things-to-do')
-        }
-      }
-    },
+    ...multilingualEntries,
     ...businesses.map((biz) => ({
       url: portalUrl(`/comercio/${biz.slug}`),
       lastModified: newest,
@@ -150,11 +143,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'weekly' as const,
       priority: 0.6
     })),
-    ...NOTAS.map((nota) => ({
-      url: canonicalNota(nota.slug),
-      lastModified: nota.publishedAt,
-      changeFrequency: 'monthly' as const,
-      priority: nota.type === 'pilar' ? 0.8 : 0.6
-    }))
+    ...NOTAS.map((nota) => {
+      const section = NOTA_GUIDE_SECTION[nota.slug];
+      return {
+        url: canonicalNota(nota.slug),
+        lastModified: nota.publishedAt,
+        changeFrequency: 'monthly' as const,
+        priority: nota.type === 'pilar' ? 0.8 : 0.6,
+        ...(section ? { alternates: { languages: sitemapAlternatesForSection(section) } } : {})
+      };
+    })
   ];
 }

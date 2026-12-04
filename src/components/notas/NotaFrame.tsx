@@ -2,6 +2,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { NotaNav } from '@/components/notas/NotaNav';
+import { LanguageFooterStrip } from '@/components/i18n/LanguageFooterStrip';
+import { TouristLangBanner } from '@/components/i18n/TouristLangBanner';
 import { MobileBottomBar } from '@/components/MobileBottomBar';
 import { mailtoUrl, PORTAL_EMAIL } from '@/lib/contact';
 
@@ -37,6 +39,7 @@ export function NotaFrame({ children }: { children: ReactNode }) {
           </Link>
           <NotaNav links={LINKS} />
         </div>
+        <TouristLangBanner />
       </header>
       <main id="contenido" className="min-w-0">
         {children}
@@ -65,13 +68,6 @@ export function NotaFrame({ children }: { children: ReactNode }) {
             <Link href="/privacidad" className="inline-flex min-h-[48px] items-center hover:underline hover:underline-offset-4">
               Privacidad
             </Link>
-            <Link
-              href="/en"
-              hrefLang="en"
-              className="inline-flex min-h-[48px] items-center hover:underline hover:underline-offset-4"
-            >
-              English guide
-            </Link>
           </div>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
             <a
@@ -83,6 +79,7 @@ export function NotaFrame({ children }: { children: ReactNode }) {
             <span>Comuna 9 · CABA</span>
           </div>
         </div>
+        <LanguageFooterStrip currentLang="es" section="home" label="Guías para visitantes · Guides" />
       </footer>
       <MobileBottomBar />
     </div>

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import PortalClient, { type HomeNote } from '@/components/PortalClient';
 import { portalUrl } from '@/lib/contact';
+import { alternatesForSection } from '@/lib/i18n/config';
 import { formatFecha, notasRecientes } from '@/lib/notas';
 import { homeJsonLd } from '@/lib/seo';
 import { fetchAgendaItems } from '@/lib/supabase';
@@ -10,11 +11,7 @@ export const revalidate = 300;
 export const metadata: Metadata = {
   alternates: {
     canonical: portalUrl(),
-    languages: {
-      'es-AR': portalUrl(),
-      en: portalUrl('/en'),
-      'x-default': portalUrl()
-    }
+    languages: alternatesForSection('home')
   }
 };
 

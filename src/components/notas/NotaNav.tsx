@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { LanguageSwitcher } from '@/components/i18n/LanguageSwitcher';
 
 export interface NavItem {
   href: string;
@@ -14,16 +15,8 @@ function isActivePath(pathname: string, href: string): boolean {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-function resolveEnHref(pathname: string): string {
-  if (pathname === '/agenda' || pathname.startsWith('/agenda/')) return '/en/agenda';
-  if (pathname === '/notas/feria-de-mataderos') return '/en/fair';
-  if (pathname === '/notas/que-hacer-en-mataderos') return '/en/things-to-do';
-  return '/en';
-}
-
 export function NotaNav({ links }: { links: NavItem[] }) {
   const pathname = usePathname() ?? '/';
-  const enHref = resolveEnHref(pathname);
 
   return (
     <>
@@ -59,27 +52,11 @@ export function NotaNav({ links }: { links: NavItem[] }) {
             </Link>
           );
         })}
-        <Link
-          href={enHref}
-          hrefLang="en"
-          title="English visitor guide"
-          aria-label="Switch to English"
-          className="ml-2 inline-flex min-h-[44px] items-center rounded-[4px] border border-pampa/35 px-3 font-mono text-xs font-semibold uppercase tracking-wider text-pampa/90 color-field hover:bg-pampa hover:text-chicago"
-        >
-          EN
-        </Link>
+        <LanguageSwitcher currentLang="es" className="ml-2" />
       </nav>
 
       <div className="flex items-center gap-1.5 lg:hidden sm:gap-2">
-        <Link
-          href={enHref}
-          hrefLang="en"
-          title="English visitor guide"
-          aria-label="Switch to English"
-          className="inline-flex min-h-[44px] items-center rounded-[4px] border border-pampa/40 px-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-pampa color-field hover:bg-pampa hover:text-chicago sm:min-h-[48px] sm:px-3"
-        >
-          EN
-        </Link>
+        <LanguageSwitcher currentLang="es" compact />
 
         <Link
           href="/sumate"

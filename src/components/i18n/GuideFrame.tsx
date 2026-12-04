@@ -1,26 +1,40 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
+import { LanguageFooterStrip } from '@/components/i18n/LanguageFooterStrip';
+import { LanguageSwitcher } from '@/components/i18n/LanguageSwitcher';
 import { mailtoUrl, PORTAL_EMAIL } from '@/lib/contact';
+import {
+  esHrefForSection,
+  getGuideDictionary,
+  getLangMeta,
+  guideHref,
+  type GuideSection,
+  type TouristLang
+} from '@/lib/i18n';
 
-interface EnFrameProps {
+interface GuideFrameProps {
+  lang: TouristLang;
+  section: GuideSection;
   children: ReactNode;
-  activePath: '/en' | '/en/fair' | '/en/things-to-do' | '/en/agenda';
-  esHref: string;
 }
 
-const EN_NAV = [
-  { href: '/en', label: 'Visit' },
-  { href: '/en/agenda', label: 'Weekend Agenda' },
-  { href: '/en/fair', label: 'Sunday Fair' },
-  { href: '/en/things-to-do', label: 'Things to Do' }
-] as const;
+export function GuideFrame({ lang, section, children }: GuideFrameProps) {
+  const dict = getGuideDictionary(lang);
+  const meta = getLangMeta(lang);
+  const esHref = esHrefForSection(section);
 
-export function EnFrame({ children, activePath, esHref }: EnFrameProps) {
+  const navItems: Array<{ section: GuideSection; href: string; label: string }> = [
+    { section: 'home', href: guideHref(lang, 'home'), label: dict.frame.nav.visit },
+    { section: 'agenda', href: guideHref(lang, 'agenda'), label: dict.frame.nav.agenda },
+    { section: 'fair', href: guideHref(lang, 'fair'), label: dict.frame.nav.fair },
+    { section: 'things-to-do', href: guideHref(lang, 'things-to-do'), label: dict.frame.nav.thingsToDo }
+  ];
+
   return (
-    <div lang="en" className="min-h-screen bg-pampa text-carbon">
+    <div lang={meta.hrefLang} className="min-h-screen bg-pampa text-carbon">
       <a href="#content" className="skip-link">
-        Skip to content
+        {dict.frame.skipToContent}
       </a>
 
       <header
@@ -29,7 +43,7 @@ export function EnFrame({ children, activePath, esHref }: EnFrameProps) {
       >
         <div className="editorial-container flex min-h-[64px] items-center justify-between gap-3">
           <Link
-            href="/en"
+            href={guideHref(lang, 'home')}
             className="inline-flex min-h-[48px] items-center gap-3 font-display text-2xl font-semibold uppercase tracking-tight"
           >
             <Image
@@ -42,12 +56,12 @@ export function EnFrame({ children, activePath, esHref }: EnFrameProps) {
             <span>Mataderos.ar</span>
           </Link>
 
-          <nav aria-label="English navigation" className="hidden items-center gap-1 lg:flex">
-            {EN_NAV.map((item) => {
-              const active = item.href === activePath;
+          <nav aria-label={dict.frame.navAriaLabel} className="hidden items-center gap-1 lg:flex">
+            {navItems.map((item) => {
+              const active = item.section === section;
               return (
                 <Link
-                  key={item.href}
+                  key={item.section}
                   href={item.href}
                   aria-current={active ? 'page' : undefined}
                   className={`inline-flex min-h-[48px] items-center px-3 text-base font-medium underline-offset-4 hover:underline ${
@@ -58,37 +72,24 @@ export function EnFrame({ children, activePath, esHref }: EnFrameProps) {
                 </Link>
               );
             })}
-            <Link
-              href={esHref}
-              hrefLang="es-AR"
-              className="ml-2 inline-flex min-h-[44px] items-center rounded-[4px] border border-pampa/55 px-3.5 font-mono text-sm font-semibold uppercase tracking-wider text-pampa color-field hover:bg-pampa hover:text-chicago"
-              title="Ver esta página en español"
-            >
-              ES · Español
-            </Link>
+            <LanguageSwitcher currentLang={lang} section={section} className="ml-2" />
           </nav>
 
           <div className="flex items-center gap-2 lg:hidden">
-            <Link
-              href={esHref}
-              hrefLang="es-AR"
-              className="inline-flex min-h-[44px] items-center rounded-[4px] border border-pampa/55 px-3 font-mono text-xs font-semibold uppercase tracking-wider text-pampa color-field hover:bg-pampa hover:text-chicago"
-            >
-              ES
-            </Link>
+            <LanguageSwitcher currentLang={lang} section={section} compact />
             <details className="relative">
               <summary className="flex min-h-[44px] cursor-pointer list-none items-center rounded-[4px] border border-pampa/35 px-3 text-sm font-semibold [&::-webkit-details-marker]:hidden">
-                Menu
+                {dict.frame.menuLabel}
               </summary>
               <nav
-                aria-label="English mobile navigation"
+                aria-label={dict.frame.mobileNavAriaLabel}
                 className="absolute right-0 z-50 mt-1 w-[min(16rem,80vw)] border border-pampa/30 bg-chicago-dark"
               >
-                {EN_NAV.map((item) => {
-                  const active = item.href === activePath;
+                {navItems.map((item) => {
+                  const active = item.section === section;
                   return (
                     <Link
-                      key={item.href}
+                      key={item.section}
                       href={item.href}
                       aria-current={active ? 'page' : undefined}
                       className={`flex min-h-[48px] items-center border-t border-pampa/15 px-4 ${
@@ -104,7 +105,7 @@ export function EnFrame({ children, activePath, esHref }: EnFrameProps) {
                   hrefLang="es-AR"
                   className="flex min-h-[48px] items-center border-t border-pampa/25 px-4 font-mono text-sm text-pampa/90"
                 >
-                  Ver en Español
+                  {dict.frame.footer.spanishPortal}
                 </Link>
               </nav>
             </details>
@@ -120,40 +121,40 @@ export function EnFrame({ children, activePath, esHref }: EnFrameProps) {
         <div className="editorial-container flex min-h-[48px] flex-wrap items-center justify-between gap-4 py-5 font-mono text-sm sm:text-base">
           <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
             <Link
-              href="/en"
+              href={guideHref(lang, 'home')}
               className="inline-flex min-h-[48px] items-center hover:underline hover:underline-offset-4"
             >
-              Visit Mataderos
+              {dict.frame.footer.visit}
             </Link>
             <Link
-              href="/en/agenda"
+              href={guideHref(lang, 'agenda')}
               className="inline-flex min-h-[48px] items-center hover:underline hover:underline-offset-4"
             >
-              Weekend Agenda
+              {dict.frame.footer.agenda}
             </Link>
             <Link
-              href="/en/fair"
+              href={guideHref(lang, 'fair')}
               className="inline-flex min-h-[48px] items-center hover:underline hover:underline-offset-4"
             >
-              Feria de Mataderos
+              {dict.frame.footer.fair}
             </Link>
             <Link
-              href="/en/things-to-do"
+              href={guideHref(lang, 'things-to-do')}
               className="inline-flex min-h-[48px] items-center hover:underline hover:underline-offset-4"
             >
-              Things to Do
+              {dict.frame.footer.thingsToDo}
             </Link>
             <Link
               href={esHref}
               hrefLang="es-AR"
               className="inline-flex min-h-[48px] items-center hover:underline hover:underline-offset-4"
             >
-              Portal en Español
+              {dict.frame.footer.spanishPortal}
             </Link>
           </div>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
             <a
-              href={mailtoUrl('Visitor inquiry · Mataderos.ar')}
+              href={mailtoUrl(dict.frame.footer.contactSubject)}
               className="inline-flex min-h-[48px] items-center hover:underline hover:underline-offset-4"
             >
               {PORTAL_EMAIL}
@@ -161,6 +162,12 @@ export function EnFrame({ children, activePath, esHref }: EnFrameProps) {
             <span>Mataderos · Comuna 9 · Buenos Aires</span>
           </div>
         </div>
+
+        <LanguageFooterStrip
+          currentLang={lang}
+          section={section}
+          label={dict.frame.footer.languagesHeading}
+        />
       </footer>
     </div>
   );

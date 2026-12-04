@@ -135,7 +135,10 @@ export async function POST(request: Request) {
     const normalized = check.normalized;
     const whatsappSummary = formatLeadWhatsappSummary(normalized);
     const whatsappHref = whatsappUrl(whatsappSummary);
-    const dbEnabled = (process.env.SUMATE_DB_ENABLED ?? process.env.NEXT_PUBLIC_SUMATE_DB_ENABLED) === 'true';
+    const dbEnabled =
+      (process.env.SUMATE_DB_ENABLED ?? process.env.NEXT_PUBLIC_SUMATE_DB_ENABLED ?? '')
+        .trim()
+        .toLowerCase() === 'true';
     const writeCtx = dbEnabled ? getSupabaseWriteContext() : null;
     const inferredMode =
       normalized.profileType === 'emprendedor' ||
@@ -219,7 +222,10 @@ export async function POST(request: Request) {
   const normalized = check.normalized;
   const whatsappSummary = formatWhatsappSummary(normalized);
   const whatsappHref = whatsappUrl(whatsappSummary);
-  const dbEnabled = (process.env.SUMATE_DB_ENABLED ?? process.env.NEXT_PUBLIC_SUMATE_DB_ENABLED) === 'true';
+  const dbEnabled =
+    (process.env.SUMATE_DB_ENABLED ?? process.env.NEXT_PUBLIC_SUMATE_DB_ENABLED ?? '')
+      .trim()
+      .toLowerCase() === 'true';
   const writeCtx = dbEnabled ? getSupabaseWriteContext() : null;
 
   if (writeCtx) {

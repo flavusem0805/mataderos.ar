@@ -80,6 +80,14 @@ export default function RootLayout({
       lang="es-AR"
       className={`${display.variable} ${serif.variable} ${sans.variable} ${mono.variable}`}
     >
+      <head>
+        <link
+          rel="alternate"
+          type="application/rss+xml"
+          title="Mataderos.ar — Notas y actualidad"
+          href={portalUrl('/rss.xml')}
+        />
+      </head>
       <body className="min-h-screen bg-pampa font-sans text-carbon antialiased">
         {children}
         <Script

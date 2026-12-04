@@ -176,9 +176,23 @@ export default async function NotaPage({ params }: NotaPageProps) {
   const siblings = hermanos(nota, 4);
   const typeLabel =
     nota.type === 'pilar' ? 'Guía troncal' : nota.type === 'actualidad' ? 'Actualidad' : 'Nota';
+  const faqNode =
+    nota.faq && nota.faq.length > 0
+      ? {
+          '@type': 'FAQPage',
+          mainEntity: nota.faq.map((entry) => ({
+            '@type': 'Question',
+            name: entry.question,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: entry.answer
+            }
+          }))
+        }
+      : null;
   const json = {
     '@context': 'https://schema.org',
-    '@graph': [articleJson(nota), crumbJson(nota, pilar)]
+    '@graph': [articleJson(nota), crumbJson(nota, pilar), ...(faqNode ? [faqNode] : [])]
   };
 
   return (
@@ -413,6 +427,27 @@ export default async function NotaPage({ params }: NotaPageProps) {
               </>
             )}
           </div>
+        )}
+
+        {nota.faq && nota.faq.length > 0 && (
+          <section
+            className="mt-12 max-w-[68ch] border-t border-carbon/25 pt-6"
+            aria-labelledby="preguntas-frecuentes"
+          >
+            <h2 id="preguntas-frecuentes" className="font-mono text-base text-chicago">
+              Preguntas frecuentes
+            </h2>
+            <dl className="mt-4 divide-y divide-carbon/20">
+              {nota.faq.map((entry) => (
+                <div key={entry.question} className="py-4">
+                  <dt className="font-serif text-xl font-semibold leading-snug text-carbon">
+                    {entry.question}
+                  </dt>
+                  <dd className="mt-2 text-lg leading-relaxed text-carbon/90">{entry.answer}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
         )}
 
         <section className="mt-12 max-w-[68ch] border-t border-carbon/25 pt-6" aria-labelledby="fuentes">

@@ -5,6 +5,7 @@ export const PORTAL_DOMAIN = 'mataderos.ar';
 export const PORTAL_URL = 'https://www.mataderos.ar';
 export const OPERATOR_NAME = 'Atipika Digital';
 export const OPERATOR_URL = 'https://atipikadigital.com';
+export const PORTAL_SOCIAL_LINKS: string[] = ['https://www.instagram.com/mataderos.ar/'];
 
 export function portalUrl(path = ''): string {
   const clean = path.trim();

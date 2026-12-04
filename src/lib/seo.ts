@@ -1,6 +1,6 @@
 import { agendaStatus, agendaTimestamps } from './agenda';
 import { AGENDA_SPOTS, type AgendaItem } from './agenda-data';
-import { PORTAL_EMAIL, portalUrl } from './contact';
+import { PORTAL_EMAIL, PORTAL_SOCIAL_LINKS, portalUrl } from './contact';
 import { FOTOS } from './notas/media';
 
 export const PORTAL_SITE_NAME = 'Mataderos.ar';
@@ -25,9 +25,23 @@ export function portalOrganizationJsonLd() {
     '@id': portalUrl('/#organization'),
     name: PORTAL_SITE_NAME,
     url: portalUrl(),
+    description:
+      'Portal editorial independiente, agenda verificada con fuente y guía de comercios y emprendedores de Mataderos, Comuna 9 (Ciudad Autónoma de Buenos Aires).',
     logo: PORTAL_LOGO_JSON_LD,
     email: PORTAL_EMAIL,
     publishingPrinciples: portalUrl('/redaccion#criterios'),
+    ...(PORTAL_SOCIAL_LINKS.length > 0 ? { sameAs: PORTAL_SOCIAL_LINKS } : {}),
+    knowsAbout: [
+      'Mataderos',
+      'Comuna 9 de la Ciudad Autónoma de Buenos Aires',
+      'Feria de Mataderos',
+      'La Recova de Mataderos',
+      'Cine Teatro El Plata',
+      'Club Atlético Nueva Chicago',
+      'Museo Criollo de los Corrales',
+      'Agenda cultural de Mataderos',
+      'Comercios y emprendedores de Mataderos'
+    ],
     areaServed: {
       '@type': 'AdministrativeArea',
       name: 'Mataderos, Comuna 9, Ciudad Autónoma de Buenos Aires'

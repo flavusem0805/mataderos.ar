@@ -22,6 +22,23 @@ export const CULTURA: Nota[] = [
         { label: 'Tango de grilla fija', value: 'No hay, en estas fuentes, un circuito de milongas equivalente al de otros barrios' }
       ]
     },
+    faq: [
+      {
+        question: '¿Dónde ver folklore y baile en Mataderos?',
+        answer:
+          'El punto principal es el escenario popular y el patio de baile de la Feria de Mataderos, todos los domingos de marzo a diciembre en Av. Lisandro de la Torre y Av. de los Corrales, con entrada libre.'
+      },
+      {
+        question: '¿Dónde queda el Cine Teatro El Plata y qué programación ofrece?',
+        answer:
+          'Está en Av. Juan B. Alberdi 5765. Inaugurado en 1945 y reabierto en octubre de 2021 dentro del Complejo Teatral de Buenos Aires, programa teatro, música y milongas según temporada.'
+      },
+      {
+        question: '¿Cuál es la pizzería histórica más emblemática de Mataderos?',
+        answer:
+          'El Cedrón, en la esquina de Av. Juan B. Alberdi 6100 y Murguiondo, es uno de los bares y pizzerías más tradicionales del barrio y referencia obligada del corredor de Alberdi.'
+      }
+    ],
     fuentes: [
       {
         title: 'Feria de Mataderos',

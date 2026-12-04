@@ -24,6 +24,28 @@ export const FERIA: Nota[] = [
         { label: 'Creación', value: '1986. Decreto 3186, del 25 de junio, publicado el 11 de agosto' }
       ]
     },
+    faq: [
+      {
+        question: '¿Qué días y en qué horario funciona la Feria de Mataderos?',
+        answer:
+          'Funciona los domingos y feriados patrios, de marzo a diciembre. La ficha oficial de la Ciudad publica horario de 11 a 18 hs y la guía de Turismo porteño de 11 a 19 hs; en enero y febrero no hay feria.'
+      },
+      {
+        question: '¿Dónde queda la Feria de Mataderos y cuánto cuesta la entrada?',
+        answer:
+          'Se realiza en la esquina de Av. Lisandro de la Torre y Av. de los Corrales, frente a La Recova y el Monumento al Resero, en Mataderos (Comuna 9, CABA). La entrada es libre y gratuita.'
+      },
+      {
+        question: '¿La Feria de Mataderos se suspende por lluvia?',
+        answer:
+          'Sí. Al desarrollarse al aire libre sobre la calle y la plazoleta frente a La Recova, la jornada se suspende en caso de lluvia.'
+      },
+      {
+        question: '¿Qué se puede hacer y comer en la Feria de Mataderos?',
+        answer:
+          'Reúne puestos de artesanías regionales, patio de comidas criollas (empanadas, locro, tamales y parrilla), escenario de folklore y peña con baile popular y corrida de sortija sobre Av. Lisandro de la Torre.'
+      }
+    ],
     fuentes: [
       {
         title: 'Feria de Mataderos',

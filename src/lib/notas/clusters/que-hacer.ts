@@ -21,6 +21,23 @@ export const QUE_HACER: Nota[] = [
         { label: 'Club', value: 'Nueva Chicago, Justo Suárez 6900' }
       ]
     },
+    faq: [
+      {
+        question: '¿Qué hacer un domingo en Mataderos?',
+        answer:
+          'El recorrido clásico combina la Feria de Mataderos (Av. Lisandro de la Torre y Av. de los Corrales), el casco histórico con La Recova, el Monumento al Resero y el Museo Criollo de los Corrales, y una vuelta gastronómica o cultural por Av. Alberdi y Av. Emilio Castro.'
+      },
+      {
+        question: '¿Qué actividades gratuitas hay en Mataderos?',
+        answer:
+          'La Feria de Mataderos tiene entrada libre los domingos, el casco histórico (La Recova y El Resero) se recorre a pie sin costo, y el Cine Teatro El Plata (Av. Alberdi 5765) y centros culturales del barrio suman funciones, milongas y talleres gratuitos según cartelera.'
+      },
+      {
+        question: '¿Cuáles son los principales corredores comerciales y gastronómicos de Mataderos?',
+        answer:
+          'Los dos ejes principales son la Avenida Juan B. Alberdi (centro comercial histórico y Cine Teatro El Plata) y la Avenida Emilio Castro (polo gastronómico y cafés), además del casco histórico alrededor de La Recova.'
+      }
+    ],
     fuentes: [
       {
         title: 'Feria de Mataderos',

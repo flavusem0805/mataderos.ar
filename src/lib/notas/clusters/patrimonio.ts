@@ -23,6 +23,28 @@ export const PATRIMONIO: Nota[] = [
         { label: 'Protección urbana', value: 'Distrito APH 21, Ley 3685' }
       ]
     },
+    faq: [
+      {
+        question: '¿Qué es La Recova de Mataderos?',
+        answer:
+          'Es el edificio de la antigua administración de los Mataderos, construido entre 1889 y 1901 con galería de arcos y torre con reloj monumental francés. Fue declarado Monumento Histórico Nacional por el Decreto 1021/1979.'
+      },
+      {
+        question: '¿Qué es el Monumento al Resero y quién lo hizo?',
+        answer:
+          'Es la escultura ecuestre de Emilio Jacinto Sarniguet que homenajea al trabajador rural que arreaba ganado hacia los corrales. Se inauguró en la entrada del mercado el 26 de mayo de 1934.'
+      },
+      {
+        question: '¿Dónde queda el Museo Criollo de los Corrales?',
+        answer:
+          'Funciona dentro de La Recova (Av. de los Corrales 6436, frente a la plazoleta de El Resero) desde el 9 de julio de 1964, con salas dedicadas a la historia del barrio, el campo y la tradición gaucha.'
+      },
+      {
+        question: '¿Qué protege el Distrito APH 21 en Mataderos?',
+        answer:
+          'La Ley 3685 creó el Área de Protección Histórica APH 21 para resguardar el casco histórico de Mataderos, incluyendo La Recova, la plazoleta de El Resero y las fachadas y cartelería del entorno.'
+      }
+    ],
     fuentes: [
       {
         title: 'Administración de los Mataderos',

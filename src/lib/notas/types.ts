@@ -14,6 +14,11 @@ export interface DatoUtil {
   value: string;
 }
 
+export interface PreguntaFrecuente {
+  question: string;
+  answer: string;
+}
+
 export interface Bloque {
   kind: 'h2' | 'h3' | 'p' | 'figure' | 'flyers';
   text: string;
@@ -42,6 +47,8 @@ export interface Nota {
   placeLabel?: string;
   blocks: Bloque[];
   datos?: { title: string; rows: DatoUtil[] };
+  /** Preguntas frecuentes verificadas (se muestran en página y generan JSON-LD FAQPage). */
+  faq?: PreguntaFrecuente[];
   fuentes: Fuente[];
 }
 

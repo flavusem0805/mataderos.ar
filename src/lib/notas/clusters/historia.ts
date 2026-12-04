@@ -23,6 +23,23 @@ export const HISTORIA: Nota[] = [
         { label: 'Comuna', value: '9, junto con Liniers y Parque Avellaneda' }
       ]
     },
+    faq: [
+      {
+        question: '¿Cuándo se fundó el barrio de Mataderos y cuál es su aniversario?',
+        answer:
+          'El aniversario barrial se celebra el 14 de abril, en recuerdo de la piedra fundamental del Nuevo Matadero Público colocada en 1889. La primera faena de vacunos se realizó el 21 de marzo de 1900 y el mercado comenzó a funcionar plenamente el 1 de mayo de 1901.'
+      },
+      {
+        question: '¿Por qué Mataderos se llamó Nueva Chicago?',
+        answer:
+          'A comienzos del siglo XX el barrio recibió el nombre de Nueva Chicago en referencia a la ciudad estadounidense reconocida por su industria frigorífica y de carnes. El nombre oficial «Mataderos» quedó fijado en la nomenclatura porteña en 1972.'
+      },
+      {
+        question: '¿A qué comuna pertenece Mataderos en la Ciudad de Buenos Aires?',
+        answer:
+          'Mataderos integra la Comuna 9 de la Ciudad Autónoma de Buenos Aires, junto con los barrios vecinos de Liniers y Parque Avellaneda.'
+      }
+    ],
     fuentes: [
       {
         title: 'Mataderos',

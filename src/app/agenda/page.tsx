@@ -3,7 +3,7 @@ import { NotaFrame } from '@/components/notas/NotaFrame';
 import { AgendaExplorer } from '@/components/agenda/AgendaExplorer';
 import { RedaccionAbiertaBand } from '@/components/RedaccionAbiertaBand';
 import { portalUrl } from '@/lib/contact';
-import { alternatesForSection } from '@/lib/i18n/config';
+import { alternatesForSection, ogAlternateLocales } from '@/lib/i18n/config';
 import { buildAgendaJsonLd, PORTAL_SITE_NAME } from '@/lib/seo';
 import { fetchAgendaItems } from '@/lib/supabase';
 
@@ -24,6 +24,7 @@ export const metadata: Metadata = {
     url: portalUrl('/agenda'),
     siteName: PORTAL_SITE_NAME,
     locale: 'es_AR',
+    alternateLocale: ogAlternateLocales('es'),
     type: 'website',
     images: [
       {

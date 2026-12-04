@@ -14,7 +14,8 @@ import {
   getLangMeta,
   guideHref,
   isTouristLang,
-  localizeAgendaItem
+  localizeAgendaItem,
+  ogAlternateLocales
 } from '@/lib/i18n';
 import { FOTOS } from '@/lib/notas/media';
 import { PORTAL_LOGO_JSON_LD, PORTAL_SITE_NAME } from '@/lib/seo';
@@ -61,6 +62,7 @@ export async function generateMetadata({ params }: LangPageProps): Promise<Metad
       url,
       siteName: PORTAL_SITE_NAME,
       locale: meta.ogLocale,
+      alternateLocale: ogAlternateLocales(lang),
       type: 'article',
       images: [
         {
@@ -172,19 +174,26 @@ export default async function LocalizedFairPage({ params }: LangPageProps) {
       eventStatus: 'https://schema.org/EventScheduled',
       isAccessibleForFree: true,
       inLanguage: meta.hrefLang,
+      image: [portalUrl(FOTOS.baile.src)],
       location: {
         '@type': 'Place',
         name: 'Feria de Mataderos · La Recova',
         address: {
           '@type': 'PostalAddress',
           streetAddress: 'Av. Lisandro de la Torre y Av. de los Corrales',
-          addressLocality: 'Mataderos, Ciudad Autónoma de Buenos Aires',
+          addressLocality: 'Mataderos',
+          addressRegion: 'Ciudad Autónoma de Buenos Aires',
           addressCountry: 'AR'
         }
       },
+      organizer: {
+        '@type': 'Organization',
+        name: 'Feria de Mataderos · Ministerio de Cultura GCBA',
+        url: 'https://buenosaires.gob.ar/cultura/feria-de-mataderos'
+      },
       offers: {
         '@type': 'Offer',
-        price: '0',
+        price: 0,
         priceCurrency: 'ARS',
         availability: 'https://schema.org/InStock',
         url: pageUrl

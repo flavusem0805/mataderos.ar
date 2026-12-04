@@ -27,7 +27,7 @@ export async function GET() {
     '',
     `- Sitio oficial: ${portalUrl()}`,
     `- Cobertura: Mataderos y Comuna 9 (CABA, Argentina)`,
-    `- Idioma: es-AR`,
+    `- Idiomas: es-AR (portal completo) + guías turísticas en en, pt, fr, de, it, ja, ko`,
     `- Criterios editoriales y envío de datos: ${portalUrl('/redaccion')}`,
     `- Feed RSS: ${portalUrl('/rss.xml')}`,
     `- Sitemap XML: ${portalUrl('/sitemap.xml')}`,

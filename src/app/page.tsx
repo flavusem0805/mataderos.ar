@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
 import PortalClient, { type HomeNote } from '@/components/PortalClient';
 import { portalUrl } from '@/lib/contact';
-import { alternatesForSection } from '@/lib/i18n/config';
+import { alternatesForSection, ogAlternateLocales } from '@/lib/i18n/config';
 import { formatFecha, notasRecientes } from '@/lib/notas';
-import { homeJsonLd } from '@/lib/seo';
+import { DEFAULT_OG_IMAGE, homeJsonLd, PORTAL_SITE_NAME } from '@/lib/seo';
 import { fetchAgendaItems } from '@/lib/supabase';
 
 export const revalidate = 300;
@@ -12,6 +12,17 @@ export const metadata: Metadata = {
   alternates: {
     canonical: portalUrl(),
     languages: alternatesForSection('home')
+  },
+  openGraph: {
+    title: 'Mataderos.ar — Comunidad Barrial, Noticias y Guía de Comercios',
+    description:
+      'Comercios de cercanía, oficios del barrio, aperturas y memoria viva entre La Recova, Emilio Castro y Avenida Alberdi.',
+    url: portalUrl(),
+    siteName: PORTAL_SITE_NAME,
+    locale: 'es_AR',
+    alternateLocale: ogAlternateLocales('es'),
+    type: 'website',
+    images: [DEFAULT_OG_IMAGE]
   }
 };
 

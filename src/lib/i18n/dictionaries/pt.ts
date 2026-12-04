@@ -24,7 +24,7 @@ export const PT_DICT: GuideDictionary = {
     breadcrumbGuideName: 'Guia em Português'
   },
   home: {
-    metaTitle: 'Visite Mataderos, Buenos Aires: Feira de Domingo e Guia Local · Mataderos.ar',
+    metaTitle: 'Visite Mataderos, Buenos Aires: Feira de Domingo e Guia',
     metaDescription:
       'Guia local independente de Mataderos, Buenos Aires: horários da Feria de Mataderos, como chegar, comidas típicas, folclore, La Recova e pontos históricos.',
     ogTitle: 'Visite Mataderos, Buenos Aires · Feira de Domingo e Guia Local',
@@ -79,9 +79,9 @@ export const PT_DICT: GuideDictionary = {
     aboutSpanishCta: 'Capa em Espanhol'
   },
   fair: {
-    metaTitle: 'Feria de Mataderos: Horários, Programação, Como Chegar e Comida',
+    metaTitle: 'Feria de Mataderos: Horários, Programação e Como Chegar',
     metaDescription:
-      'Guia completo da Feria de Mataderos em Buenos Aires: próximas datas de domingo e artistas convidados, horários (mar–dez), regra de chuva, ônibus, empanadas e folclore.',
+      'Guia da Feria de Mataderos em Buenos Aires: próximas datas, artistas convidados, horários (mar–dez), regra de chuva, ônibus, empanadas e folclore.',
     ogTitle: 'Feria de Mataderos Buenos Aires: Guia de Domingo e Programação',
     ogDescription:
       'Próximas datas, artistas folclóricos convidados, regra de chuva, como chegar, gastronomia regional e corrida de sortija em Mataderos.',
@@ -235,7 +235,7 @@ export const PT_DICT: GuideDictionary = {
   things: {
     metaTitle: 'O que Fazer em Mataderos, Buenos Aires: Roteiro de Domingo',
     metaDescription:
-      'Roteiro de meio dia aos domingos em Mataderos, Buenos Aires: Feria de Mataderos, La Recova, monumento El Resero, Museo Criollo, El Cedrón, Cine Teatro El Plata e Nueva Chicago.',
+      'Roteiro de domingo em Mataderos: Feria de Mataderos, La Recova, El Resero, Museo Criollo, pizzaria El Cedrón, Cine Teatro El Plata e Nueva Chicago.',
     ogTitle: 'O que Fazer em Mataderos, Buenos Aires · Roteiro de Domingo e Patrimônio',
     ogDescription:
       'Explore Mataderos além das barracas: La Recova, El Resero, Museo Criollo de los Corrales, pizzaria El Cedrón, Cine Teatro El Plata e Nueva Chicago.',
@@ -314,9 +314,9 @@ export const PT_DICT: GuideDictionary = {
     ]
   },
   agenda: {
-    metaTitle: 'Agenda do Finde em Mataderos: Feira, Música e Eventos · Mataderos.ar',
+    metaTitle: 'Agenda do Finde em Mataderos: Feira, Música e Eventos',
     metaDescription:
-      'Eventos confirmados de fim de semana em Mataderos, Buenos Aires: Feria de Mataderos, música ao vivo, folclore, teatro no Cine Teatro El Plata e atividades gratuitas.',
+      'Eventos confirmados em Mataderos, Buenos Aires: Feria de Mataderos, música ao vivo, folclore, teatro no El Plata e atividades culturais gratuitas.',
     ogTitle: 'Agenda de Mataderos · Eventos em Buenos Aires',
     ogDescription:
       'Destaques confirmados do fim de semana em Mataderos: Feria de Mataderos, música ao vivo, teatro e cultura gratuita com datas e Google Maps.',

@@ -11,7 +11,8 @@ import {
   getGuideDictionary,
   getLangMeta,
   guideHref,
-  isTouristLang
+  isTouristLang,
+  ogAlternateLocales
 } from '@/lib/i18n';
 import { FOTOS } from '@/lib/notas/media';
 import { PORTAL_LOGO_JSON_LD, PORTAL_SITE_NAME } from '@/lib/seo';
@@ -47,6 +48,7 @@ export async function generateMetadata({ params }: LangPageProps): Promise<Metad
       url,
       siteName: PORTAL_SITE_NAME,
       locale: meta.ogLocale,
+      alternateLocale: ogAlternateLocales(lang),
       type: 'article',
       images: [
         {

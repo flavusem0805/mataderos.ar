@@ -203,3 +203,12 @@ export function sitemapAlternatesForSection(section: GuideSection): Record<strin
   }
   return languages;
 }
+
+/**
+ * Returns OpenGraph `og:locale:alternate` list excluding the active page locale.
+ */
+export function ogAlternateLocales(currentLang: AnySiteLang): string[] {
+  return ALL_SITE_LANGS.filter((code) => code !== currentLang).map(
+    (code) => SITE_LANGUAGES[code].ogLocale
+  );
+}

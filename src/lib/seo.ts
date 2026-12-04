@@ -51,7 +51,7 @@ export function portalOrganizationJsonLd() {
       contactType: 'editorial',
       email: PORTAL_EMAIL,
       areaServed: 'Mataderos, Comuna 9, Ciudad Autónoma de Buenos Aires',
-      availableLanguage: 'es-AR'
+      availableLanguage: ['es-AR', 'en', 'pt', 'fr', 'de', 'it', 'ja', 'ko']
     }
   };
 }
@@ -68,7 +68,7 @@ export function homeJsonLd() {
         alternateName: ['Mataderos', 'Portal Mataderos.ar'],
         description:
           'El portal de Mataderos, Comuna 9 (CABA). Noticias, agenda verificada de la Feria y La Recova, historia viva y guía de comercios y emprendedores del barrio.',
-        inLanguage: 'es-AR',
+        inLanguage: ['es-AR', 'en', 'pt', 'fr', 'de', 'it', 'ja', 'ko'],
         publisher: {
           '@id': portalUrl('/#organization')
         }

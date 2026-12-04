@@ -22,6 +22,7 @@ import {
   guideHref,
   isTouristLang,
   localizeAgendaItem,
+  ogAlternateLocales,
   type GuideDictionary,
   type TouristLang
 } from '@/lib/i18n';
@@ -59,6 +60,7 @@ export async function generateMetadata({ params }: LangPageProps): Promise<Metad
       url,
       siteName: PORTAL_SITE_NAME,
       locale: meta.ogLocale,
+      alternateLocale: ogAlternateLocales(lang),
       type: 'website',
       images: [
         {
@@ -332,6 +334,51 @@ export default async function LocalizedAgendaPage({ params }: LangPageProps) {
     ? 'font-sans font-bold leading-[1.2] tracking-tight'
     : 'font-display font-semibold uppercase leading-[0.95]';
 
+  const eventSchemas = weekendCards.slice(0, 8).map(({ item }) => {
+    const loc = localizeAgendaItem(item, lang);
+    const photo = resolveAgendaPhoto(item);
+    return {
+      '@type': 'Event',
+      name: loc.title,
+      description: loc.description ?? item.description,
+      startDate: item.startsAt,
+      endDate: item.endsAt,
+      inLanguage: meta.hrefLang,
+      eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+      eventStatus: 'https://schema.org/EventScheduled',
+      isAccessibleForFree: item.isFree,
+      image: [photo ? portalUrl(photo.src) : portalUrl('/notas/baile-feria.jpg')],
+      location: {
+        '@type': 'Place',
+        name: item.venueName,
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: item.place,
+          addressLocality: item.barrio,
+          addressRegion: 'Ciudad Autónoma de Buenos Aires',
+          addressCountry: 'AR'
+        }
+      },
+      organizer: {
+        '@type': 'Organization',
+        name: item.source?.label || item.venueName,
+        ...(item.source?.url ? { url: item.source.url } : {})
+      },
+      ...(item.isFree
+        ? {
+            offers: {
+              '@type': 'Offer',
+              price: 0,
+              priceCurrency: 'ARS',
+              availability: 'https://schema.org/InStock',
+              url: pageUrl
+            }
+          }
+        : {}),
+      url: portalUrl(`/agenda#${item.id}`)
+    };
+  });
+
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -343,6 +390,7 @@ export default async function LocalizedAgendaPage({ params }: LangPageProps) {
         inLanguage: meta.hrefLang,
         isPartOf: { '@id': portalUrl('/#website') }
       },
+      ...eventSchemas,
       {
         '@type': 'BreadcrumbList',
         itemListElement: [

@@ -24,7 +24,7 @@ export const EN_DICT: GuideDictionary = {
     breadcrumbGuideName: 'English Guide'
   },
   home: {
-    metaTitle: 'Visit Mataderos, Buenos Aires: Sunday Fair & Local Guide · Mataderos.ar',
+    metaTitle: 'Visit Mataderos, Buenos Aires: Sunday Fair & Guide',
     metaDescription:
       'Independent local guide to Mataderos, Buenos Aires: Feria de Mataderos Sunday hours, how to get there, traditional food, folklore, La Recova and landmarks.',
     ogTitle: 'Visit Mataderos, Buenos Aires · Sunday Fair & Local Guide',
@@ -81,7 +81,7 @@ export const EN_DICT: GuideDictionary = {
   fair: {
     metaTitle: 'Feria de Mataderos: Hours, Lineup, How to Get There & Food',
     metaDescription:
-      'Complete local guide to Feria de Mataderos in Buenos Aires: upcoming Sunday dates & guest artists, hours (Mar–Dec), rain policy, buses, empanadas & folklore.',
+      'Local guide to Feria de Mataderos in Buenos Aires: upcoming Sunday dates & guest artists, hours (Mar–Dec), rain policy, buses, empanadas & folklore.',
     ogTitle: 'Feria de Mataderos Buenos Aires: Sunday Guide & Live Lineup',
     ogDescription:
       'Upcoming Sunday dates, guest folk artists, rain cancellation rule, how to get there, regional food and corrida de sortija in Mataderos.',
@@ -235,7 +235,7 @@ export const EN_DICT: GuideDictionary = {
   things: {
     metaTitle: 'What to Do in Mataderos, Buenos Aires: Sunday Itinerary',
     metaDescription:
-      'Half-day Sunday itinerary in Mataderos, Buenos Aires: Feria de Mataderos, La Recova, El Resero monument, Museo Criollo, El Cedrón, Cine Teatro El Plata and Nueva Chicago.',
+      'Half-day Sunday itinerary in Mataderos: Feria de Mataderos, La Recova, El Resero, Museo Criollo, El Cedrón pizzeria, Cine Teatro El Plata & Nueva Chicago.',
     ogTitle: 'What to Do in Mataderos, Buenos Aires · Sunday Itinerary & Landmarks',
     ogDescription:
       'Explore Mataderos beyond the stalls: La Recova, El Resero, Museo Criollo de los Corrales, El Cedrón pizzeria, Cine Teatro El Plata and Nueva Chicago.',

@@ -10,7 +10,7 @@ const ElPlataInstagram = dynamic(() =>
   import('@/components/notas/ElPlataInstagram').then((mod) => mod.ElPlataInstagram)
 );
 import { portalUrl } from '@/lib/contact';
-import { alternatesForSection, type GuideSection } from '@/lib/i18n/config';
+import { alternatesForSection, ogAlternateLocales, type GuideSection } from '@/lib/i18n/config';
 import {
   NOTAS,
   actualidadDe,
@@ -66,6 +66,7 @@ export async function generateMetadata({ params }: NotaPageProps): Promise<Metad
       type: 'article',
       publishedTime: publishedIso,
       locale: 'es_AR',
+      ...(guideSection ? { alternateLocale: ogAlternateLocales('es') } : {}),
       images: ogImages
     },
     twitter: {

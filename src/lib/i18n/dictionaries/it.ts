@@ -24,7 +24,7 @@ export const IT_DICT: GuideDictionary = {
     breadcrumbGuideName: 'Guida in Italiano'
   },
   home: {
-    metaTitle: 'Visitare Mataderos, Buenos Aires: Fiera della Domenica e Guida Locale · Mataderos.ar',
+    metaTitle: 'Visitare Mataderos, Buenos Aires · Fiera & Guida',
     metaDescription:
       'Guida locale indipendente di Mataderos, Buenos Aires: orari della Feria de Mataderos, come arrivare, cucina tipica, folklore, La Recova e luoghi storici.',
     ogTitle: 'Visitare Mataderos, Buenos Aires · Fiera della Domenica e Guida Locale',
@@ -235,7 +235,7 @@ export const IT_DICT: GuideDictionary = {
   things: {
     metaTitle: 'Cosa Fare a Mataderos, Buenos Aires: Itinerario della Domenica',
     metaDescription:
-      'Itinerario di mezza giornata la domenica a Mataderos, Buenos Aires: Feria de Mataderos, La Recova, El Resero, Museo Criollo, El Cedrón, Cine Teatro El Plata e Nueva Chicago.',
+      'Itinerario della domenica a Mataderos, Buenos Aires: Feria de Mataderos, La Recova, El Resero, Museo Criollo, El Cedrón, El Plata e Nueva Chicago.',
     ogTitle: 'Cosa Fare a Mataderos, Buenos Aires · Itinerario della Domenica e Monumenti',
     ogDescription:
       'Scopri Mataderos oltre le bancarelle: La Recova, El Resero, Museo Criollo de los Corrales, pizzeria El Cedrón, Cine Teatro El Plata e Nueva Chicago.',
@@ -314,9 +314,9 @@ export const IT_DICT: GuideDictionary = {
     ]
   },
   agenda: {
-    metaTitle: 'Agenda Weekend Mataderos: Fiera, Musica ed Eventi · Mataderos.ar',
+    metaTitle: 'Agenda Weekend Mataderos · Fiera, Musica ed Eventi',
     metaDescription:
-      'Eventi verificati del fine settimana a Mataderos, Buenos Aires: Feria de Mataderos, musica dal vivo, folklore, teatro al Cine Teatro El Plata e attività gratuite.',
+      'Eventi verificati del weekend a Mataderos, Buenos Aires: Feria de Mataderos, musica dal vivo, folklore, Cine Teatro El Plata e attività gratuite.',
     ogTitle: 'Agenda Weekend Mataderos · Eventi a Buenos Aires',
     ogDescription:
       'Selezione verificata del weekend a Mataderos: Feria de Mataderos, concerti, teatro e cultura gratuita con date e link Google Maps.',

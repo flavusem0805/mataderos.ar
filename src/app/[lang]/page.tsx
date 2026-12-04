@@ -20,7 +20,8 @@ import {
   getLangMeta,
   guideHref,
   isTouristLang,
-  localizeAgendaItem
+  localizeAgendaItem,
+  ogAlternateLocales
 } from '@/lib/i18n';
 import { FOTOS } from '@/lib/notas/media';
 import { PORTAL_SITE_NAME } from '@/lib/seo';
@@ -57,6 +58,7 @@ export async function generateMetadata({ params }: LangPageProps): Promise<Metad
       url,
       siteName: PORTAL_SITE_NAME,
       locale: meta.ogLocale,
+      alternateLocale: ogAlternateLocales(lang),
       type: 'website',
       images: [
         {
@@ -159,6 +161,12 @@ export default async function LocalizedHomePage({ params }: LangPageProps) {
         name: 'Mataderos, Buenos Aires',
         description: dict.home.ogDescription,
         url: pageUrl,
+        inLanguage: meta.hrefLang,
+        geo: {
+          '@type': 'GeoCoordinates',
+          latitude: -34.6579,
+          longitude: -58.5008
+        },
         touristType: ['Cultural tourism', 'Food tourism', 'Weekend visitors'],
         includesAttraction: [
           {

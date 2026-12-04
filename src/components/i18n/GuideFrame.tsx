@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
+import { HtmlLangSync } from '@/components/i18n/HtmlLangSync';
 import { LanguageFooterStrip } from '@/components/i18n/LanguageFooterStrip';
 import { LanguageSwitcher } from '@/components/i18n/LanguageSwitcher';
 import { mailtoUrl, PORTAL_EMAIL } from '@/lib/contact';
@@ -33,6 +34,7 @@ export function GuideFrame({ lang, section, children }: GuideFrameProps) {
 
   return (
     <div lang={meta.hrefLang} className="min-h-screen bg-pampa text-carbon">
+      <HtmlLangSync lang={meta.hrefLang} />
       <a href="#content" className="skip-link">
         {dict.frame.skipToContent}
       </a>

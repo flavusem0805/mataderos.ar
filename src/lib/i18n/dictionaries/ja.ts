@@ -24,7 +24,7 @@ export const JA_DICT: GuideDictionary = {
     breadcrumbGuideName: '日本語ガイド'
   },
   home: {
-    metaTitle: 'マタデロス観光ガイド（ブエノスアイレス）日曜市と歴史地区 · Mataderos.ar',
+    metaTitle: 'マタデロス観光ガイド（ブエノスアイレス）日曜市と歴史地区',
     metaDescription:
       'ブエノスアイレス・マタデロスの地元独立ガイド。フェリア・デ・マタデロス（日曜市）の開催時間、行き方、郷土料理、フォルクローレ、歴史建築ラ・レコバを紹介。',
     ogTitle: 'マタデロス観光ガイド（ブエノスアイレス）· 日曜市と地元案内',
@@ -79,7 +79,7 @@ export const JA_DICT: GuideDictionary = {
     aboutSpanishCta: 'スペイン語版トップ'
   },
   fair: {
-    metaTitle: 'フェリア・デ・マタデロス完全ガイド：開催時間・出演者・行き方・グルメ',
+    metaTitle: 'フェリア・デ・マタデロス完全ガイド：時間・行き方・グルメ',
     metaDescription:
       'ブエノスアイレスの日曜市「フェリア・デ・マタデロス」徹底案内。次回開催日・ゲスト出演者、3〜12月の時間、雨天中止、バス・Uberアクセス、エンパナーダとフォルクローレ。',
     ogTitle: 'フェリア・デ・マタデロス（ブエノスアイレス）日曜ガイド＆出演情報',
@@ -314,7 +314,7 @@ export const JA_DICT: GuideDictionary = {
     ]
   },
   agenda: {
-    metaTitle: 'マタデロス週末イベント情報：日曜市・ライブ・文化 · Mataderos.ar',
+    metaTitle: 'マタデロス週末イベント情報：日曜市・ライブ・文化',
     metaDescription:
       'ブエノスアイレス・マタデロスの確認済み週末イベント：フェリア・デ・マタデロス、生演奏ライブ、フォルクローレ、エル・プラタ劇場、無料文化イベント。',
     ogTitle: 'マタデロス週末イベントカレンダー · ブエノスアイレス',

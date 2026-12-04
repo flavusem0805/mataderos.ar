@@ -24,7 +24,7 @@ export const FR_DICT: GuideDictionary = {
     breadcrumbGuideName: 'Guide en Français'
   },
   home: {
-    metaTitle: 'Visiter Mataderos, Buenos Aires : Foire du Dimanche & Guide Local · Mataderos.ar',
+    metaTitle: 'Visiter Mataderos, Buenos Aires · Guide & Foire',
     metaDescription:
       'Guide local indépendant de Mataderos, Buenos Aires : horaires de la Feria de Mataderos, accès, cuisine régionale, folklore, La Recova et patrimoine.',
     ogTitle: 'Visiter Mataderos, Buenos Aires · Foire du Dimanche & Guide Local',
@@ -235,7 +235,7 @@ export const FR_DICT: GuideDictionary = {
   things: {
     metaTitle: 'Que Faire à Mataderos, Buenos Aires : Itinéraire du Dimanche',
     metaDescription:
-      'Itinéraire d’une demi-journée le dimanche à Mataderos, Buenos Aires : Feria de Mataderos, La Recova, El Resero, Museo Criollo, El Cedrón, Cine Teatro El Plata et Nueva Chicago.',
+      'Itinéraire du dimanche à Mataderos, Buenos Aires : Feria de Mataderos, La Recova, El Resero, Museo Criollo, El Cedrón, El Plata et Nueva Chicago.',
     ogTitle: 'Que Faire à Mataderos, Buenos Aires · Itinéraire du Dimanche & Patrimoine',
     ogDescription:
       'Découvrez Mataderos au-delà de la foire : La Recova, El Resero, Museo Criollo de los Corrales, pizzeria El Cedrón, Cine Teatro El Plata et Nueva Chicago.',
@@ -314,7 +314,7 @@ export const FR_DICT: GuideDictionary = {
     ]
   },
   agenda: {
-    metaTitle: 'Agenda du Week-end à Mataderos : Foire, Musique & Sorties · Mataderos.ar',
+    metaTitle: 'Agenda du Week-end à Mataderos · Foire & Concerts',
     metaDescription:
       'Événements vérifiés du week-end à Mataderos, Buenos Aires : Feria de Mataderos, concerts, folklore, théâtre au Cine Teatro El Plata et sorties gratuites.',
     ogTitle: 'Agenda du Week-end à Mataderos · Sorties à Buenos Aires',

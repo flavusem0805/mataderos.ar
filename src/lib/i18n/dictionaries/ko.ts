@@ -24,7 +24,7 @@ export const KO_DICT: GuideDictionary = {
     breadcrumbGuideName: '한국어 가이드'
   },
   home: {
-    metaTitle: '부에노스아이레스 마타데로스 여행 가이드: 일요 장터·로컬 코스 · Mataderos.ar',
+    metaTitle: '부에노스아이레스 마타데로스 여행 가이드 · 일요 장터',
     metaDescription:
       '부에노스아이레스 마타데로스 현지 독립 가이드: 페리아 데 마타데로스 일요일 운영 시간, 가는 법, 전통 음식, 폴클로레, 역사 지구 라 레코바 안내.',
     ogTitle: '부에노스아이레스 마타데로스 여행 · 일요 장터 & 로컬 가이드',
@@ -79,9 +79,9 @@ export const KO_DICT: GuideDictionary = {
     aboutSpanishCta: '스페인어 홈'
   },
   fair: {
-    metaTitle: '페리아 데 마타데로스 가이드: 시간, 출연진, 가는 법 & 음식',
+    metaTitle: '페리아 데 마타데로스 가이드: 시간·가는 법·먹거리',
     metaDescription:
-      '부에노스아이레스 페리아 데 마타데로스 완벽 안내: 다가오는 일요일 일정과 게스트 아티스트, 3~12월 시간, 우천 취소, 버스·우버 가는 법, 엠파나다와 폴클로레.',
+      '부에노스아이레스 페리아 데 마타데로스 안내: 일요일 일정·초청 공연, 3~12월 시간, 우천 취소, 버스·우버 가는 법, 엠파나다와 폴클로레.',
     ogTitle: '페리아 데 마타데로스 부에노스아이레스: 일요 가이드 & 공연 라인업',
     ogDescription:
       '다가오는 일요일 일정, 폴클로레 초청 공연, 우천 규정, 교통편, 지역 먹거리와 코리다 데 소르티하 안내.',
@@ -314,7 +314,7 @@ export const KO_DICT: GuideDictionary = {
     ]
   },
   agenda: {
-    metaTitle: '마타데로스 주말 이벤트 일정: 장터·라이브·문화 · Mataderos.ar',
+    metaTitle: '마타데로스 주말 일정: 일요 장터·라이브·문화',
     metaDescription:
       '부에노스아이레스 마타데로스 검증된 주말 행사: 페리아 데 마타데로스, 라이브 음악, 폴클로레, 엘 플라타 극장 공연과 무료 지역 문화 일정.',
     ogTitle: '마타데로스 주말 일정 · 부에노스아이레스 이벤트',

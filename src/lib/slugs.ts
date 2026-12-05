@@ -226,10 +226,8 @@ export function normalizeWhatsappAr(raw: string): string {
   return digits;
 }
 
-export function publicAddressLabel(slug: string, mode: SumateMode): string {
-  return mode === 'comercio'
-    ? `${slug}.mataderos.ar`
-    : `mataderos.ar/emprendedores/${slug}`;
+export function publicAddressLabel(slug: string, _mode?: SumateMode): string {
+  return `${slug}.mataderos.ar`;
 }
 
 export function planDisplayLabel(plan: SumateDesiredPlan): string {

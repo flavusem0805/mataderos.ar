@@ -11,6 +11,7 @@ import {
   ShieldCheck
 } from 'lucide-react';
 import { NotaFrame } from '@/components/notas/NotaFrame';
+import { RedaccionForm } from '@/components/redaccion/RedaccionForm';
 import {
   PORTAL_EMAIL,
   PORTAL_WHATSAPP_DISPLAY,
@@ -253,6 +254,31 @@ export default function RedaccionPage() {
               </div>
             </article>
           </div>
+        </div>
+      </section>
+
+      {/* Buzón estructurado directo a la redacción (sin Storage) */}
+      <section
+        id="buzon-redaccion"
+        aria-labelledby="buzon-redaccion-titulo"
+        className="scroll-mt-[65px] border-b border-carbon/20 bg-pampa py-10 sm:py-14"
+      >
+        <div className="editorial-container">
+          <div className="mb-6 max-w-2xl">
+            <p className="font-mono text-xs font-semibold uppercase tracking-wider text-chicago sm:text-sm">
+              Buzón vecinal estructurado
+            </p>
+            <h2
+              id="buzon-redaccion-titulo"
+              className="mt-1 font-display text-[clamp(1.85rem,4vw,3rem)] font-semibold uppercase leading-[0.95] text-carbon"
+            >
+              Cargá el dato o evento acá mismo
+            </h2>
+            <p className="mt-2 text-base leading-relaxed text-carbon/85 sm:text-lg">
+              Dejanos la info ordenada y tu contacto. Si tenés fotos o flyers propios, marcalo al final y te los pedimos directo por WhatsApp sin tener que subir archivos pesados.
+            </p>
+          </div>
+          <RedaccionForm />
         </div>
       </section>
 

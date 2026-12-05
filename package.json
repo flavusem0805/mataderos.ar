@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "seo:indexnow": "node scripts/ping-indexnow.mjs"
+    "seo:indexnow": "node scripts/ping-indexnow.mjs",
+    "radar:agenda": "node scripts/radar-agenda.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.49.1",

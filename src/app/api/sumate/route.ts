@@ -1,10 +1,16 @@
 import { NextResponse } from 'next/server';
+import {
+  createSignedOnboardingToken,
+  generateShortOnboardingToken
+} from '@/lib/admin-auth';
 import { whatsappUrl } from '@/lib/contact';
 import {
   formatLeadWhatsappSummary,
   formatWhatsappSummary,
   normalizeComercioSlug,
+  normalizeEmprendedorSlug,
   type SumateLeadPayload,
+  type SumateMode,
   type SumateSubmissionPayload,
   validateSumateLead,
   validateSumatePayload
@@ -45,7 +51,11 @@ function isRateLimited(ip: string, now = Date.now()): boolean {
 async function insertSubmissionRow(
   writeCtx: SupabaseWriteContext,
   baseRow: Record<string, unknown>,
-  contactEmail?: string | null
+  extras: {
+    contactEmail?: string | null;
+    onboardingToken: string;
+    domainReservedUntil: string;
+  }
 ): Promise<{ id: string | null; error: { message?: string } | null }> {
   const runInsert = async (row: Record<string, unknown>) => {
     if (writeCtx.isServiceRole) {
@@ -64,10 +74,26 @@ async function insertSubmissionRow(
     return { id: null, error: res.error };
   };
 
-  const rowWithEmail = { ...baseRow, contact_email: contactEmail ?? null };
-  let result = await runInsert(rowWithEmail);
+  const rowFull = {
+    ...baseRow,
+    contact_email: extras.contactEmail ?? null,
+    onboarding_token: extras.onboardingToken,
+    domain_reserved_until: extras.domainReservedUntil
+  };
 
-  // Compatibilidad hacia atrás si la base aún tiene solo la migración 0001 sin contact_email
+  let result = await runInsert(rowFull);
+
+  // Compatibilidad hacia atrás si la base todavía tiene solo migración 0001 o 0002
+  if (
+    result.error &&
+    /onboarding_token|domain_reserved_until/i.test(result.error.message ?? '')
+  ) {
+    result = await runInsert({
+      ...baseRow,
+      contact_email: extras.contactEmail ?? null
+    });
+  }
+
   if (result.error && result.error.message?.includes('contact_email')) {
     result = await runInsert(baseRow);
   }
@@ -118,6 +144,8 @@ export async function POST(request: Request) {
   const isLeadPayload =
     body?.kind === 'lead' || ('businessName' in body && !('hoursSummary' in body));
 
+  const reservedUntilIso = new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toISOString();
+
   if (isLeadPayload) {
     const check = validateSumateLead(body as Partial<SumateLeadPayload>);
     if (!check.valid || !check.normalized) {
@@ -140,7 +168,7 @@ export async function POST(request: Request) {
         .trim()
         .toLowerCase() === 'true';
     const writeCtx = dbEnabled ? getSupabaseWriteContext() : null;
-    const inferredMode =
+    const inferredMode: SumateMode =
       normalized.profileType === 'emprendedor' ||
       normalized.profileType === 'feriante' ||
       normalized.planInteres === 'feria' ||
@@ -155,7 +183,24 @@ export async function POST(request: Request) {
           : inferredMode === 'emprendedor'
             ? 'feria_puesto'
             : null;
-    const leadSlug = normalizeComercioSlug(normalized.businessName) || 'consulta';
+    const leadSlug =
+      (inferredMode === 'comercio'
+        ? normalizeComercioSlug(normalized.businessName)
+        : normalizeEmprendedorSlug(normalized.businessName)) || 'consulta';
+
+    const shortToken = generateShortOnboardingToken();
+    const signedToken = createSignedOnboardingToken({
+      mode: inferredMode,
+      desiredPlan: normalized.planInteres ?? 'primera_ronda',
+      displayName: normalized.businessName,
+      slug: leadSlug,
+      category: normalized.category,
+      zoneOrFeria: normalized.addressOrFeria,
+      addressOrPuesto: normalized.addressOrFeria,
+      hoursSummary: 'A coordinar por WhatsApp',
+      tagline: normalized.goal ?? 'Solicitud Primera Ronda desde /sumate',
+      whatsapp: normalized.whatsapp
+    });
 
     if (writeCtx) {
       const baseRow = {
@@ -173,18 +218,30 @@ export async function POST(request: Request) {
         instagram: null,
         has_pdf_catalog: false,
         accepted_terms: true,
-        payload: { kind: 'lead', ...normalized },
+        payload: {
+          kind: 'lead',
+          onboardingToken: shortToken,
+          domainReservedUntil: reservedUntilIso,
+          ...normalized
+        },
         status: 'pending_review'
       };
 
       try {
-        const result = await insertSubmissionRow(writeCtx, baseRow, null);
+        const result = await insertSubmissionRow(writeCtx, baseRow, {
+          contactEmail: null,
+          onboardingToken: shortToken,
+          domainReservedUntil: reservedUntilIso
+        });
         if (!result.error) {
+          const activeToken = writeCtx.isServiceRole ? shortToken : signedToken;
           return NextResponse.json(
             {
               ok: true,
               mode: 'db',
               submissionId: result.id,
+              onboardingToken: activeToken,
+              onboardingUrl: `/onboarding/${encodeURIComponent(activeToken)}`,
               whatsappSummary,
               whatsappHref
             },
@@ -192,7 +249,7 @@ export async function POST(request: Request) {
           );
         }
       } catch {
-        // Si la tabla todavía no está migrada en Supabase, mantenemos el flujo por WhatsApp.
+        // Si la tabla todavía no está migrada en Supabase, mantenemos el flujo por WhatsApp + enlace firmado.
       }
     }
 
@@ -200,6 +257,8 @@ export async function POST(request: Request) {
       ok: true,
       mode: 'whatsapp_only',
       submissionId: null,
+      onboardingToken: signedToken,
+      onboardingUrl: `/onboarding/${encodeURIComponent(signedToken)}`,
       whatsappSummary,
       whatsappHref
     });
@@ -228,6 +287,21 @@ export async function POST(request: Request) {
       .toLowerCase() === 'true';
   const writeCtx = dbEnabled ? getSupabaseWriteContext() : null;
 
+  const shortToken = generateShortOnboardingToken();
+  const signedToken = createSignedOnboardingToken({
+    mode: normalized.mode,
+    desiredPlan: normalized.desiredPlan,
+    displayName: normalized.displayName,
+    slug: normalized.slug,
+    category: normalized.category,
+    zoneOrFeria: normalized.zoneOrFeria,
+    addressOrPuesto: normalized.addressOrPuesto,
+    hoursSummary: normalized.hoursSummary,
+    tagline: normalized.tagline,
+    whatsapp: normalized.whatsapp,
+    instagram: normalized.instagram
+  });
+
   if (writeCtx) {
     const baseRow = {
       mode: normalized.mode,
@@ -244,19 +318,31 @@ export async function POST(request: Request) {
       instagram: normalized.instagram ?? null,
       has_pdf_catalog: Boolean(normalized.hasPdfCatalog),
       accepted_terms: true,
-      payload: { kind: 'builder', ...normalized },
+      payload: {
+        kind: 'builder',
+        onboardingToken: shortToken,
+        domainReservedUntil: reservedUntilIso,
+        ...normalized
+      },
       status: 'pending_review'
     };
 
     try {
-      const result = await insertSubmissionRow(writeCtx, baseRow, normalized.contactEmail ?? null);
+      const result = await insertSubmissionRow(writeCtx, baseRow, {
+        contactEmail: normalized.contactEmail ?? null,
+        onboardingToken: shortToken,
+        domainReservedUntil: reservedUntilIso
+      });
       if (!result.error) {
+        const activeToken = writeCtx.isServiceRole ? shortToken : signedToken;
         return NextResponse.json(
           {
             ok: true,
             mode: 'db',
             submissionId: result.id,
             slug: normalized.slug,
+            onboardingToken: activeToken,
+            onboardingUrl: `/onboarding/${encodeURIComponent(activeToken)}`,
             whatsappSummary,
             whatsappHref
           },
@@ -273,6 +359,8 @@ export async function POST(request: Request) {
     mode: 'whatsapp_only',
     submissionId: null,
     slug: normalized.slug,
+    onboardingToken: signedToken,
+    onboardingUrl: `/onboarding/${encodeURIComponent(signedToken)}`,
     whatsappSummary,
     whatsappHref
   });

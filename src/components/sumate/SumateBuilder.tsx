@@ -30,8 +30,9 @@ import {
 import { SumatePreviewCard } from '@/components/sumate/SumatePreviewCard';
 
 const COMERCIO_CATEGORIES: BusinessCategory[] = [
-  'Mascotas',
   'Gastronomía',
+  'Cultura y Espectáculos',
+  'Mascotas',
   'Hogar y Ferretería',
   'Salud y Estética'
 ];

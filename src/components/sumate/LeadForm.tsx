@@ -24,6 +24,7 @@ interface LeadFormProps {
 interface SubmitOutcome {
   whatsappHref: string;
   mode: 'db' | 'whatsapp_only';
+  onboardingUrl?: string;
 }
 
 const PROFILE_FORM_META: Record<
@@ -164,6 +165,7 @@ export function LeadForm({
         error?: string;
         fieldErrors?: Record<string, string>;
         whatsappHref?: string;
+        onboardingUrl?: string;
       };
 
       if (!response.ok || !data.ok) {
@@ -178,7 +180,8 @@ export function LeadForm({
       const resolvedWaHref = data.whatsappHref ?? fallbackWhatsappHref;
       setOutcome({
         mode: data.mode === 'db' ? 'db' : 'whatsapp_only',
-        whatsappHref: resolvedWaHref
+        whatsappHref: resolvedWaHref,
+        onboardingUrl: data.onboardingUrl
       });
       trackSumateEvent('sumate_form_submit', {
         plan_interes: isSponsor ? 'sponsor' : profileType
@@ -248,8 +251,8 @@ export function LeadForm({
                 </p>
                 <p className="text-base leading-relaxed text-carbon/85">
                   {outcome.mode === 'db'
-                    ? 'Guardamos tus datos para armar tu espacio en la Primera Ronda. Tocá el botón para mandarnos un hola por WhatsApp con el resumen precargado y enviarnos fotos si ya tenés.'
-                    : 'Armamos el resumen con tus datos. Tocá el botón para enviarlo por WhatsApp en un segundo.'}
+                    ? 'Guardamos tus datos para armar tu espacio en la Primera Ronda. Tocá el botón para mandarnos un hola por WhatsApp con el resumen precargado o seguí directo a reservar tu dirección web.'
+                    : 'Armamos el resumen con tus datos. Podés enviarlo por WhatsApp o pasar directo a reservar tu dirección web.'}
                 </p>
                 <div className="flex flex-wrap gap-3 pt-2">
                   <a
@@ -267,6 +270,14 @@ export function LeadForm({
                     <span>Enviar ahora por WhatsApp</span>
                     <ArrowUpRight className="h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
                   </a>
+                  {outcome.onboardingUrl && !isSponsor && (
+                    <Link
+                      href={outcome.onboardingUrl}
+                      className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[4px] border border-carbon bg-pampa-surface px-5 text-base font-semibold text-carbon hover:bg-carbon hover:text-pampa focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-chicago sm:w-auto color-field"
+                    >
+                      <span>Reservar mi dirección y completar datos</span>
+                    </Link>
+                  )}
                   <button
                     type="button"
                     onClick={() => setOutcome(null)}

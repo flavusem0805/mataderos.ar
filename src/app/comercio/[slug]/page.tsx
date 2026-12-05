@@ -3,10 +3,12 @@ import { headers } from 'next/headers';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowLeft, ArrowUpRight, MapPin, Phone, Star } from 'lucide-react';
-import { PORTAL_DOMAIN, PORTAL_URL, portalUrl } from '@/lib/contact';
+import { ArrowLeft, ArrowUpRight, FileText, MapPin, Phone, Star } from 'lucide-react';
+import { getCustomTenantLanding } from '@/components/comercios/custom-landings';
+import { PORTAL_DOMAIN, PORTAL_URL, portalUrl, whatsappUrl } from '@/lib/contact';
+import { LOCATION_TYPE_LABELS } from '@/lib/emprendedores';
 import { PORTAL_SITE_NAME } from '@/lib/seo';
-import { fetchBusinessBySlug } from '@/lib/supabase';
+import { fetchBusinessBySlug, fetchEmprendedorBySlug } from '@/lib/supabase';
 
 interface CommercePageProps {
   params: Promise<{ slug: string }>;
@@ -38,45 +40,229 @@ function resolvePortalBase(hostHeader: string): string | null {
 
 export async function generateMetadata({ params }: CommercePageProps): Promise<Metadata> {
   const { slug } = await params;
-  const business = await fetchBusinessBySlug(slug);
-  if (!business) {
-    return { title: 'Comercio no encontrado · Mataderos.ar' };
+  const [business, emprendedor] = await Promise.all([
+    fetchBusinessBySlug(slug),
+    fetchEmprendedorBySlug(slug)
+  ]);
+
+  if (!business && !emprendedor) {
+    return { title: 'Espacio no encontrado · Mataderos.ar' };
   }
-  const canonicalUrl = portalUrl(`/comercio/${business.slug}`);
+
+  if (!business && emprendedor) {
+    const canonicalUrl = portalUrl(`/emprendedores/${emprendedor.slug}`);
+    return {
+      title: `${emprendedor.displayName} — ${emprendedor.slug}.${PORTAL_DOMAIN} · Mataderos.ar`,
+      description: emprendedor.offerText.slice(0, 155),
+      alternates: { canonical: canonicalUrl },
+      robots: emprendedor.isDemo
+        ? { index: false, follow: true }
+        : { index: true, follow: true },
+      openGraph: {
+        title: `${emprendedor.displayName} · Mataderos.ar`,
+        description: emprendedor.tagline,
+        url: canonicalUrl,
+        siteName: PORTAL_SITE_NAME,
+        locale: 'es_AR',
+        type: 'website',
+        images: [{ url: emprendedor.heroImage, alt: emprendedor.heroAlt }]
+      },
+      twitter: {
+        card: 'summary_large_image',
+        title: `${emprendedor.displayName} · Mataderos.ar`,
+        description: emprendedor.tagline,
+        images: [emprendedor.heroImage]
+      }
+    };
+  }
+
+  const resolved = business!;
+  const canonicalUrl = portalUrl(`/comercio/${resolved.slug}`);
   return {
-    title: `${business.name} — Web Oficial · ${business.slug}.${PORTAL_DOMAIN}`,
-    description: business.description,
+    title: `${resolved.name} — ${resolved.slug}.${PORTAL_DOMAIN} · Mataderos.ar`,
+    description: resolved.description,
     alternates: { canonical: canonicalUrl },
-    robots: business.isDemo
+    robots: resolved.isDemo
       ? { index: false, follow: true }
       : { index: true, follow: true },
     openGraph: {
-      title: `${business.name} · Mataderos.ar`,
-      description: business.description,
+      title: `${resolved.name} · Mataderos.ar`,
+      description: resolved.description,
       url: canonicalUrl,
       siteName: PORTAL_SITE_NAME,
       locale: 'es_AR',
       type: 'website',
-      images: [{ url: business.heroImage, alt: business.name }]
+      images: [{ url: resolved.heroImage, alt: resolved.name }]
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${business.name} · Mataderos.ar`,
-      description: business.description,
-      images: [business.heroImage]
+      title: `${resolved.name} · Mataderos.ar`,
+      description: resolved.description,
+      images: [resolved.heroImage]
     }
   };
 }
 
 export default async function CommerceSubdomainPage({ params }: CommercePageProps) {
   const [{ slug }, reqHeaders] = await Promise.all([params, headers()]);
-  const business = await fetchBusinessBySlug(slug);
+  const [business, emprendedor] = await Promise.all([
+    fetchBusinessBySlug(slug),
+    fetchEmprendedorBySlug(slug)
+  ]);
+
+  const portalBase = resolvePortalBase(reqHeaders.get('host') ?? '');
+  const CustomLanding = getCustomTenantLanding(slug);
+
+  if (CustomLanding) {
+    return (
+      <CustomLanding
+        slug={slug}
+        portalBase={portalBase}
+        business={business}
+        emprendedor={emprendedor}
+      />
+    );
+  }
+
+  // Subdominio unificado para emprendedores y feriantes de Primera Ronda
+  if (!business && emprendedor) {
+    const waHref = `https://wa.me/${emprendedor.whatsapp}?text=${encodeURIComponent(
+      `Hola ${emprendedor.displayName}, te escribo desde ${emprendedor.slug}.${PORTAL_DOMAIN}.`
+    )}`;
+    return (
+      <div className="min-h-screen flex flex-col bg-pampa text-carbon">
+        <div
+          data-surface="dark"
+          className="bg-carbon text-pampa border-b border-pampa/20 sticky top-0 z-50"
+        >
+          <div className="editorial-container min-h-[56px] py-2 flex flex-wrap items-center justify-between gap-3">
+            {portalBase ? (
+              <a
+                href={portalBase}
+                className="min-h-[48px] inline-flex items-center gap-2.5 px-3 border border-pampa/30 text-pampa text-[1rem] font-medium hover:bg-pampa hover:text-carbon color-field"
+              >
+                <Image
+                  src="/logo-emblem.png"
+                  alt="Mataderos.ar"
+                  width={26}
+                  height={26}
+                  className="border border-pampa/30 shrink-0"
+                />
+                <ArrowLeft className="w-4 h-4" strokeWidth={1.5} />
+                Volver al Portal Mataderos
+              </a>
+            ) : (
+              <Link
+                href="/emprendedores"
+                className="min-h-[48px] inline-flex items-center gap-2.5 px-3 border border-pampa/30 text-pampa text-[1rem] font-medium hover:bg-pampa hover:text-carbon color-field"
+              >
+                <Image
+                  src="/logo-emblem.png"
+                  alt="Mataderos.ar"
+                  width={26}
+                  height={26}
+                  className="border border-pampa/30 shrink-0"
+                />
+                <ArrowLeft className="w-4 h-4" strokeWidth={1.5} />
+                Emprendedores del barrio
+              </Link>
+            )}
+            <p className="font-mono type-meta text-pampa">
+              {emprendedor.isFounder ? 'Fundador · ' : ''}
+              {emprendedor.slug}.{PORTAL_DOMAIN}
+            </p>
+          </div>
+        </div>
+
+        <header data-surface="dark" className="bg-chicago text-pampa border-b border-pampa/20">
+          <div className="editorial-container py-6 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <p className="font-mono type-meta text-pampa/90 mb-2">
+                {emprendedor.category} · {LOCATION_TYPE_LABELS[emprendedor.locationType]}
+              </p>
+              <h1 className="font-display type-h1 font-semibold uppercase">
+                {emprendedor.displayName}
+              </h1>
+            </div>
+            <a
+              href={waHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="min-h-[48px] px-5 inline-flex items-center gap-2 bg-pampa text-chicago font-semibold text-[1rem] hover:bg-pampa-deep color-field"
+            >
+              WhatsApp
+              <ArrowUpRight className="w-4 h-4" strokeWidth={1.5} />
+            </a>
+          </div>
+        </header>
+
+        <main className="flex-1 bg-white text-carbon">
+          <div className="editorial-container section-pad grid lg:grid-cols-12 gap-10 items-start">
+            <div className="lg:col-span-6">
+              <h2 className="font-serif type-h2 font-semibold text-carbon mb-5">
+                {emprendedor.tagline}
+              </h2>
+              <p className="type-body text-carbon/85 mb-6">{emprendedor.offerText}</p>
+              <div className="border-y border-carbon/20 py-4 mb-6 space-y-1">
+                <p className="type-meta font-semibold text-carbon flex items-center gap-2">
+                  <MapPin className="w-4 h-4 text-chicago shrink-0" strokeWidth={1.5} />
+                  {emprendedor.feriaName
+                    ? `${emprendedor.feriaName}${emprendedor.puestoLabel ? ` · ${emprendedor.puestoLabel}` : ''}`
+                    : emprendedor.address ?? emprendedor.zone}
+                </p>
+                {emprendedor.locationNote && (
+                  <p className="type-meta text-carbon/75">{emprendedor.locationNote}</p>
+                )}
+              </div>
+              <div className="flex flex-wrap gap-3">
+                <a
+                  href={waHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="cta-ladrillo min-h-[48px] px-6 rounded-[4px] bg-ladrillo hover:bg-ladrillo-dark text-white font-semibold inline-flex items-center gap-2 color-field"
+                >
+                  Escribir por WhatsApp
+                  <ArrowUpRight className="w-4 h-4" strokeWidth={1.5} />
+                </a>
+                {emprendedor.catalogPdfUrl && (
+                  <a
+                    href={emprendedor.catalogPdfUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="min-h-[48px] px-5 border border-chicago text-chicago hover:bg-chicago hover:text-pampa font-semibold inline-flex items-center gap-2 color-field"
+                  >
+                    <FileText className="w-4 h-4" strokeWidth={1.5} />
+                    Ver catálogo PDF
+                  </a>
+                )}
+              </div>
+            </div>
+            <div className="lg:col-span-6">
+              <div className="relative aspect-[4/3] w-full overflow-hidden border border-carbon/20">
+                <Image
+                  src={emprendedor.heroImage}
+                  alt={emprendedor.heroAlt}
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 45vw"
+                  className="object-cover"
+                />
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    );
+  }
 
   if (!business) {
     notFound();
   }
 
-  const portalBase = resolvePortalBase(reqHeaders.get('host') ?? '');
+  const isEmblematic = Boolean(business.isEmblematicUnclaimed);
+  const claimWhatsappHref = whatsappUrl(
+    `Hola Mataderos.ar! Soy responsable de ${business.name} y quiero reclamar y personalizar gratis el subdominio ${business.slug}.${PORTAL_DOMAIN} en Primera Ronda.`
+  );
   const mapsQuery = encodeURIComponent(
     `${business.address}, Mataderos, Ciudad Autónoma de Buenos Aires`
   );
@@ -130,7 +316,30 @@ export default async function CommerceSubdomainPage({ params }: CommercePageProp
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       )}
-      {business.isDemo && (
+      {isEmblematic && (
+        <div className="border-b border-chicago/30 bg-pampa-surface">
+          <div className="editorial-container py-3 flex flex-wrap items-center justify-between gap-3 text-sm text-carbon">
+            <p className="font-mono text-xs sm:text-sm">
+              <strong>Ficha patrimonial curada por Mataderos.ar.</strong> ¿Sos responsable de{' '}
+              {business.name}? Reclamá y personalizá gratis tu subdominio{' '}
+              <span className="font-semibold text-chicago">
+                {business.slug}.{PORTAL_DOMAIN}
+              </span>{' '}
+              en Primera Ronda.
+            </p>
+            <a
+              href={claimWhatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-[4px] bg-chicago px-4 font-mono text-xs font-semibold uppercase text-pampa hover:bg-chicago-dark"
+            >
+              Reclamar mi subdominio gratis
+              <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.75} />
+            </a>
+          </div>
+        </div>
+      )}
+      {business.isDemo && !isEmblematic && (
         <div className="border-b border-carbon/20 bg-pampa-surface">
           <div className="editorial-container py-3 font-mono text-sm text-carbon/85">
             Ficha de demostración (Primera Ronda). Si tenés un comercio en Mataderos,{' '}
@@ -194,7 +403,12 @@ export default async function CommerceSubdomainPage({ params }: CommercePageProp
           )}
 
           <p className="font-mono type-meta text-pampa">
-            {business.isDemo ? 'Ejemplo de Web Oficial' : 'Web Oficial'} · {business.slug}.{PORTAL_DOMAIN}
+            {isEmblematic
+              ? 'Referente histórico'
+              : business.isDemo
+                ? 'Ejemplo de Web Oficial'
+                : 'Web Oficial'}{' '}
+            · {business.slug}.{PORTAL_DOMAIN}
           </p>
         </div>
       </div>
@@ -212,9 +426,11 @@ export default async function CommerceSubdomainPage({ params }: CommercePageProp
                   aria-hidden="true"
                 />
               )}
-              {business.isDemo
-                ? 'Ficha de ejemplo en Mataderos'
-                : 'Comercio verificado en Mataderos'}{' '}
+              {isEmblematic
+                ? 'Referente histórico de Mataderos'
+                : business.isDemo
+                  ? 'Ficha de ejemplo en Mataderos'
+                  : 'Comercio verificado en Mataderos'}{' '}
               · {business.hoursSummary}
             </p>
             <h1 className="font-display type-h1 font-semibold uppercase">

@@ -11,6 +11,7 @@ import {
   SlidersHorizontal,
   X
 } from 'lucide-react';
+import { whatsappUrl } from '@/lib/contact';
 import type { Business, BusinessCategory, NeighborhoodZone } from '@/lib/data';
 import {
   LOCATION_TYPE_LABELS,
@@ -128,26 +129,34 @@ function isFeriaOpenAt(ts: number): boolean {
 
 function BusinessDirectoryCard({ business, open }: { business: Business; open: boolean }) {
   const maps = mapsHref(`${business.address}, Mataderos, CABA`);
+  const isEmblematic = Boolean(business.isEmblematicUnclaimed);
+  const claimWhatsappHref = whatsappUrl(
+    `Hola Mataderos.ar! Soy responsable de ${business.name} y quiero reclamar y personalizar gratis el subdominio ${business.slug}.mataderos.ar en Primera Ronda.`
+  );
 
   return (
     <article className="flex h-full min-w-0 flex-col border border-carbon bg-pampa">
       <div className="flex items-center justify-between gap-2 border-b border-carbon/20 bg-carbon px-4 py-2 text-pampa">
         <span className="font-mono text-xs font-semibold uppercase tracking-wider">
-          Comercio · {business.zone}
+          {isEmblematic ? `Referente del barrio · ${business.zone}` : `Comercio · ${business.zone}`}
         </span>
         <span
           className={`font-mono text-xs uppercase ${
             open ? 'font-semibold text-pampa' : 'text-pampa/70'
           }`}
         >
-          {open ? '● Abierto ahora' : 'Cerrado ahora'}
+          {open ? '● Abierto ahora' : 'Ver horarios'}
         </span>
       </div>
 
       <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-carbon/15">
         <Image
           src={business.heroImage}
-          alt={`Foto de referencia junto a la ficha de ${business.name}.`}
+          alt={
+            isEmblematic
+              ? `Fotografía de ${business.name} en Mataderos.`
+              : `Foto de referencia junto a la ficha de ${business.name}.`
+          }
           fill
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           className="object-cover"
@@ -156,11 +165,11 @@ function BusinessDirectoryCard({ business, open }: { business: Business; open: b
           aria-hidden="true"
           className="pointer-events-none absolute left-0 top-0 z-10 bg-carbon/90 px-2.5 py-1 font-mono text-xs text-pampa"
         >
-          Referencia
+          {isEmblematic ? 'Referente histórico' : 'Referencia'}
         </span>
         {business.hasSubdomain && (
           <span className="absolute bottom-0 right-0 z-10 bg-chicago px-3 py-1 font-mono text-xs font-semibold uppercase text-pampa">
-            Web Oficial
+            {isEmblematic ? 'Subdominio listo' : 'Web Oficial'}
           </span>
         )}
       </div>
@@ -199,41 +208,63 @@ function BusinessDirectoryCard({ business, open }: { business: Business; open: b
 
         {business.hasSubdomain && (
           <p className="mt-3 border-t border-carbon/15 pt-2.5 font-mono text-xs text-chicago">
-            Web oficial · {business.slug}.mataderos.ar
+            {isEmblematic ? 'Dirección asignada' : 'Web oficial'} · {business.slug}.mataderos.ar
           </p>
         )}
 
         <div className="mt-auto grid gap-2 pt-5 sm:grid-cols-2">
-          {business.whatsapp ? (
-            <a
-              href={`https://wa.me/${business.whatsapp}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[4px] bg-chicago px-3 text-sm font-semibold text-pampa color-field hover:bg-chicago-dark"
-            >
-              WhatsApp
-              <ArrowUpRight className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
-            </a>
-          ) : null}
-
-          {business.hasSubdomain ? (
-            <Link
-              href={`/comercio/${business.slug}`}
-              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[4px] border border-carbon px-3 text-sm font-semibold text-carbon color-field hover:bg-carbon hover:text-pampa"
-            >
-              Ver Web Oficial
-              <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
-            </Link>
+          {isEmblematic ? (
+            <>
+              <Link
+                href={`/comercio/${business.slug}`}
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[4px] bg-chicago px-3 text-sm font-semibold text-pampa color-field hover:bg-chicago-dark"
+              >
+                Ver ficha web
+                <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
+              </Link>
+              <a
+                href={claimWhatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-[4px] border border-carbon px-3 text-center text-xs font-semibold text-carbon color-field hover:bg-carbon hover:text-pampa sm:text-sm"
+              >
+                ¿Sos titular? Reclamá gratis
+              </a>
+            </>
           ) : (
-            <a
-              href={maps}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[4px] border border-carbon px-3 text-sm font-semibold text-carbon color-field hover:bg-carbon hover:text-pampa"
-            >
-              Cómo llegar
-              <ArrowUpRight className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
-            </a>
+            <>
+              {business.whatsapp ? (
+                <a
+                  href={`https://wa.me/${business.whatsapp}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[4px] bg-chicago px-3 text-sm font-semibold text-pampa color-field hover:bg-chicago-dark"
+                >
+                  WhatsApp
+                  <ArrowUpRight className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
+                </a>
+              ) : null}
+
+              {business.hasSubdomain ? (
+                <Link
+                  href={`/comercio/${business.slug}`}
+                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[4px] border border-carbon px-3 text-sm font-semibold text-carbon color-field hover:bg-carbon hover:text-pampa"
+                >
+                  Ver Web Oficial
+                  <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
+                </Link>
+              ) : (
+                <a
+                  href={maps}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[4px] border border-carbon px-3 text-sm font-semibold text-carbon color-field hover:bg-carbon hover:text-pampa"
+                >
+                  Cómo llegar
+                  <ArrowUpRight className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
+                </a>
+              )}
+            </>
           )}
         </div>
       </div>

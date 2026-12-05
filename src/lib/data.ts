@@ -3,6 +3,7 @@ import type { FotoId } from './notas/media';
 export type BusinessCategory =
   | 'Mascotas'
   | 'Gastronomía'
+  | 'Cultura y Espectáculos'
   | 'Hogar y Ferretería'
   | 'Salud y Estética';
 
@@ -57,6 +58,8 @@ export interface Business {
   reviews: BusinessReview[];
   /** Marca comercios de ejemplo usados en Fase 0 hasta sumar los primeros locales reales. */
   isDemo?: boolean;
+  /** Ficha patrimonial/referente real curada por el portal, disponible para que el titular la reclame gratis. */
+  isEmblematicUnclaimed?: boolean;
 }
 
 export interface Article {
@@ -114,317 +117,258 @@ export const TICKER_ITEMS: string[] = [
 export const BUSINESSES: Business[] = [
   {
     id: '1',
-    slug: 'veterinariaalberdi',
-    name: 'Veterinaria Alberdi',
-    category: 'Mascotas',
+    slug: 'elcedron',
+    name: 'Pizzería El Cedrón',
+    category: 'Gastronomía',
     zone: 'Av. Alberdi',
-    address: 'Av. Juan B. Alberdi 6200',
-    nearCorner: 'A 2 cuadras de Murguiondo · Estacionamiento en puerta',
+    address: 'Av. Juan B. Alberdi 6101',
+    nearCorner: 'Esquina Murguiondo · Sitio de Interés Cultural (CABA)',
     description:
-      'Clínica veterinaria, vacunación, peluquería canina sin jaulas y envíos de alimento sin cargo en Mataderos.',
+      'Esquina histórica de Mataderos desde 1935: pizza al molde, fainá, empanadas y barra tradicional en el corazón de Av. Alberdi.',
     longDescription:
-      'Más de una década cuidando perros y gatos del barrio con trato cercano, seguimiento clínico real y asesoramiento nutricional personalizado.',
-    tagline: 'Cuidamos a tu mascota en el corazón de Mataderos hace más de 10 años.',
-    phone: '(011) 4687-4210',
-    whatsapp: '5491146874210',
-    hoursSummary: 'Abierto · Cierra 20:00 hs',
+      'Nacido como el bodegón Primera Curva junto al tranvía y renombrado en 1935 por Manuel Cedrón, es uno de los íconos gastronómicos de Mataderos. Declarado de interés cultural por la Legislatura porteña, conserva azulejos, mostrador y memoria tanguera.',
+    tagline: 'La esquina histórica de la pizza en Alberdi y Murguiondo desde 1935.',
+    phone: '(011) 4687-0286',
+    whatsapp: '',
+    hoursSummary: 'Todos los días · Mañana, mediodía y noche',
     hours: [
-      { days: 'Lunes a Viernes', schedule: '09:30 a 13:00 · 16:00 a 20:00 hs' },
-      { days: 'Sábados', schedule: '09:30 a 14:00 hs' },
-      { days: 'Domingos y Feriados', schedule: 'Urgencias coordinadas por WhatsApp' }
+      { days: 'Lunes a Domingos', schedule: '08:00 a 00:00 hs (confirmar feriados en el local)' }
     ],
     isOpenNow: true,
     hasSubdomain: true,
     featured: true,
-    heroImage:
-      'https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&w=1000&q=80',
+    heroImage: '/notas/el-cedron.jpg',
     emoji: '',
-    isDemo: true,
-    yearsInNeighborhood: '12 años en Mataderos',
-    paymentMethods: 'Efectivo, Débito, Transferencia y Mercado Pago',
+    isDemo: false,
+    isEmblematicUnclaimed: true,
+    yearsInNeighborhood: 'Desde 1935 en Mataderos',
+    paymentMethods: 'Consultar medios de pago en el local',
     services: [
       {
         icon: '',
-        title: 'Clínica General y Vacunación',
+        title: 'Pizza al Molde y Fainá',
         description:
-          'Consultas clínicas, libretas sanitarias, esquemas de vacunación completos y certificados de viaje.',
-        badge: 'Orden de llegada o turno'
+          'Muzzarella, fugazzetta, napolitana y fainá de mostrador, clásicos porteños de la esquina de Alberdi y Murguiondo.',
+        badge: 'Clásico del barrio'
       },
       {
         icon: '',
-        title: 'Pet Shop y Alimentos Balanceados',
+        title: 'Cafetería y Salón Familiar',
         description:
-          'Primeras marcas, dietas medicadas y pipetas. Entrega en el día sin cargo dentro de Mataderos.',
-        badge: 'Envío gratis en el barrio'
-      },
-      {
-        icon: '',
-        title: 'Peluquería Canina sin Jaulas',
-        description:
-          'Baños higiénicos y medicados, cortes de raza y cuidado de uñas en ambiente tranquilo.',
-        badge: 'Turnos de martes a sábados'
-      },
-      {
-        icon: '',
-        title: 'Laboratorio y Ecografías',
-        description:
-          'Análisis de sangre rápidos, estudios programados y seguimiento geriátrico para mascotas mayores.',
-        badge: 'Resultados en el día'
+          'Mesas sobre Murguiondo y salón tradicional con cuadros históricos de Gardel, Maffia y Castillo.',
+        badge: 'Interés cultural CABA'
       }
     ],
-    reviews: [
-      {
-        author: 'Laura G.',
-        neighborhoodNote: 'Vecina de calle Oliden',
-        rating: 5,
-        text: 'Atienden a mi perro hace 6 años sobre Alberdi. Súper cálidos, claros con cada diagnóstico y precios justos.'
-      },
-      {
-        author: 'Martín R.',
-        neighborhoodNote: 'Vecino de Emilio Castro',
-        rating: 5,
-        text: 'Les pedí alimento balanceado por WhatsApp a la mañana y al mediodía ya lo tenía en la puerta de casa.'
-      }
-    ]
+    reviews: []
   },
   {
     id: '2',
-    slug: 'tostadorescastro',
-    name: 'Tostadores de la Castro',
+    slug: 'baroviedo',
+    name: 'Bar Oviedo',
     category: 'Gastronomía',
-    zone: 'Polo Emilio Castro',
-    address: 'Av. Emilio Castro 7420',
-    nearCorner: 'Entre Fonrouge y Guardia Nacional · Mesas en vereda',
+    zone: 'Casco Histórico',
+    address: 'Av. Lisandro de la Torre 2407',
+    nearCorner: 'Esquina Av. de los Corrales · Frente al Casco Histórico',
     description:
-      'Café de especialidad recién molido, laminados de masa madre y brunch de fin de semana en el polo gastronómico.',
+      'Bar Notable de Buenos Aires y punto de referencia frente a la Feria de Mataderos, con historia ligada al antiguo Mercado de Hacienda.',
     longDescription:
-      'Un punto de encuentro luminoso sobre el boulevard de Emilio Castro. Granos tostados en Buenos Aires, pastelería horneada cada mañana y sector pet-friendly.',
-    tagline: 'Café de especialidad y pastelería artesanal en el corredor de Emilio Castro.',
-    phone: '(011) 4644-8912',
-    whatsapp: '5491146448912',
-    hoursSummary: 'Abierto · Cierra 20:30 hs',
+      'Ubicado a metros de La Recova y el Monumento al Resero, el Bar Oviedo forma parte del patrimonio vivo de los cafés y bares tradicionales de Mataderos. Es parada clásica de vecinos y visitantes los domingos de feria.',
+    tagline: 'Café notable y esquina tradicional en el casco histórico de Mataderos.',
+    phone: '',
+    whatsapp: '',
+    hoursSummary: 'Consultar horarios vigentes en el local',
     hours: [
-      { days: 'Martes a Viernes', schedule: '08:00 a 20:30 hs' },
-      { days: 'Sábados y Domingos', schedule: '09:00 a 21:00 hs' },
-      { days: 'Lunes', schedule: 'Cerrado por tueste y descanso' }
+      { days: 'Atención en el local', schedule: 'Consultar horarios vigentes y domingos de Feria' }
     ],
     isOpenNow: true,
     hasSubdomain: true,
     featured: true,
-    heroImage:
-      'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1000&q=80',
+    heroImage: '/notas/bar-oviedo.jpg',
     emoji: '',
-    isDemo: true,
-    yearsInNeighborhood: 'Nueva apertura 2026',
-    paymentMethods: 'QR, Tarjetas, Efectivo y Cuenta DNI',
+    isDemo: false,
+    isEmblematicUnclaimed: true,
+    yearsInNeighborhood: 'Bar Notable de Mataderos',
+    paymentMethods: 'Consultar medios de pago en el local',
     services: [
       {
         icon: '',
-        title: 'Barra de Espresso y Filtrados',
+        title: 'Café de Esquina y Minutas',
         description:
-          'Flat white, cold brew y métodos filtrados con granos de Colombia y Brasil molidos en el momento.',
-        badge: 'Leche vegetal sin recargo'
+          'Punto de encuentro tradicional frente al circuito de La Recova y la Feria de Mataderos.',
+        badge: 'Casco Histórico'
       },
       {
         icon: '',
-        title: 'Laminados y Panadería de Autor',
+        title: 'Patrimonio Barrial',
         description:
-          'Croissants de manteca, roll de canela, chipá tibio y tortas de estación salidas del horno.',
-        badge: 'Horneado diario 08:00 hs'
-      },
-      {
-        icon: '',
-        title: 'Mesas con Wifi y Enchufes',
-        description:
-          'Sector interior tranquilo para trabajar o estudiar tomando un buen café sin apuros.',
-        badge: 'Pet friendly en vereda'
-      },
-      {
-        icon: '',
-        title: 'Cajas de Desayuno y Take Away',
-        description:
-          'Armá tu caja para regalar en el barrio o encargá tu pedido por WhatsApp para retirar sin fila.',
-        badge: 'Retiro express'
+          'Historia de mostrador ligada al crecimiento del barrio y al movimiento de Lisandro de la Torre.',
+        badge: 'Referente histórico'
       }
     ],
-    reviews: [
-      {
-        author: 'Sofía M.',
-        neighborhoodNote: 'Vecina de Av. Emilio Castro',
-        rating: 5,
-        text: 'El mejor flat white de la zona y los croissants están increíbles. Qué lindo ver crecer así el barrio.'
-      },
-      {
-        author: 'Diego P.',
-        neighborhoodNote: 'Vecino de Liniers / Mataderos',
-        rating: 5,
-        text: 'Vengo a trabajar dos veces por semana a la mañana. Muy buena música, café excelente y atención de diez.'
-      }
-    ]
+    reviews: []
   },
   {
     id: '3',
-    slug: 'cantinaloscorrales',
-    name: 'Cantina Los Corrales',
-    category: 'Gastronomía',
+    slug: 'bardelglorias',
+    name: 'El Bar del Glorias',
+    category: 'Cultura y Espectáculos',
     zone: 'Casco Histórico',
-    address: 'Av. de los Corrales 6480',
-    nearCorner: 'A 1 cuadra de La Recova y el Monumento al Resero',
+    address: 'Andalgalá 1982',
+    nearCorner: 'Club Glorias Argentinas · Mataderos, Comuna 9',
     description:
-      'Bodegón criollo con empanadas al horno de barro, pastas amasadas a mano y cortes a la parrilla.',
+      'Bar Notable y escenario de cenas show, humor, tributos y bailes en vivo dentro del histórico Club Glorias Argentinas.',
     longDescription:
-      'Heredera del espíritu de las viejas fondas del Mercado de Hacienda, con porciones generosas para compartir en familia y vermut de la casa.',
-    tagline: 'Cocina porteña, horno de barro y espíritu de bodegón frente al casco histórico.',
-    phone: '(011) 4686-3305',
-    whatsapp: '5491146863305',
-    hoursSummary: 'Abierto · Turno noche hasta 00:00',
+      'Sede de encuentros musicales, almuerzos y cenas show todos los fines de semana en Mataderos. Su programación combina tributos, humoristas y baile popular con entradas anticipadas a través de Passline.',
+    tagline: 'Bar Notable, cenas show y música en vivo en el Club Glorias Argentinas.',
+    phone: '',
+    whatsapp: '',
+    hoursSummary: 'Fines de semana con cenas y almuerzos show',
     hours: [
-      { days: 'Miércoles a Viernes', schedule: '12:00 a 15:30 · 20:00 a 00:00 hs' },
-      { days: 'Sábados', schedule: '12:00 a 16:00 · 20:00 a 00:30 hs' },
-      { days: 'Domingos (Día de Feria)', schedule: '11:30 a 17:30 hs horario corrido' }
+      { days: 'Viernes y Sábados', schedule: 'Cenas show según cartelera (desde 21:00 hs)' },
+      { days: 'Domingos', schedule: 'Almuerzos show y baile según programación' }
     ],
     isOpenNow: true,
     hasSubdomain: true,
     featured: true,
-    heroImage:
-      'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1000&q=80',
+    heroImage: '/notas/glorias.jpg',
     emoji: '',
-    isDemo: true,
-    yearsInNeighborhood: '28 años de historia',
-    paymentMethods: 'Efectivo (10% desc.), Débito y Mercado Pago',
+    isDemo: false,
+    isEmblematicUnclaimed: true,
+    yearsInNeighborhood: 'Bar Notable · Club Glorias Argentinas',
+    paymentMethods: 'Entradas anticipadas por Passline y consumo en salón',
     services: [
       {
         icon: '',
-        title: 'Empanadas Cortadas a Cuchillo',
+        title: 'Cenas y Almuerzos Show',
         description:
-          'Carne suave o picante, humita y jamón y queso cocidas en horno de barro tradicional.',
-        badge: 'Clásico de los domingos'
+          'Espectáculos de humor, tributos musicales y pista de baile en un salón emblemático del barrio.',
+        badge: 'Programación semanal'
       },
       {
         icon: '',
-        title: 'Parrilla y Milanesas para Compartir',
+        title: 'Agenda Verificada en Mataderos.ar',
         description:
-          'Asado banderita, bife de chorizo y milanesa napolitana tamaño familiar con papas fritas.',
-        badge: 'Porciones abundantes'
-      },
-      {
-        icon: '',
-        title: 'Pastas Caseras del Barrio',
-        description:
-          'Ravioles de ricota y nuez, tallarines al huevo y estofado de larga cocción.',
-        badge: 'Amasado propio'
-      },
-      {
-        icon: '',
-        title: 'Reservas para Reuniones y Clubes',
-        description:
-          'Salón amplio para cumpleaños familiares, peñas y cenas de amigos en Mataderos.',
-        badge: 'Reservá por WhatsApp'
+          'Seguí las próximas fechas confirmadas en nuestra sección /agenda.',
+        badge: 'Ver fechas en /agenda'
       }
     ],
-    reviews: [
-      {
-        author: 'Carlos V.',
-        neighborhoodNote: 'Socio de Nueva Chicago',
-        rating: 5,
-        text: 'Pasás por la Feria el domingo y cerrás almorzando acá. Las empanadas al barro no tienen rival.'
-      },
-      {
-        author: 'Patricia L.',
-        neighborhoodNote: 'Vecina de Los Corrales',
-        rating: 5,
-        text: 'Bodegón auténtico como los de antes, limpio, rápido y con atención de mozos que conocen a todos.'
-      }
-    ]
+    reviews: []
   },
   {
     id: '4',
-    slug: 'ferreteria-el-resero',
-    name: 'Ferretería Industrial El Resero',
-    category: 'Hogar y Ferretería',
-    zone: 'Casco Histórico',
-    address: 'Av. Lisandro de la Torre 2140',
-    nearCorner: 'Esquina Bragado · A pasos del parque',
+    slug: 'vecchiarepublica',
+    name: 'Vecchia República',
+    category: 'Cultura y Espectáculos',
+    zone: 'Av. Alberdi',
+    address: 'Av. Larrazábal 1251',
+    nearCorner: 'Entre Bragado y Tapalqué · Mataderos',
     description:
-      'Herramientas eléctricas, bulonería, plomería, pinturería y asesoramiento técnico para arreglos del hogar.',
+      'Bar cultural y archivo vivo del barrio con ciclos de tango, milonga, música en vivo y participación en La Noche de los Museos.',
     longDescription:
-      'Ferretería histórica de Mataderos con stock permanente para consorcios, talleres y reparaciones domésticas.',
-    tagline: 'Todo en herramientas, electricidad y pinturería en Lisandro de la Torre.',
-    phone: '(011) 4687-1180',
-    whatsapp: '5491146871180',
-    hoursSummary: 'Abierto · Cierra 19:30 hs',
+      'Espacio cultural emblemático sobre Av. Larrazábal que reúne archivo fotográfico e histórico de Mataderos, gastronomía de bodegón cultural y programación artística independiente.',
+    tagline: 'Bar cultural, tango y archivo vivo de la historia de Mataderos.',
+    phone: '(011) 11 3803-0972',
+    whatsapp: '',
+    hoursSummary: 'Consultar funciones y ciclos en cartelera',
     hours: [
-      { days: 'Lunes a Viernes', schedule: '08:30 a 13:00 · 14:30 a 19:30 hs' },
-      { days: 'Sábados', schedule: '09:00 a 14:00 hs' }
+      { days: 'Funciones y eventos', schedule: 'Según programación en Alternativa Teatral y redes' }
     ],
-    isOpenNow: true,
-    hasSubdomain: false,
+    isOpenNow: false,
+    hasSubdomain: true,
     featured: false,
-    heroImage:
-      'https://images.unsplash.com/photo-1581783898377-1c85bf937427?auto=format&fit=crop&w=900&q=80',
+    heroImage: '/notas/casa-fenk-alberdi.jpg',
     emoji: '',
-    isDemo: true,
-    yearsInNeighborhood: '34 años en el barrio',
-    paymentMethods: 'Efectivo, Tarjetas y Factura A/B',
-    services: [],
+    isDemo: false,
+    isEmblematicUnclaimed: true,
+    yearsInNeighborhood: 'Espacio cultural en Larrazábal',
+    paymentMethods: 'Consultar reservas y modalidad en el espacio',
+    services: [
+      {
+        icon: '',
+        title: 'Ciclos de Tango y Cultura',
+        description:
+          'Encuentros musicales, milongas, charlas patrimoniales y muestras abiertas al barrio.',
+        badge: 'Av. Larrazábal 1251'
+      }
+    ],
     reviews: []
   },
   {
     id: '5',
-    slug: 'centro-kine-alberdi',
-    name: 'Centro Kine Alberdi',
-    category: 'Salud y Estética',
+    slug: 'culturaldelarepublica',
+    name: 'Cultural de la República',
+    category: 'Cultura y Espectáculos',
     zone: 'Av. Alberdi',
-    address: 'Murguiondo 1490',
-    nearCorner: 'A metros de Av. Juan B. Alberdi',
+    address: 'Av. Larrazábal 1346',
+    nearCorner: 'A metros de Av. Juan B. Alberdi · Sala de 80 butacas',
     description:
-      'Rehabilitación traumatológica, RPG, kinesiología deportiva y osteopatía con turnos programados.',
+      'Sala de teatro independiente de Mataderos con obras para adultos, ciclos barriales y funciones a la gorra consciente.',
     longDescription:
-      'Consultorio moderno atendido por licenciados de la zona, con equipamiento de fisioterapia y gimnasio terapéutico.',
-    tagline: 'Kinesiología y recuperación funcional en pleno centro comercial.',
-    phone: '(011) 4686-9040',
-    whatsapp: '5491146869040',
-    hoursSummary: 'Cerrado · Abre 08:30 hs',
-    hours: [{ days: 'Lunes a Viernes', schedule: '08:30 a 19:00 hs' }],
+      'Espacio teatral independiente de 80 localidades sobre Av. Larrazábal con cartelera activa en Alternativa Teatral. Impulsa producción escénica local y acceso comunitario al teatro en la Comuna 9.',
+    tagline: 'Teatro independiente y programación escénica en Av. Larrazábal.',
+    phone: '(011) 11 3188-4661',
+    whatsapp: '',
+    hoursSummary: 'Funciones de fin de semana según cartelera',
+    hours: [
+      { days: 'Viernes, Sábados y Domingos', schedule: 'Según cartelera en Alternativa Teatral' }
+    ],
     isOpenNow: false,
-    hasSubdomain: false,
-    featured: false,
-    heroImage:
-      'https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=900&q=80',
+    hasSubdomain: true,
+    featured: true,
+    heroImage: '/notas/teatro-telon-escenario.jpg',
     emoji: '',
-    isDemo: true,
-    yearsInNeighborhood: '7 años en Mataderos',
-    paymentMethods: 'Obras sociales y particular',
-    services: [],
+    isDemo: false,
+    isEmblematicUnclaimed: true,
+    yearsInNeighborhood: 'Teatro independiente en Mataderos',
+    paymentMethods: 'Reservas por Alternativa Teatral / A la gorra consciente',
+    services: [
+      {
+        icon: '',
+        title: 'Cartelera Teatral Independiente',
+        description:
+          'Estrenos, comedias dramáticas y funciones presenciales en sala propia de 80 butacas.',
+        badge: 'Alternativa Teatral'
+      }
+    ],
     reviews: []
   },
   {
     id: '6',
-    slug: 'vivero-jardin-sur',
-    name: 'Vivero & Jardín Sur',
-    category: 'Hogar y Ferretería',
-    zone: 'Av. Eva Perón',
-    address: 'Av. Eva Perón 5910',
-    nearCorner: 'Entre Larrazábal y Fonrouge',
+    slug: 'vantagemataderos',
+    name: 'VANTAGE Resto Bar',
+    category: 'Cultura y Espectáculos',
+    zone: 'Polo Emilio Castro',
+    address: 'Av. Emilio Castro 7614',
+    nearCorner: 'Barrio Naón (vereda par = Mataderos) · Escenario en vivo',
     description:
-      'Plantas de interior, cítricos, sustratos orgánicos, macetas de barro y asesoramiento para balcones.',
+      'Resto bar y escenario de música en vivo en Barrio Naón: rock, tributos, fiestas y muestras con entradas por Passline.',
     longDescription:
-      'Vivero urbano con especies adaptadas al clima porteño y entregas programadas en toda la Comuna 9.',
-    tagline: 'Verde para patios, terrazas y balcones de Mataderos.',
-    phone: '(011) 4682-7741',
-    whatsapp: '5491146827741',
-    hoursSummary: 'Cerrado · Abre 09:00 hs',
-    hours: [{ days: 'Martes a Domingos', schedule: '09:00 a 18:30 hs' }],
-    isOpenNow: false,
-    hasSubdomain: false,
-    featured: false,
-    heroImage:
-      'https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=900&q=80',
+      'Ubicado sobre la vereda par de Av. Emilio Castro (oficialmente Mataderos según USIG/GCBA), VANTAGE concentra una programación semanal sostenida de bandas en vivo, tributos de rock nacional e internacional y propuestas gastronómicas nocturnas.',
+    tagline: 'Música en vivo, rock y cenas en el polo de Emilio Castro (Barrio Naón).',
+    phone: '',
+    whatsapp: '',
+    hoursSummary: 'Shows semanales · Noches desde 21:00 hs',
+    hours: [
+      { days: 'Jueves a Domingos', schedule: 'Noches de shows desde 21:00 hs según cartelera' }
+    ],
+    isOpenNow: true,
+    hasSubdomain: true,
+    featured: true,
+    heroImage: '/notas/escenario-musica-vivo.jpg',
     emoji: '',
-    isDemo: true,
-    yearsInNeighborhood: '15 años en Eva Perón',
-    paymentMethods: 'Efectivo, Débito y QR',
-    services: [],
+    isDemo: false,
+    isEmblematicUnclaimed: true,
+    yearsInNeighborhood: 'Barrio Naón · Polo Emilio Castro',
+    paymentMethods: 'Entradas anticipadas por Passline y consumo en barra/salón',
+    services: [
+      {
+        icon: '',
+        title: 'Recitales y Tributos en Vivo',
+        description:
+          'Escenario equipado con sonido en vivo para bandas locales, tributos y ciclos de rock.',
+        badge: 'Entradas por Passline'
+      }
+    ],
     reviews: []
   }
 ];
@@ -448,7 +392,7 @@ export const ARTICLES: Article[] = [
     publishedLabel: 'Hoy',
     imageUrl:
       'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1000&q=80',
-    mentionedBusinessSlug: 'tostadorescastro'
+    mentionedBusinessSlug: 'vantagemataderos'
   },
   {
     id: 'art-2',
@@ -459,7 +403,7 @@ export const ARTICLES: Article[] = [
       'Desde veterinarias ampliadas y centros kinesiológicos hasta ópticas y casas de indumentaria, el centro comercial a cielo abierto sigue latiendo fuerte.',
     content: [
       'El tramo central de Av. Juan B. Alberdi continúa siendo el corazón económico de Mataderos. Comerciantes de la cuadra destacan que el movimiento peatonal de lunes a sábado creció gracias a la combinación de bancos, cercanía con el Cine Teatro El Plata y comercios históricos que modernizaron su atención.',
-      'Entre los cambios más valorados por los vecinos está la incorporación de turnos y pedidos directos por WhatsApp, algo que comercios consolidados como Veterinaria Alberdi implementaron con envíos sin cargo dentro del barrio.',
+      'Entre los cambios más valorados por los vecinos está la incorporación de turnos y pedidos directos por WhatsApp, algo que comercios consolidados del corredor implementaron con envíos sin cargo dentro del barrio.',
       'Desde Mataderos.ar seguimos relevando cada nueva vidriera para que los vecinos conozcan de primera mano qué abre cerca de casa.'
     ],
     category: 'Comercio Local',
@@ -468,7 +412,7 @@ export const ARTICLES: Article[] = [
     publishedLabel: 'Hace 2 días',
     imageUrl:
       'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=800&q=80',
-    mentionedBusinessSlug: 'veterinariaalberdi'
+    mentionedBusinessSlug: 'elcedron'
   },
   {
     id: 'art-3',
@@ -488,7 +432,7 @@ export const ARTICLES: Article[] = [
     publishedLabel: 'Este finde',
     imageUrl:
       'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1200&q=70',
-    mentionedBusinessSlug: 'cantinaloscorrales'
+    mentionedBusinessSlug: 'baroviedo'
   },
   {
     id: 'art-4',
@@ -511,13 +455,12 @@ export const ARTICLES: Article[] = [
   {
     id: 'art-5',
     slug: 'subdominios-comercios-que-sostienen-el-portal',
-    title: 'Tres comercios ya tienen casa propia en un subdominio del barrio',
+    title: 'Espacios emblemáticos ya tienen ficha en el directorio del barrio',
     excerpt:
-      'Veterinaria Alberdi, Tostadores de la Castro y Cantina Los Corrales estrenan su Web Oficial dentro de Mataderos.ar, sin salir a un dominio aparte.',
+      'El Cedrón, Bar Oviedo, El Bar del Glorias y espacios culturales de Mataderos inauguran las fichas y subdominios del portal.',
     content: [
-      'La ficha de la guía sigue siendo gratuita para cualquier local de la Comuna 9. El paso siguiente, el que sostiene este portal, es la Web Oficial: un sitio en slug.mataderos.ar con servicios, horarios y reseñas de vecinos.',
-      'Hoy ese subdominio ya está activo para Veterinaria Alberdi, Tostadores de la Castro y Cantina Los Corrales. Cada uno conserva su nombre en la dirección y aparece enlazado desde la guía.',
-      'No hace falta una agencia ni un hosting aparte. El portal arma la página, la deja lista para que un vecino la encuentre y la marca con el sello Web Oficial.'
+      'La ficha de la guía sigue siendo gratuita para cualquier local o emprendimiento de la Comuna 9. En Primera Ronda también podés reservar tu subdominio en slug.mataderos.ar.',
+      'No hace falta una agencia ni un hosting aparte. El portal arma la página, la deja lista para que un vecino la encuentre y la vincula con la agenda del barrio.'
     ],
     category: 'Comercios',
     zone: 'Mataderos',
@@ -525,7 +468,7 @@ export const ARTICLES: Article[] = [
     publishedLabel: 'Reciente',
     imageUrl:
       'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1200&q=70',
-    mentionedBusinessSlug: 'veterinariaalberdi'
+    mentionedBusinessSlug: 'elcedron'
   }
 ];
 
